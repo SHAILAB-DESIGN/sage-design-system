@@ -86,7 +86,7 @@ export default function IpUsageView(): React.JSX.Element {
                             variant="secondary"
                             size="sm"
                             icon={<DownloadIcon />}
-                            href={`${import.meta.env.BASE_URL}downloads/shusheng-ip.zip`}
+                            href={`${import.meta.env.BASE_URL}downloads/shusheng-image-spec.zip`}
                             download
                         >
                             下载 Skill

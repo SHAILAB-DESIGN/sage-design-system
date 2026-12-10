@@ -64,10 +64,10 @@ const STORY_PROMPTS = {
 先不要生成 PPT。基于我提供的材料输出叙事检查卡，按 P0/P1/P2 列出缺口，并标注哪些说法缺少来源。`,
 } as const;
 const SHUSHENG_IP_PROMPTS = {
-    ui: `$shusheng-ip
-出一个书生托腮思考的透明底造型，动作克制，用于产品空状态插画。`,
-    research: `$shusheng-ip
-按 L3 出一个书生穿白色实验服手捧几何星轨模型的透明底图，用于模型发布 PPT。`,
+    ui: `$shusheng-image-spec
+出一个书生夹着科研平板微笑引路的 3/4 侧面透明底造型，用于新手引导页。`,
+    research: `$shusheng-image-spec
+按 L1 出一个书生手捧磨砂天蓝分子星轨模型的透明底图，用于 AI4S 模型发布 PPT。`,
 } as const;
 
 const SKILLS: SkillChoice[] = [
@@ -141,16 +141,16 @@ const SKILLS: SkillChoice[] = [
         ],
     },
     {
-        name: 'shusheng-ip',
-        label: '书生 IP 全场景视觉',
-        summary: '面向产品、科研、周边与运营的全场景生图规范，支持 L1/L2/L3 换装与多视角构图。',
-        description: '书生 IP 官方全场景品牌视觉 Skill。内置透明底正/侧/背三视图母版、品牌人格与美学支柱、多渠道构图预设，以及 L1/L2/L3 换装分级规范；同时锁定核心视觉红线（二头身哑光质感、无底座、无高光眼、统一天蓝发圈飘带、额前单束碎发，以及零文字、科研正向画面）。适用于产品空状态与引导插画、科研论文配图、品牌周边、节日运营与开发者社区素材。',
+        name: 'shusheng-image-spec',
+        label: '书生 IP 生图规范',
+        summary: '用于产品、科研传播和运营物料的书生生图规范，包含三视图、换装规则和构图示例。',
+        description: '包含书生透明底正、侧、背三视图，以及 L1 道具、L2 叠穿、L3 完整换装规则和多视角示例。适用于产品引导、科研传播、节日活动和品牌周边；生成时需保持角色比例、发型、配色和面部特征。',
         icon: WandSparklesIcon,
         hue: 'var(--chart-4)',
         tags: ['全场景生图', '科研与产品', '节日换装'],
-        href: `${import.meta.env.BASE_URL}downloads/shusheng-ip.zip`,
+        href: `${import.meta.env.BASE_URL}downloads/shusheng-image-spec.zip`,
         prompts: [
-            { id: 'ip-ui', label: '产品空状态', text: SHUSHENG_IP_PROMPTS.ui },
+            { id: 'ip-ui', label: '产品引导', text: SHUSHENG_IP_PROMPTS.ui },
             { id: 'ip-research', label: '科研发布配图', text: SHUSHENG_IP_PROMPTS.research },
         ],
     },
