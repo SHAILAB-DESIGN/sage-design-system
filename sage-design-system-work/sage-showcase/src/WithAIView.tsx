@@ -72,22 +72,8 @@ const SHUSHENG_IP_PROMPTS = {
 
 const SKILLS: SkillChoice[] = [
     {
-        name: 'expert-discovery',
-        label: '第三方 Agent 接入',
-        summary: '为第三方科研 Agent 生成接入书生端砚的独立前端站点。',
-        description: '根据品牌信息、示例内容和环境配置生成独立 React 站点，适配对话、附件与工作空间接口，并支持按环境开展本地调试和后端联调。',
-        icon: BlocksIcon,
-        hue: 'var(--chart-4)',
-        tags: ['科研 Agent', '前端接入', '接口适配'],
-        href: `${import.meta.env.BASE_URL}downloads/expert-discovery-skill.zip`,
-        prompts: [
-            { id: 'expert-site', label: '生成接入站点', text: `$expert-discovery
-为我的科研 Agent 生成接入书生端砚的独立前端站点，请先引导我逐项确认所需信息。` },
-        ],
-    },
-    {
         name: 'sage-design-system',
-        label: '设计系统实现-经典版UI',
+        label: '设计系统实现-基础版UI',
         summary: '用真实组件和语义 Token 完成页面，交付前跑一遍合规检查。',
         description: '约束真实组件调用、语义化样式、图标使用、页面组合和可访问性，并提供可复验的合规检查；适合页面开发、组件改造和规范对齐。',
         icon: BlocksIcon,
@@ -100,7 +86,7 @@ const SKILLS: SkillChoice[] = [
     },
     {
         name: 'sage-design-system-new',
-        label: '设计系统实现-最新版UI',
+        label: '设计系统实现-客户端版UI',
         summary: '以 develop 分支最新组件库为事实源，用真实组件与语义 Token 落地页面。',
         description: '以 agi4s/intern-inkstone 的 develop 分支为事实源：先在 component-manifest 定位组件的真实导入路径与 Props，再按语义 Token、组件复用和页面模式实现；覆盖任务相关的默认、悬停、焦点和禁用等状态，与旧版 Skill 的差异见 migration-from-v1。',
         icon: SparklesIcon,
@@ -110,6 +96,20 @@ const SKILLS: SkillChoice[] = [
         prompts: [
             { id: 'new-page', label: '页面实现', text: NEW_SYSTEM_PROMPTS.page },
             { id: 'new-manifest', label: '组件核对', text: NEW_SYSTEM_PROMPTS.manifest },
+        ],
+    },
+    {
+        name: 'shusheng-image-spec',
+        label: '书生 IP 生图规范',
+        summary: '用于产品、科研传播和运营物料的书生生图规范，包含三视图、换装规则和构图示例。',
+        description: '包含书生透明底正、侧、背三视图，以及 L1 道具、L2 叠穿、L3 完整换装规则和多视角示例。适用于产品引导、科研传播、节日活动和品牌周边；生成时需保持角色比例、发型、配色和面部特征。',
+        icon: WandSparklesIcon,
+        hue: 'var(--chart-4)',
+        tags: ['全场景生图', '科研与产品', '节日换装'],
+        href: `${import.meta.env.BASE_URL}downloads/shusheng-image-spec.zip`,
+        prompts: [
+            { id: 'ip-ui', label: '产品引导', text: SHUSHENG_IP_PROMPTS.ui },
+            { id: 'ip-research', label: '科研发布配图', text: SHUSHENG_IP_PROMPTS.research },
         ],
     },
     {
@@ -141,17 +141,17 @@ const SKILLS: SkillChoice[] = [
         ],
     },
     {
-        name: 'shusheng-image-spec',
-        label: '书生 IP 生图规范',
-        summary: '用于产品、科研传播和运营物料的书生生图规范，包含三视图、换装规则和构图示例。',
-        description: '包含书生透明底正、侧、背三视图，以及 L1 道具、L2 叠穿、L3 完整换装规则和多视角示例。适用于产品引导、科研传播、节日活动和品牌周边；生成时需保持角色比例、发型、配色和面部特征。',
-        icon: WandSparklesIcon,
+        name: 'expert-discovery',
+        label: '第三方 Agent 接入',
+        summary: '为第三方科研 Agent 生成接入书生端砚的独立前端站点。',
+        description: '根据品牌信息、示例内容和环境配置生成独立 React 站点，适配对话、附件与工作空间接口，并支持按环境开展本地调试和后端联调。',
+        icon: BlocksIcon,
         hue: 'var(--chart-4)',
-        tags: ['全场景生图', '科研与产品', '节日换装'],
-        href: `${import.meta.env.BASE_URL}downloads/shusheng-image-spec.zip`,
+        tags: ['科研 Agent', '前端接入', '接口适配'],
+        href: `${import.meta.env.BASE_URL}downloads/expert-discovery-skill.zip`,
         prompts: [
-            { id: 'ip-ui', label: '产品引导', text: SHUSHENG_IP_PROMPTS.ui },
-            { id: 'ip-research', label: '科研发布配图', text: SHUSHENG_IP_PROMPTS.research },
+            { id: 'expert-site', label: '生成接入站点', text: `$expert-discovery
+为我的科研 Agent 生成接入书生端砚的独立前端站点，请先引导我逐项确认所需信息。` },
         ],
     },
 ];
