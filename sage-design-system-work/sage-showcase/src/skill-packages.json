@@ -1,0 +1,44 @@
+{
+    "sage-design-system": {
+        "label": "设计系统实现-基础版UI",
+        "archive": "sage-design-system.zip",
+        "entry": "sage-design-system/SKILL.md",
+        "summary": "用真实组件和语义 Token 完成页面，交付前跑一遍合规检查。"
+    },
+    "sage-design-system-new": {
+        "label": "设计系统实现-客户端版UI",
+        "archive": "sage-design-system-new.zip",
+        "entry": "sage-design-system-new/SKILL.md",
+        "summary": "以 develop 分支最新组件库为事实源，用真实组件与语义 Token 落地页面。"
+    },
+    "shusheng-image-spec": {
+        "label": "书生 IP 生图规范",
+        "archive": "shusheng-image-spec.zip",
+        "entry": "skills/shusheng-image-spec/SKILL.md",
+        "summary": "用于产品、科研传播和运营物料的书生生图规范，包含三视图、换装规则和构图示例。"
+    },
+    "generate-interninkstone-cover": {
+        "label": "科研封面生成",
+        "archive": "generate-interninkstone-cover.zip",
+        "entry": "generate-interninkstone-cover/SKILL.md",
+        "summary": "按模块生成封面与缩略图，低饱和、轻盈，输出四张候选。"
+    },
+    "research-achievement-storytelling": {
+        "label": "实验室科研表达模板",
+        "archive": "research-achievement-storytelling-main.zip",
+        "entry": "research-achievement-storytelling-main/SKILL.md",
+        "summary": "把论文与实验材料整理成可核验的科研成果叙事，并生成可编辑 PPT。"
+    },
+    "expert-discovery": {
+        "label": "第三方 Agent 接入",
+        "archive": "expert-discovery-skill.zip",
+        "entry": "expert-discovery-skill/SKILL.md",
+        "summary": "为第三方科研 Agent 生成接入书生端砚的独立前端站点。"
+    },
+    "react-cli": {
+        "label": "React 项目脚手架",
+        "archive": "xlab-web-react-cli-skill.zip",
+        "entry": "react-cli/SKILL.md",
+        "summary": "创建 React、TypeScript 和 Vite 项目，按需配置路由、登录与部署。"
+    }
+}

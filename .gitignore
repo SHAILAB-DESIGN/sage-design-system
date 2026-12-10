@@ -26,3 +26,8 @@ library-read-*/
 !/sage-design-system-work/sage-design-system/
 !/sage-design-system-work/sage-demo-template/
 /sage-design-system-work/sage-showcase/artifacts/
+
+# Markdown views generated from the downloadable Skill bundles
+/sage-design-system-work/sage-showcase/public/skills.md
+/sage-design-system-work/sage-showcase/public/skills/
+/sage-design-system-work/sage-showcase/public/downloads/sage-skills-offline.zip

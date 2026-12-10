@@ -6,7 +6,7 @@
   "packageManager": "pnpm@10.33.2",
   "scripts": {
     "dev": "pnpm data:sync && pnpm tokens:app && vite --host 127.0.0.1",
-    "data:sync": "node scripts/sync-skill-data.mjs",
+    "data:sync": "node scripts/sync-skill-data.mjs && node scripts/sync-online-skills.mjs",
     "tokens:app": "node scripts/build-app-tokens.mjs",
     "report:design": "node scripts/run-design-report.mjs",
     "typecheck": "tsc --noEmit",
@@ -24,6 +24,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "fflate": "0.8.2",
     "typescript": "^5.9.3",
     "vite": "^6.4.3"
   }

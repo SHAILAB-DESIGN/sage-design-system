@@ -68,7 +68,7 @@ const VIEW_META: Record<ViewId, { title: string; description: string }> = {
     components: { title: '组件与真实调用', description: '全部组件平等提供公开 Story 预览、状态切换与使用文档。' },
     tokens: { title: 'Token 映射', description: '只读查阅高级 Token 的颜色分组、字号与间距，并在真实组件页面中核对效果。' },
     'theme-config': { title: '主题配置', description: '使用主题预设、语义角色和场景预览创建本地实验主题，可撤销、导入和导出。' },
-    'with-ai': { title: 'With AI', description: '下载 Sage Skill，点击卡片查看完整说明与提示词，让 Agent 使用真实组件、语义 Token 和可复验的交付检查。' },
+    'with-ai': { title: 'With AI', description: '复制一句话给 AI，它会读取对应的 Skill，并按照说明完成你的任务。' },
     patterns: { title: '页面规范', description: '以文档和纵向锚点查阅卡片节奏、文字层级、标题区信息量与验收规则。' },
     compliance: { title: '合规检查', description: '上传 HTML 文件，定位组件、样式和可访问性问题；文件仅在本地浏览器解析。' },
 };

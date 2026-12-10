@@ -130,6 +130,8 @@ corepack pnpm exec vite preview --host 127.0.0.1
 
 以终端输出的预览端口为准。Vite 使用相对 `base`（`./`），侧栏和正式素材通过 `import.meta.env.BASE_URL` 生成路径，支持部署到域名根目录或 GitHub Pages 的仓库子目录。新增资源应沿用该方式，避免写死以 `/` 开头的站点根路径。
 
+With AI 的提示词默认指向工作台所在的域名和路径。同一份构建可以部署到 AI 工具可访问的公司静态站。若 Skill 文档由独立站点托管，构建时将 `VITE_SKILL_DOCS_BASE_URL` 设为该站点的 HTTPS 根地址，并在该地址下同时部署 `skills.md`、`skills/` 和 `downloads/`，使 Markdown 的相对链接可用。验收时要从实际使用的 AI 工具读取入口，确认它能直接访问文档及配套文件。
+
 Hash 用于页面切换；主题、组件与 Story 等状态可能记录在查询参数中。无需为每个 Hash 配置独立服务端页面。完整品牌手册与公开 Storybook 属于外部链接或预览，联网可用性需单独确认。
 
 ## 业务模板接入
