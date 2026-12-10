@@ -15,7 +15,7 @@ import styles from './app.module.css';
 import skillPackages from './skill-packages.json';
 
 type SkillName = keyof typeof skillPackages;
-type LinkPromptId = 'skill-index' | `online:${SkillName}`;
+type LinkPromptId = `online:${SkillName}`;
 
 type PromptId = 'page' | 'cover-fields' | 'cover-natural' | 'story-brief' | 'story-gaps' | 'new-page' | 'new-manifest' | 'ip-ui' | 'ip-research' | 'expert-site' | 'react-cli-project';
 
@@ -172,8 +172,6 @@ export default function WithAIView(): React.JSX.Element {
     const [copyState, setCopyState] = useState<{ id: PromptId | LinkPromptId; status: 'copied' | 'error' } | null>(null);
     const [openedSkill, setOpenedSkill] = useState<SkillName | null>(null);
     const activeSkill = SKILLS.find(skill => skill.name === openedSkill) ?? null;
-    const indexUrl = skillDocumentUrl('skills.md');
-    const indexPrompt = `读取 ${indexUrl}，按我的任务选择一个 Sage Skill 并按照说明完成任务。`;
 
     async function copyPrompt(id: PromptId | LinkPromptId, text: string): Promise<void> {
         try {
@@ -190,23 +188,6 @@ export default function WithAIView(): React.JSX.Element {
 
     return (
         <div className={styles.withAiLinks}>
-            <section className={styles.skillPrompt} aria-labelledby="skill-index-title">
-                <div className={styles.skillPromptHeader}>
-                    <span id="skill-index-title">交给 AI</span>
-                    <Button
-                        variant="primary"
-                        size="sm"
-                        icon={isCopied('skill-index') ? <CheckIcon /> : <CopyIcon />}
-                        onClick={() => void copyPrompt('skill-index', indexPrompt)}
-                    >
-                        {isCopied('skill-index') ? '已复制' : '复制给 AI'}
-                    </Button>
-                </div>
-                <pre><code>{indexPrompt}</code></pre>
-                <Button variant="link" size="sm" href={indexUrl}>
-                    查看 Skill 索引
-                </Button>
-            </section>
             <div className={styles.skillTileList} aria-label="可用 Skill 列表">
                 {SKILLS.map(skill => (
                     <article
