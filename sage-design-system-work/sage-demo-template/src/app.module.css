@@ -1,0 +1,65 @@
+.app {
+    display: grid;
+    grid-template-columns: var(--layout-sidebar-small) minmax(0, 1fr);
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--background);
+    color: var(--foreground);
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-16);
+    padding: var(--spacing-16);
+    background: var(--sidebar);
+    color: var(--sidebar-foreground);
+}
+
+.brand {
+    padding-inline: var(--spacing-8);
+    font-family: var(--font-serif);
+    font-weight: var(--font-weight-semibold);
+}
+
+.sidebarFooter {
+    margin-top: auto;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-32);
+    min-width: 0;
+    padding: var(--spacing-32);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-24);
+}
+
+.description {
+    color: var(--muted-foreground);
+}
+
+.toolbar {
+    display: grid;
+    gap: var(--spacing-16);
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-8);
+}
+
+.results {
+    display: grid;
+    gap: var(--spacing-8);
+    padding: var(--spacing-24);
+    border-radius: var(--radius-lg);
+    background: var(--card);
+}

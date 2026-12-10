@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>IP navigation validation</title></head>
+<body>
+<iframe id="frame" src="/?theme=light#ip" style="width:1200px;height:900px;border:0"></iframe>
+<pre id="result">pending</pre>
+<script>
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+const frame = document.getElementById('frame');
+frame.addEventListener('load', () => {
+  void (async () => {
+    await wait(1500);
+    const win = frame.contentWindow;
+    const doc = frame.contentDocument;
+    const parent = doc.querySelector("button[aria-controls='brand-navigation']");
+    const result = { initialHash: win.location.hash };
+    result.initialExpanded = parent.getAttribute('aria-expanded');
+    result.initialChildren = doc.querySelectorAll('#brand-navigation > li').length;
+    parent.click();
+    await wait(150);
+    result.collapsed = parent.getAttribute('aria-expanded') === 'false' && !doc.getElementById('brand-navigation');
+    parent.click();
+    await wait(150);
+    result.reexpanded = parent.getAttribute('aria-expanded') === 'true' && doc.querySelectorAll('#brand-navigation > li').length === 2;
+    const brandButton = [...doc.querySelectorAll('#brand-navigation button')].find(el => el.textContent.includes('品牌标识规范'));
+    brandButton.click();
+    await wait(300);
+    result.brandNavigation = win.location.hash === '#brand' && doc.querySelector('h1')?.textContent === '品牌标识规范';
+    const ipButton = [...doc.querySelectorAll('#brand-navigation button')].find(el => el.textContent.includes('IP 使用规范'));
+    ipButton.click();
+    await wait(300);
+    result.ipNavigation = win.location.hash === '#ip' && doc.querySelector('h1')?.textContent === 'IP 使用规范';
+    document.getElementById('result').textContent = JSON.stringify(result, null, 2);
+  })();
+}, { once: true });
+</script>
+</body>
+</html>

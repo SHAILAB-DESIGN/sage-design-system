@@ -1,0 +1,2171 @@
+{
+  "date": "2026-11-27",
+  "scope": "71 个目录组件：主题显式覆盖、Demo、CatalogPreview、catalog-preview.css、共享 demo-block；全局主题以 check:theme 验证。",
+  "limitations": "不是 Ant Design 全部内部源码或每个交互状态的穷尽验证。自动扫描器覆盖显式表达式，人工检查补充图片、业务数据、CSS 和结构属性。",
+  "counts": {
+    "reference": 101,
+    "fix": 0,
+    "review": 0,
+    "retained": 29
+  },
+  "automaticFixesApplied": 8,
+  "components": [
+    {
+      "id": "Button",
+      "name": "按钮",
+      "category": "通用",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "reason": "明确取消主按钮阴影，是视觉开关，不需要颜色或尺寸 Token。",
+          "id": "src/theme/theme.ts:6808",
+          "component": "Button",
+          "file": "src/theme/theme.ts",
+          "line": 98,
+          "kind": "retained",
+          "property": "primaryShadow",
+          "expression": "'none'",
+          "start": 6808,
+          "end": 6814
+        },
+        {
+          "id": "src/theme/theme.ts:6828",
+          "component": "Button",
+          "file": "src/theme/theme.ts",
+          "line": 98,
+          "kind": "reference",
+          "property": "primaryColor",
+          "expression": "r.primaryText",
+          "start": 6828,
+          "end": 6841
+        },
+        {
+          "id": "src/theme/theme.ts:6852",
+          "component": "Button",
+          "file": "src/theme/theme.ts",
+          "line": 98,
+          "kind": "reference",
+          "property": "defaultBg",
+          "expression": "r.surface",
+          "start": 6852,
+          "end": 6861
+        },
+        {
+          "id": "src/theme/theme.ts:6875",
+          "component": "Button",
+          "file": "src/theme/theme.ts",
+          "line": 98,
+          "kind": "reference",
+          "property": "defaultColor",
+          "expression": "r.text",
+          "start": 6875,
+          "end": 6881
+        },
+        {
+          "id": "src/theme/theme.ts:6901",
+          "component": "Button",
+          "file": "src/theme/theme.ts",
+          "line": 98,
+          "kind": "reference",
+          "property": "defaultBorderColor",
+          "expression": "r.inputBorder",
+          "start": 6901,
+          "end": 6914
+        },
+        {
+          "id": "src/theme/theme.ts:6933",
+          "component": "Button",
+          "file": "src/theme/theme.ts",
+          "line": 98,
+          "kind": "reference",
+          "property": "defaultHoverColor",
+          "expression": "r.primaryHover",
+          "start": 6933,
+          "end": 6947
+        },
+        {
+          "id": "src/theme/theme.ts:6972",
+          "component": "Button",
+          "file": "src/theme/theme.ts",
+          "line": 98,
+          "kind": "reference",
+          "property": "defaultHoverBorderColor",
+          "expression": "r.inputHover",
+          "start": 6972,
+          "end": 6984
+        },
+        {
+          "id": "src/theme/theme.ts:7004",
+          "component": "Button",
+          "file": "src/theme/theme.ts",
+          "line": 98,
+          "kind": "reference",
+          "property": "defaultActiveColor",
+          "expression": "r.primaryActive",
+          "start": 7004,
+          "end": 7019
+        },
+        {
+          "id": "src/theme/theme.ts:7045",
+          "component": "Button",
+          "file": "src/theme/theme.ts",
+          "line": 98,
+          "kind": "reference",
+          "property": "defaultActiveBorderColor",
+          "expression": "r.inputActive",
+          "start": 7045,
+          "end": 7058
+        },
+        {
+          "id": "src/theme/theme.ts:7079",
+          "component": "Button",
+          "file": "src/theme/theme.ts",
+          "line": 98,
+          "kind": "reference",
+          "property": "borderColorDisabled",
+          "expression": "r.disabledBorder",
+          "start": 7079,
+          "end": 7095
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "FloatButton",
+      "name": "悬浮按钮",
+      "category": "通用",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "reason": "演示容器高度，留出悬浮按钮的展示空间。",
+          "id": "src/components/Demo.tsx:1919",
+          "component": "FloatButton",
+          "file": "src/components/Demo.tsx",
+          "line": 16,
+          "kind": "retained",
+          "property": "height",
+          "expression": "120",
+          "start": 1919,
+          "end": 1922
+        },
+        {
+          "id": "src/components/Demo.tsx:2003",
+          "component": "FloatButton",
+          "file": "src/components/Demo.tsx",
+          "line": 16,
+          "kind": "reference",
+          "property": "insetInlineEnd",
+          "expression": "token.paddingLG",
+          "start": 2003,
+          "end": 2018
+        },
+        {
+          "id": "src/components/Demo.tsx:2026",
+          "component": "FloatButton",
+          "file": "src/components/Demo.tsx",
+          "line": 16,
+          "kind": "reference",
+          "property": "bottom",
+          "expression": "token.paddingLG",
+          "start": 2026,
+          "end": 2041
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Typography",
+      "name": "文字排版",
+      "category": "通用",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Divider",
+      "name": "分隔线",
+      "category": "布局",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Flex",
+      "name": "弹性布局",
+      "category": "布局",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/components/Demo.tsx:2994",
+          "component": "Flex",
+          "file": "src/components/Demo.tsx",
+          "line": 22,
+          "kind": "reference",
+          "property": "gap",
+          "expression": "token.paddingSM",
+          "start": 2994,
+          "end": 3009
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Grid",
+      "name": "栅格",
+      "category": "布局",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/components/Demo.tsx:3123",
+          "component": "Grid",
+          "file": "src/components/Demo.tsx",
+          "line": 23,
+          "kind": "reference",
+          "property": "gutter",
+          "expression": "[token.padding,token.padding]",
+          "start": 3123,
+          "end": 3152
+        }
+      ],
+      "manual": "span 和列数属于布局结构，保留；双向 gutter 已改用 Token。"
+    },
+    {
+      "id": "Layout",
+      "name": "页面布局",
+      "category": "布局",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/components/Demo.tsx:3333",
+          "component": "Layout",
+          "file": "src/components/Demo.tsx",
+          "line": 24,
+          "kind": "reference",
+          "property": "background",
+          "expression": "'var(--soft)'",
+          "start": 3333,
+          "end": 3346
+        },
+        {
+          "id": "src/components/Demo.tsx:3353",
+          "component": "Layout",
+          "file": "src/components/Demo.tsx",
+          "line": 24,
+          "kind": "reference",
+          "property": "color",
+          "expression": "'var(--ink)'",
+          "start": 3353,
+          "end": 3365
+        },
+        {
+          "id": "src/components/Demo.tsx:3449",
+          "component": "Layout",
+          "file": "src/components/Demo.tsx",
+          "line": 24,
+          "kind": "reference",
+          "property": "background",
+          "expression": "'var(--soft)'",
+          "start": 3449,
+          "end": 3462
+        },
+        {
+          "id": "src/components/Demo.tsx:3469",
+          "component": "Layout",
+          "file": "src/components/Demo.tsx",
+          "line": 24,
+          "kind": "reference",
+          "property": "color",
+          "expression": "'var(--ink)'",
+          "start": 3469,
+          "end": 3481
+        },
+        {
+          "id": "src/components/Demo.tsx:3490",
+          "component": "Layout",
+          "file": "src/components/Demo.tsx",
+          "line": 24,
+          "kind": "reference",
+          "property": "padding",
+          "expression": "token.paddingLG",
+          "start": 3490,
+          "end": 3505
+        },
+        {
+          "id": "src/components/Demo.tsx:3564",
+          "component": "Layout",
+          "file": "src/components/Demo.tsx",
+          "line": 24,
+          "kind": "reference",
+          "property": "padding",
+          "expression": "token.paddingLG",
+          "start": 3564,
+          "end": 3579
+        }
+      ],
+      "manual": "Sider 的 120px 宽度是左右布局演示比例，保留；内边距已统一为 paddingLG。"
+    },
+    {
+      "id": "Space",
+      "name": "间距",
+      "category": "布局",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Splitter",
+      "name": "分割面板",
+      "category": "布局",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "reason": "分割面板演示容器高度，用于展示拖拽。",
+          "id": "src/components/Demo.tsx:3813",
+          "component": "Splitter",
+          "file": "src/components/Demo.tsx",
+          "line": 26,
+          "kind": "retained",
+          "property": "height",
+          "expression": "180",
+          "start": 3813,
+          "end": 3816
+        },
+        {
+          "id": "src/components/Demo.tsx:3824",
+          "component": "Splitter",
+          "file": "src/components/Demo.tsx",
+          "line": 26,
+          "kind": "reference",
+          "property": "border",
+          "expression": "`${token.lineWidth}px ${token.lineType} ${token.colorBorderSecondary}`",
+          "start": 3824,
+          "end": 3894
+        }
+      ],
+      "manual": "35%/20% 是分割布局初值及限制；边框粗细与颜色已改用 Token。"
+    },
+    {
+      "id": "Masonry",
+      "name": "瀑布流",
+      "category": "布局",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/components/Demo.tsx:2662",
+          "component": "Masonry",
+          "file": "src/components/Demo.tsx",
+          "line": 20,
+          "kind": "reference",
+          "property": "gutter",
+          "expression": "token.paddingSM",
+          "start": 2662,
+          "end": 2677
+        }
+      ],
+      "manual": "80–140px 高度数组是模拟不等高内容的数据，保留；gutter 已改用 Token。"
+    },
+    {
+      "id": "Anchor",
+      "name": "锚点",
+      "category": "导航",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "reason": "固定滚动区域和段落高度，用于演示锚点定位。",
+          "id": "src/components/Demo.tsx:4141",
+          "component": "Anchor",
+          "file": "src/components/Demo.tsx",
+          "line": 27,
+          "kind": "retained",
+          "property": "height",
+          "expression": "240",
+          "start": 4141,
+          "end": 4144
+        },
+        {
+          "reason": "固定滚动区域和段落高度，用于演示锚点定位。",
+          "id": "src/components/Demo.tsx:4336",
+          "component": "Anchor",
+          "file": "src/components/Demo.tsx",
+          "line": 27,
+          "kind": "retained",
+          "property": "height",
+          "expression": "230",
+          "start": 4336,
+          "end": 4339
+        },
+        {
+          "id": "src/components/Demo.tsx:4348",
+          "component": "Anchor",
+          "file": "src/components/Demo.tsx",
+          "line": 27,
+          "kind": "reference",
+          "property": "padding",
+          "expression": "token.paddingLG",
+          "start": 4348,
+          "end": 4363
+        },
+        {
+          "reason": "固定滚动区域和段落高度，用于演示锚点定位。",
+          "id": "src/components/Demo.tsx:4410",
+          "component": "Anchor",
+          "file": "src/components/Demo.tsx",
+          "line": 27,
+          "kind": "retained",
+          "property": "height",
+          "expression": "230",
+          "start": 4410,
+          "end": 4413
+        },
+        {
+          "id": "src/components/Demo.tsx:4422",
+          "component": "Anchor",
+          "file": "src/components/Demo.tsx",
+          "line": 27,
+          "kind": "reference",
+          "property": "padding",
+          "expression": "token.paddingLG",
+          "start": 4422,
+          "end": 4437
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Breadcrumb",
+      "name": "面包屑",
+      "category": "导航",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Dropdown",
+      "name": "下拉菜单",
+      "category": "导航",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/theme/theme.ts:9197",
+          "component": "Dropdown",
+          "file": "src/theme/theme.ts",
+          "line": 112,
+          "kind": "reference",
+          "property": "controlItemBgActive",
+          "expression": "r.selection",
+          "start": 9197,
+          "end": 9208
+        },
+        {
+          "id": "src/theme/theme.ts:9234",
+          "component": "Dropdown",
+          "file": "src/theme/theme.ts",
+          "line": 112,
+          "kind": "reference",
+          "property": "controlItemBgActiveHover",
+          "expression": "r.selectionHover",
+          "start": 9234,
+          "end": 9250
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Menu",
+      "name": "导航菜单",
+      "category": "导航",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/theme/theme.ts:7965",
+          "component": "Menu",
+          "file": "src/theme/theme.ts",
+          "line": 106,
+          "kind": "reference",
+          "property": "itemBg",
+          "expression": "r.surface",
+          "start": 7965,
+          "end": 7974
+        },
+        {
+          "id": "src/theme/theme.ts:7989",
+          "component": "Menu",
+          "file": "src/theme/theme.ts",
+          "line": 106,
+          "kind": "reference",
+          "property": "subMenuItemBg",
+          "expression": "r.canvas",
+          "start": 7989,
+          "end": 7997
+        },
+        {
+          "id": "src/theme/theme.ts:8010",
+          "component": "Menu",
+          "file": "src/theme/theme.ts",
+          "line": 106,
+          "kind": "reference",
+          "property": "itemHoverBg",
+          "expression": "r.hover",
+          "start": 8010,
+          "end": 8017
+        },
+        {
+          "id": "src/theme/theme.ts:8033",
+          "component": "Menu",
+          "file": "src/theme/theme.ts",
+          "line": 106,
+          "kind": "reference",
+          "property": "itemSelectedBg",
+          "expression": "r.selection",
+          "start": 8033,
+          "end": 8044
+        },
+        {
+          "id": "src/theme/theme.ts:8063",
+          "component": "Menu",
+          "file": "src/theme/theme.ts",
+          "line": 106,
+          "kind": "reference",
+          "property": "itemSelectedColor",
+          "expression": "r.selectionText",
+          "start": 8063,
+          "end": 8078
+        },
+        {
+          "id": "src/theme/theme.ts:8092",
+          "component": "Menu",
+          "file": "src/theme/theme.ts",
+          "line": 106,
+          "kind": "reference",
+          "property": "itemActiveBg",
+          "expression": "r.selectionHover",
+          "start": 8092,
+          "end": 8108
+        },
+        {
+          "id": "src/theme/theme.ts:8120",
+          "component": "Menu",
+          "file": "src/theme/theme.ts",
+          "line": 106,
+          "kind": "reference",
+          "property": "darkItemBg",
+          "expression": "r.surface",
+          "start": 8120,
+          "end": 8129
+        },
+        {
+          "id": "src/theme/theme.ts:8148",
+          "component": "Menu",
+          "file": "src/theme/theme.ts",
+          "line": 106,
+          "kind": "reference",
+          "property": "darkSubMenuItemBg",
+          "expression": "r.canvas",
+          "start": 8148,
+          "end": 8156
+        },
+        {
+          "id": "src/theme/theme.ts:8176",
+          "component": "Menu",
+          "file": "src/theme/theme.ts",
+          "line": 106,
+          "kind": "reference",
+          "property": "darkItemSelectedBg",
+          "expression": "r.selection",
+          "start": 8176,
+          "end": 8187
+        },
+        {
+          "id": "src/theme/theme.ts:8210",
+          "component": "Menu",
+          "file": "src/theme/theme.ts",
+          "line": 106,
+          "kind": "reference",
+          "property": "darkItemSelectedColor",
+          "expression": "r.selectionText",
+          "start": 8210,
+          "end": 8225
+        },
+        {
+          "id": "src/theme/theme.ts:8240",
+          "component": "Menu",
+          "file": "src/theme/theme.ts",
+          "line": 106,
+          "kind": "reference",
+          "property": "darkItemColor",
+          "expression": "r.text",
+          "start": 8240,
+          "end": 8246
+        },
+        {
+          "id": "src/theme/theme.ts:8263",
+          "component": "Menu",
+          "file": "src/theme/theme.ts",
+          "line": 106,
+          "kind": "reference",
+          "property": "darkItemHoverBg",
+          "expression": "r.hover",
+          "start": 8263,
+          "end": 8270
+        },
+        {
+          "id": "src/theme/theme.ts:8290",
+          "component": "Menu",
+          "file": "src/theme/theme.ts",
+          "line": 106,
+          "kind": "reference",
+          "property": "darkItemHoverColor",
+          "expression": "r.text",
+          "start": 8290,
+          "end": 8296
+        },
+        {
+          "reason": "演示菜单最大宽度，不是菜单项内部尺寸。",
+          "id": "src/components/Demo.tsx:4743",
+          "component": "Menu",
+          "file": "src/components/Demo.tsx",
+          "line": 30,
+          "kind": "retained",
+          "property": "maxWidth",
+          "expression": "280",
+          "start": 4743,
+          "end": 4746
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Pagination",
+      "name": "分页",
+      "category": "导航",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/theme/theme.ts:9083",
+          "component": "Pagination",
+          "file": "src/theme/theme.ts",
+          "line": 111,
+          "kind": "reference",
+          "property": "itemActiveBg",
+          "expression": "r.selection",
+          "start": 9083,
+          "end": 9094
+        },
+        {
+          "id": "src/theme/theme.ts:9111",
+          "component": "Pagination",
+          "file": "src/theme/theme.ts",
+          "line": 111,
+          "kind": "reference",
+          "property": "itemActiveColor",
+          "expression": "r.selectionText",
+          "start": 9111,
+          "end": 9126
+        },
+        {
+          "id": "src/theme/theme.ts:9148",
+          "component": "Pagination",
+          "file": "src/theme/theme.ts",
+          "line": 111,
+          "kind": "reference",
+          "property": "itemActiveColorHover",
+          "expression": "r.primaryHover",
+          "start": 9148,
+          "end": 9162
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Steps",
+      "name": "步骤条",
+      "category": "导航",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/components/Demo.tsx:5138",
+          "component": "Steps",
+          "file": "src/components/Demo.tsx",
+          "line": 32,
+          "kind": "reference",
+          "property": "marginTop",
+          "expression": "token.paddingLG",
+          "start": 5138,
+          "end": 5153
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Tabs",
+      "name": "标签页",
+      "category": "导航",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/theme/theme.ts:8319",
+          "component": "Tabs",
+          "file": "src/theme/theme.ts",
+          "line": 107,
+          "kind": "reference",
+          "property": "inkBarColor",
+          "expression": "r.selectionText",
+          "start": 8319,
+          "end": 8334
+        },
+        {
+          "id": "src/theme/theme.ts:8353",
+          "component": "Tabs",
+          "file": "src/theme/theme.ts",
+          "line": 107,
+          "kind": "reference",
+          "property": "itemSelectedColor",
+          "expression": "r.selectionText",
+          "start": 8353,
+          "end": 8368
+        },
+        {
+          "id": "src/theme/theme.ts:8384",
+          "component": "Tabs",
+          "file": "src/theme/theme.ts",
+          "line": 107,
+          "kind": "reference",
+          "property": "itemHoverColor",
+          "expression": "r.primaryHover",
+          "start": 8384,
+          "end": 8398
+        },
+        {
+          "id": "src/theme/theme.ts:8415",
+          "component": "Tabs",
+          "file": "src/theme/theme.ts",
+          "line": 107,
+          "kind": "reference",
+          "property": "itemActiveColor",
+          "expression": "r.primaryActive",
+          "start": 8415,
+          "end": 8430
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "AutoComplete",
+      "name": "自动完成",
+      "category": "数据录入",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "reason": "示例输入区域宽度，不属于全站控件尺寸规范。",
+          "id": "src/components/Demo.tsx:5316",
+          "component": "AutoComplete",
+          "file": "src/components/Demo.tsx",
+          "line": 34,
+          "kind": "retained",
+          "property": "width",
+          "expression": "260",
+          "start": 5316,
+          "end": 5319
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Cascader",
+      "name": "级联选择",
+      "category": "数据录入",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/theme/theme.ts:7442",
+          "component": "Cascader",
+          "file": "src/theme/theme.ts",
+          "line": 102,
+          "kind": "reference",
+          "property": "optionSelectedBg",
+          "expression": "r.selection",
+          "start": 7442,
+          "end": 7453
+        },
+        {
+          "id": "src/theme/theme.ts:7474",
+          "component": "Cascader",
+          "file": "src/theme/theme.ts",
+          "line": 102,
+          "kind": "reference",
+          "property": "optionSelectedColor",
+          "expression": "r.selectionText",
+          "start": 7474,
+          "end": 7489
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Checkbox",
+      "name": "多选框",
+      "category": "数据录入",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "ColorPicker",
+      "name": "颜色选择",
+      "category": "数据录入",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [],
+      "manual": "默认展示颜色已改用 colorPrimary；用户随后选择的颜色是输入数据。"
+    },
+    {
+      "id": "DatePicker",
+      "name": "日期选择",
+      "category": "数据录入",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/theme/theme.ts:7549",
+          "component": "DatePicker",
+          "file": "src/theme/theme.ts",
+          "line": 103,
+          "kind": "reference",
+          "property": "cellActiveWithRangeBg",
+          "expression": "r.selection",
+          "start": 7549,
+          "end": 7560
+        },
+        {
+          "id": "src/theme/theme.ts:7582",
+          "component": "DatePicker",
+          "file": "src/theme/theme.ts",
+          "line": 103,
+          "kind": "reference",
+          "property": "cellHoverWithRangeBg",
+          "expression": "r.selectionHover",
+          "start": 7582,
+          "end": 7598
+        },
+        {
+          "id": "src/theme/theme.ts:7620",
+          "component": "DatePicker",
+          "file": "src/theme/theme.ts",
+          "line": 103,
+          "kind": "reference",
+          "property": "cellRangeBorderColor",
+          "expression": "r.selectionBorder",
+          "start": 7620,
+          "end": 7637
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Form",
+      "name": "表单",
+      "category": "数据录入",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "reason": "100% 表示跟随父容器宽度，是布局比例。",
+          "id": "src/components/CatalogPreview.tsx:1033",
+          "component": "Form",
+          "file": "src/components/CatalogPreview.tsx",
+          "line": 13,
+          "kind": "retained",
+          "property": "width",
+          "expression": "'100%'",
+          "start": 1033,
+          "end": 1039
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Input",
+      "name": "输入框",
+      "category": "数据录入",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "reason": "示例输入区域宽度；100% 表示填满容器。",
+          "id": "src/components/Demo.tsx:5908",
+          "component": "Input",
+          "file": "src/components/Demo.tsx",
+          "line": 40,
+          "kind": "retained",
+          "property": "width",
+          "expression": "'100%'",
+          "start": 5908,
+          "end": 5914
+        },
+        {
+          "reason": "示例输入区域宽度；100% 表示填满容器。",
+          "id": "src/components/Demo.tsx:5924",
+          "component": "Input",
+          "file": "src/components/Demo.tsx",
+          "line": 40,
+          "kind": "retained",
+          "property": "maxWidth",
+          "expression": "360",
+          "start": 5924,
+          "end": 5927
+        },
+        {
+          "reason": "示例输入区域宽度；100% 表示填满容器。",
+          "id": "src/components/CatalogPreview.tsx:840",
+          "component": "Input",
+          "file": "src/components/CatalogPreview.tsx",
+          "line": 12,
+          "kind": "retained",
+          "property": "width",
+          "expression": "'100%'",
+          "start": 840,
+          "end": 846
+        },
+        {
+          "id": "src/components/CatalogPreview.tsx:919",
+          "component": "Input",
+          "file": "src/components/CatalogPreview.tsx",
+          "line": 12,
+          "kind": "reference",
+          "property": "size",
+          "expression": "token.fontSize",
+          "start": 919,
+          "end": 933
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "InputNumber",
+      "name": "数字输入",
+      "category": "数据录入",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [],
+      "manual": "min/max/defaultValue 为示例数据，不是样式。"
+    },
+    {
+      "id": "Mentions",
+      "name": "提及",
+      "category": "数据录入",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "reason": "提及输入框的示例最大宽度。",
+          "id": "src/components/Demo.tsx:6304",
+          "component": "Mentions",
+          "file": "src/components/Demo.tsx",
+          "line": 42,
+          "kind": "retained",
+          "property": "maxWidth",
+          "expression": "360",
+          "start": 6304,
+          "end": 6307
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Radio",
+      "name": "单选框",
+      "category": "数据录入",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/theme/theme.ts:7700",
+          "component": "Radio",
+          "file": "src/theme/theme.ts",
+          "line": 104,
+          "kind": "reference",
+          "property": "buttonSolidCheckedBg",
+          "expression": "r.selectionText",
+          "start": 7700,
+          "end": 7715
+        },
+        {
+          "id": "src/theme/theme.ts:7740",
+          "component": "Radio",
+          "file": "src/theme/theme.ts",
+          "line": 104,
+          "kind": "reference",
+          "property": "buttonSolidCheckedColor",
+          "expression": "r.selectionSolidText",
+          "start": 7740,
+          "end": 7760
+        },
+        {
+          "id": "src/theme/theme.ts:7787",
+          "component": "Radio",
+          "file": "src/theme/theme.ts",
+          "line": 104,
+          "kind": "reference",
+          "property": "buttonSolidCheckedHoverBg",
+          "expression": "r.primaryHover",
+          "start": 7787,
+          "end": 7801
+        },
+        {
+          "id": "src/theme/theme.ts:7829",
+          "component": "Radio",
+          "file": "src/theme/theme.ts",
+          "line": 104,
+          "kind": "reference",
+          "property": "buttonSolidCheckedActiveBg",
+          "expression": "r.primaryActive",
+          "start": 7829,
+          "end": 7844
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Rate",
+      "name": "评分",
+      "category": "数据录入",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [],
+      "manual": "3.5 为示例评分，不是样式。"
+    },
+    {
+      "id": "Select",
+      "name": "选择器",
+      "category": "数据录入",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/theme/theme.ts:7209",
+          "component": "Select",
+          "file": "src/theme/theme.ts",
+          "line": 100,
+          "kind": "reference",
+          "property": "optionSelectedBg",
+          "expression": "r.selection",
+          "start": 7209,
+          "end": 7220
+        },
+        {
+          "id": "src/theme/theme.ts:7241",
+          "component": "Select",
+          "file": "src/theme/theme.ts",
+          "line": 100,
+          "kind": "reference",
+          "property": "optionSelectedColor",
+          "expression": "r.selectionText",
+          "start": 7241,
+          "end": 7256
+        },
+        {
+          "id": "src/theme/theme.ts:7272",
+          "component": "Select",
+          "file": "src/theme/theme.ts",
+          "line": 100,
+          "kind": "reference",
+          "property": "optionActiveBg",
+          "expression": "r.selectionHover",
+          "start": 7272,
+          "end": 7288
+        },
+        {
+          "id": "src/theme/theme.ts:7300",
+          "component": "Select",
+          "file": "src/theme/theme.ts",
+          "line": 100,
+          "kind": "reference",
+          "property": "selectorBg",
+          "expression": "r.surface",
+          "start": 7300,
+          "end": 7309
+        },
+        {
+          "reason": "示例选择框宽度或自适应比例，保留内容布局。",
+          "id": "src/components/Demo.tsx:6707",
+          "component": "Select",
+          "file": "src/components/Demo.tsx",
+          "line": 45,
+          "kind": "retained",
+          "property": "width",
+          "expression": "200",
+          "start": 6707,
+          "end": 6710
+        },
+        {
+          "reason": "示例选择框宽度或自适应比例，保留内容布局。",
+          "id": "src/components/Demo.tsx:6794",
+          "component": "Select",
+          "file": "src/components/Demo.tsx",
+          "line": 45,
+          "kind": "retained",
+          "property": "minWidth",
+          "expression": "260",
+          "start": 6794,
+          "end": 6797
+        },
+        {
+          "reason": "示例选择框宽度或自适应比例，保留内容布局。",
+          "id": "src/components/CatalogPreview.tsx:1201",
+          "component": "Select",
+          "file": "src/components/CatalogPreview.tsx",
+          "line": 14,
+          "kind": "retained",
+          "property": "width",
+          "expression": "'100%'",
+          "start": 1201,
+          "end": 1207
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Slider",
+      "name": "滑动输入",
+      "category": "数据录入",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "reason": "滑块演示轨道的容器宽度。",
+          "id": "src/components/Demo.tsx:6904",
+          "component": "Slider",
+          "file": "src/components/Demo.tsx",
+          "line": 46,
+          "kind": "retained",
+          "property": "maxWidth",
+          "expression": "500",
+          "start": 6904,
+          "end": 6907
+        }
+      ],
+      "manual": "20/40/60 为滑动值，不是尺寸。"
+    },
+    {
+      "id": "Switch",
+      "name": "开关",
+      "category": "数据录入",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/theme/theme.ts:7878",
+          "component": "Switch",
+          "file": "src/theme/theme.ts",
+          "line": 105,
+          "kind": "reference",
+          "property": "handleBg",
+          "expression": "r.selectionSolidText",
+          "start": 7878,
+          "end": 7898
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "TimePicker",
+      "name": "时间选择",
+      "category": "数据录入",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Transfer",
+      "name": "穿梭框",
+      "category": "数据录入",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "TreeSelect",
+      "name": "树选择",
+      "category": "数据录入",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/theme/theme.ts:7353",
+          "component": "TreeSelect",
+          "file": "src/theme/theme.ts",
+          "line": 101,
+          "kind": "reference",
+          "property": "nodeSelectedBg",
+          "expression": "r.selection",
+          "start": 7353,
+          "end": 7364
+        },
+        {
+          "id": "src/theme/theme.ts:7383",
+          "component": "TreeSelect",
+          "file": "src/theme/theme.ts",
+          "line": 101,
+          "kind": "reference",
+          "property": "nodeSelectedColor",
+          "expression": "r.selectionText",
+          "start": 7383,
+          "end": 7398
+        },
+        {
+          "reason": "示例树选择输入区域宽度。",
+          "id": "src/components/Demo.tsx:7455",
+          "component": "TreeSelect",
+          "file": "src/components/Demo.tsx",
+          "line": 50,
+          "kind": "retained",
+          "property": "width",
+          "expression": "260",
+          "start": 7455,
+          "end": 7458
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Upload",
+      "name": "上传",
+      "category": "数据录入",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/components/CatalogPreview.tsx:4054",
+          "component": "Upload",
+          "file": "src/components/CatalogPreview.tsx",
+          "line": 28,
+          "kind": "reference",
+          "property": "size",
+          "expression": "token.fontSizeHeading3",
+          "start": 4054,
+          "end": 4076
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Avatar",
+      "name": "头像",
+      "category": "数据展示",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/components/Demo.tsx:7712",
+          "component": "Avatar",
+          "file": "src/components/Demo.tsx",
+          "line": 52,
+          "kind": "reference",
+          "property": "size",
+          "expression": "token.controlHeightLG",
+          "start": 7712,
+          "end": 7733
+        }
+      ],
+      "manual": "大头像尺寸已改用 controlHeightLG，跟随密度。"
+    },
+    {
+      "id": "Badge",
+      "name": "徽标",
+      "category": "数据展示",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Calendar",
+      "name": "日历",
+      "category": "数据展示",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "reason": "日历展示容器最大宽度，避免演示过宽。",
+          "id": "src/components/Demo.tsx:8117",
+          "component": "Calendar",
+          "file": "src/components/Demo.tsx",
+          "line": 54,
+          "kind": "retained",
+          "property": "maxWidth",
+          "expression": "700",
+          "start": 8117,
+          "end": 8120
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Card",
+      "name": "卡片",
+      "category": "数据展示",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/theme/theme.ts:9276",
+          "component": "Card",
+          "file": "src/theme/theme.ts",
+          "line": 113,
+          "kind": "reference",
+          "property": "headerFontSize",
+          "expression": "value(mode,'Typography/font-size/lg') as number",
+          "start": 9276,
+          "end": 9323
+        },
+        {
+          "reason": "示例卡片最大宽度 360px，不代表全站卡片宽度。",
+          "id": "src/components/Demo.tsx:8281",
+          "component": "Card",
+          "file": "src/components/Demo.tsx",
+          "line": 55,
+          "kind": "retained",
+          "property": "maxWidth",
+          "expression": "360",
+          "start": 8281,
+          "end": 8284
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Carousel",
+      "name": "轮播",
+      "category": "数据展示",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "reason": "轮播画布高度，保证切页时展示区域稳定。",
+          "id": "src/components/Demo.tsx:8434",
+          "component": "Carousel",
+          "file": "src/components/Demo.tsx",
+          "line": 56,
+          "kind": "retained",
+          "property": "height",
+          "expression": "160",
+          "start": 8434,
+          "end": 8437
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Collapse",
+      "name": "折叠面板",
+      "category": "数据展示",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Descriptions",
+      "name": "描述列表",
+      "category": "数据展示",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Empty",
+      "name": "空状态",
+      "category": "数据展示",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Image",
+      "name": "图片",
+      "category": "数据展示",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [],
+      "manual": "SVG 图像中的颜色、几何、字体及 240px 展示宽度属于图片内容和展示尺寸，保留；不应随主题重染用户图片。"
+    },
+    {
+      "id": "List",
+      "name": "旧版列表",
+      "category": "数据展示",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/components/Demo.tsx:9038",
+          "component": "List",
+          "file": "src/components/Demo.tsx",
+          "line": 61,
+          "kind": "reference",
+          "property": "marginBottom",
+          "expression": "token.padding",
+          "start": 9038,
+          "end": 9051
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Listy",
+      "name": "列表",
+      "category": "数据展示",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/components/Demo.tsx:2923",
+          "component": "Listy",
+          "file": "src/components/Demo.tsx",
+          "line": 21,
+          "kind": "reference",
+          "property": "padding",
+          "expression": "token.padding",
+          "start": 2923,
+          "end": 2936
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Popover",
+      "name": "气泡卡片",
+      "category": "数据展示",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "QRCode",
+      "name": "二维码",
+      "category": "数据展示",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [],
+      "manual": "二维码黑白码点由原生组件保证可扫描性，无自定义固定色覆盖。"
+    },
+    {
+      "id": "Segmented",
+      "name": "分段控制",
+      "category": "数据展示",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/theme/theme.ts:8461",
+          "component": "Segmented",
+          "file": "src/theme/theme.ts",
+          "line": 108,
+          "kind": "reference",
+          "property": "itemSelectedBg",
+          "expression": "mode==='light'?String(value(mode,'Color Semantic/surface/White 纯白')):r.selection",
+          "start": 8461,
+          "end": 8541
+        },
+        {
+          "id": "src/theme/theme.ts:8560",
+          "component": "Segmented",
+          "file": "src/theme/theme.ts",
+          "line": 108,
+          "kind": "reference",
+          "property": "itemSelectedColor",
+          "expression": "r.selectionText",
+          "start": 8560,
+          "end": 8575
+        },
+        {
+          "id": "src/theme/theme.ts:8588",
+          "component": "Segmented",
+          "file": "src/theme/theme.ts",
+          "line": 108,
+          "kind": "reference",
+          "property": "itemHoverBg",
+          "expression": "r.hover",
+          "start": 8588,
+          "end": 8595
+        },
+        {
+          "id": "src/theme/theme.ts:8609",
+          "component": "Segmented",
+          "file": "src/theme/theme.ts",
+          "line": 108,
+          "kind": "reference",
+          "property": "itemActiveBg",
+          "expression": "r.selectionHover",
+          "start": 8609,
+          "end": 8625
+        },
+        {
+          "id": "src/theme/theme.ts:8634",
+          "component": "Segmented",
+          "file": "src/theme/theme.ts",
+          "line": 108,
+          "kind": "reference",
+          "property": "trackBg",
+          "expression": "r.fill",
+          "start": 8634,
+          "end": 8640
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Statistic",
+      "name": "统计数值",
+      "category": "数据展示",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/components/Demo.tsx:9438",
+          "component": "Statistic",
+          "file": "src/components/Demo.tsx",
+          "line": 65,
+          "kind": "reference",
+          "property": "size",
+          "expression": "token.marginXXL",
+          "start": 9438,
+          "end": 9453
+        }
+      ],
+      "manual": "数字和百分比是业务数据；组间距已改用 marginXXL。"
+    },
+    {
+      "id": "Table",
+      "name": "表格",
+      "category": "数据展示",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/theme/theme.ts:8857",
+          "component": "Table",
+          "file": "src/theme/theme.ts",
+          "line": 110,
+          "kind": "reference",
+          "property": "rowSelectedBg",
+          "expression": "r.selection",
+          "start": 8857,
+          "end": 8868
+        },
+        {
+          "id": "src/theme/theme.ts:8888",
+          "component": "Table",
+          "file": "src/theme/theme.ts",
+          "line": 110,
+          "kind": "reference",
+          "property": "rowSelectedHoverBg",
+          "expression": "r.selectionHover",
+          "start": 8888,
+          "end": 8904
+        },
+        {
+          "id": "src/theme/theme.ts:8916",
+          "component": "Table",
+          "file": "src/theme/theme.ts",
+          "line": 110,
+          "kind": "reference",
+          "property": "rowHoverBg",
+          "expression": "r.hover",
+          "start": 8916,
+          "end": 8923
+        },
+        {
+          "id": "src/theme/theme.ts:8933",
+          "component": "Table",
+          "file": "src/theme/theme.ts",
+          "line": 110,
+          "kind": "reference",
+          "property": "headerBg",
+          "expression": "r.fill",
+          "start": 8933,
+          "end": 8939
+        },
+        {
+          "id": "src/theme/theme.ts:8952",
+          "component": "Table",
+          "file": "src/theme/theme.ts",
+          "line": 110,
+          "kind": "reference",
+          "property": "headerColor",
+          "expression": "r.text",
+          "start": 8952,
+          "end": 8958
+        },
+        {
+          "id": "src/theme/theme.ts:8976",
+          "component": "Table",
+          "file": "src/theme/theme.ts",
+          "line": 110,
+          "kind": "reference",
+          "property": "cellPaddingBlock",
+          "expression": "gap",
+          "start": 8976,
+          "end": 8979
+        },
+        {
+          "id": "src/theme/theme.ts:8999",
+          "component": "Table",
+          "file": "src/theme/theme.ts",
+          "line": 110,
+          "kind": "reference",
+          "property": "cellPaddingBlockMD",
+          "expression": "gap-4",
+          "start": 8999,
+          "end": 9004
+        },
+        {
+          "id": "src/theme/theme.ts:9024",
+          "component": "Table",
+          "file": "src/theme/theme.ts",
+          "line": 110,
+          "kind": "reference",
+          "property": "cellPaddingBlockSM",
+          "expression": "Math.max(4,gap-8)",
+          "start": 9024,
+          "end": 9041
+        },
+        {
+          "reason": "表格上方搜索框的示例宽度。",
+          "id": "src/components/Demo.tsx:9682",
+          "component": "Table",
+          "file": "src/components/Demo.tsx",
+          "line": 66,
+          "kind": "retained",
+          "property": "width",
+          "expression": "260",
+          "start": 9682,
+          "end": 9685
+        },
+        {
+          "id": "src/components/Demo.tsx:9699",
+          "component": "Table",
+          "file": "src/components/Demo.tsx",
+          "line": 66,
+          "kind": "reference",
+          "property": "marginBottom",
+          "expression": "token.padding",
+          "start": 9699,
+          "end": 9712
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Tag",
+      "name": "标签",
+      "category": "数据展示",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Timeline",
+      "name": "时间轴",
+      "category": "数据展示",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Tooltip",
+      "name": "文字提示",
+      "category": "数据展示",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/theme/theme.ts:9351",
+          "component": "Tooltip",
+          "file": "src/theme/theme.ts",
+          "line": 113,
+          "kind": "reference",
+          "property": "colorBgSpotlight",
+          "expression": "r.text",
+          "start": 9351,
+          "end": 9357
+        },
+        {
+          "id": "src/theme/theme.ts:9378",
+          "component": "Tooltip",
+          "file": "src/theme/theme.ts",
+          "line": 113,
+          "kind": "reference",
+          "property": "colorTextLightSolid",
+          "expression": "r.surface",
+          "start": 9378,
+          "end": 9387
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Tour",
+      "name": "漫游引导",
+      "category": "数据展示",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Tree",
+      "name": "树形控件",
+      "category": "数据展示",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/theme/theme.ts:8678",
+          "component": "Tree",
+          "file": "src/theme/theme.ts",
+          "line": 109,
+          "kind": "reference",
+          "property": "nodeSelectedBg",
+          "expression": "r.selection",
+          "start": 8678,
+          "end": 8689
+        },
+        {
+          "id": "src/theme/theme.ts:8708",
+          "component": "Tree",
+          "file": "src/theme/theme.ts",
+          "line": 109,
+          "kind": "reference",
+          "property": "nodeSelectedColor",
+          "expression": "r.selectionText",
+          "start": 8708,
+          "end": 8723
+        },
+        {
+          "id": "src/theme/theme.ts:8736",
+          "component": "Tree",
+          "file": "src/theme/theme.ts",
+          "line": 109,
+          "kind": "reference",
+          "property": "nodeHoverBg",
+          "expression": "r.hover",
+          "start": 8736,
+          "end": 8743
+        },
+        {
+          "id": "src/theme/theme.ts:8768",
+          "component": "Tree",
+          "file": "src/theme/theme.ts",
+          "line": 109,
+          "kind": "reference",
+          "property": "directoryNodeSelectedBg",
+          "expression": "r.selectionText",
+          "start": 8768,
+          "end": 8783
+        },
+        {
+          "id": "src/theme/theme.ts:8811",
+          "component": "Tree",
+          "file": "src/theme/theme.ts",
+          "line": 109,
+          "kind": "reference",
+          "property": "directoryNodeSelectedColor",
+          "expression": "r.selectionSolidText",
+          "start": 8811,
+          "end": 8831
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Alert",
+      "name": "警告提示",
+      "category": "反馈",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "reason": "100% 表示跟随父容器宽度，是布局比例。",
+          "id": "src/components/Demo.tsx:10755",
+          "component": "Alert",
+          "file": "src/components/Demo.tsx",
+          "line": 72,
+          "kind": "retained",
+          "property": "width",
+          "expression": "'100%'",
+          "start": 10755,
+          "end": 10761
+        },
+        {
+          "reason": "100% 表示跟随父容器宽度，是布局比例。",
+          "id": "src/components/CatalogPreview.tsx:1361",
+          "component": "Alert",
+          "file": "src/components/CatalogPreview.tsx",
+          "line": 15,
+          "kind": "retained",
+          "property": "width",
+          "expression": "'100%'",
+          "start": 1361,
+          "end": 1367
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Drawer",
+      "name": "抽屉",
+      "category": "反馈",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/components/CatalogPreview.tsx:1925",
+          "component": "Drawer",
+          "file": "src/components/CatalogPreview.tsx",
+          "line": 17,
+          "kind": "reference",
+          "property": "size",
+          "expression": "token.fontSize",
+          "start": 1925,
+          "end": 1939
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Message",
+      "name": "全局消息",
+      "category": "反馈",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/components/CatalogPreview.tsx:2816",
+          "component": "Message",
+          "file": "src/components/CatalogPreview.tsx",
+          "line": 22,
+          "kind": "reference",
+          "property": "size",
+          "expression": "token.fontSizeHeading5",
+          "start": 2816,
+          "end": 2838
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Modal",
+      "name": "对话框",
+      "category": "反馈",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/components/CatalogPreview.tsx:1593",
+          "component": "Modal",
+          "file": "src/components/CatalogPreview.tsx",
+          "line": 16,
+          "kind": "reference",
+          "property": "size",
+          "expression": "token.fontSize",
+          "start": 1593,
+          "end": 1607
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Notification",
+      "name": "通知",
+      "category": "反馈",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/components/CatalogPreview.tsx:2940",
+          "component": "Notification",
+          "file": "src/components/CatalogPreview.tsx",
+          "line": 23,
+          "kind": "reference",
+          "property": "size",
+          "expression": "token.fontSizeLG",
+          "start": 2940,
+          "end": 2956
+        },
+        {
+          "id": "src/components/CatalogPreview.tsx:3006",
+          "component": "Notification",
+          "file": "src/components/CatalogPreview.tsx",
+          "line": 23,
+          "kind": "reference",
+          "property": "size",
+          "expression": "token.fontSize",
+          "start": 3006,
+          "end": 3020
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Popconfirm",
+      "name": "气泡确认",
+      "category": "反馈",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/components/CatalogPreview.tsx:2522",
+          "component": "Popconfirm",
+          "file": "src/components/CatalogPreview.tsx",
+          "line": 21,
+          "kind": "reference",
+          "property": "size",
+          "expression": "token.fontSizeLG",
+          "start": 2522,
+          "end": 2538
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Progress",
+      "name": "进度",
+      "category": "反馈",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [],
+      "manual": "百分比为示例业务数据；颜色继承状态 Token。"
+    },
+    {
+      "id": "Result",
+      "name": "结果页",
+      "category": "反馈",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Skeleton",
+      "name": "骨架屏",
+      "category": "反馈",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/theme/theme.ts:9420",
+          "component": "Skeleton",
+          "file": "src/theme/theme.ts",
+          "line": 114,
+          "kind": "reference",
+          "property": "gradientFromColor",
+          "expression": "r.fill",
+          "start": 9420,
+          "end": 9426
+        },
+        {
+          "id": "src/theme/theme.ts:9443",
+          "component": "Skeleton",
+          "file": "src/theme/theme.ts",
+          "line": 114,
+          "kind": "reference",
+          "property": "gradientToColor",
+          "expression": "r.hover",
+          "start": 9443,
+          "end": 9450
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Spin",
+      "name": "加载",
+      "category": "反馈",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "reason": "演示加载覆盖区域高度。",
+          "id": "src/components/Demo.tsx:12238",
+          "component": "Spin",
+          "file": "src/components/Demo.tsx",
+          "line": 81,
+          "kind": "retained",
+          "property": "height",
+          "expression": "150",
+          "start": 12238,
+          "end": 12241
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Watermark",
+      "name": "水印",
+      "category": "反馈",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "reason": "水印演示画布高度。",
+          "id": "src/components/Demo.tsx:12340",
+          "component": "Watermark",
+          "file": "src/components/Demo.tsx",
+          "line": 82,
+          "kind": "retained",
+          "property": "height",
+          "expression": "200",
+          "start": 12340,
+          "end": 12343
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "BorderBeam",
+      "name": "边框光效",
+      "category": "其他",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "reason": "演示卡片宽度，便于观察边框动画。",
+          "id": "src/components/Demo.tsx:2568",
+          "component": "BorderBeam",
+          "file": "src/components/Demo.tsx",
+          "line": 19,
+          "kind": "retained",
+          "property": "width",
+          "expression": "280",
+          "start": 2568,
+          "end": 2571
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "Affix",
+      "name": "固钉",
+      "category": "其他",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "reason": "固定滚动容器和内部内容高度，用于触发吸顶行为。",
+          "id": "src/components/Demo.tsx:12413",
+          "component": "Affix",
+          "file": "src/components/Demo.tsx",
+          "line": 83,
+          "kind": "retained",
+          "property": "height",
+          "expression": "180",
+          "start": 12413,
+          "end": 12416
+        },
+        {
+          "id": "src/components/Demo.tsx:12440",
+          "component": "Affix",
+          "file": "src/components/Demo.tsx",
+          "line": 83,
+          "kind": "reference",
+          "property": "border",
+          "expression": "`${token.lineWidth}px ${token.lineType} ${token.colorBorderSecondary}`",
+          "start": 12440,
+          "end": 12510
+        },
+        {
+          "id": "src/components/Demo.tsx:12534",
+          "component": "Affix",
+          "file": "src/components/Demo.tsx",
+          "line": 83,
+          "kind": "reference",
+          "property": "padding",
+          "expression": "token.paddingLG",
+          "start": 12534,
+          "end": 12549
+        },
+        {
+          "reason": "固定滚动容器和内部内容高度，用于触发吸顶行为。",
+          "id": "src/components/Demo.tsx:12557",
+          "component": "Affix",
+          "file": "src/components/Demo.tsx",
+          "line": 83,
+          "kind": "retained",
+          "property": "height",
+          "expression": "500",
+          "start": 12557,
+          "end": 12560
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "App",
+      "name": "应用上下文",
+      "category": "其他",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [
+        {
+          "id": "src/components/CatalogPreview.tsx:3468",
+          "component": "App",
+          "file": "src/components/CatalogPreview.tsx",
+          "line": 25,
+          "kind": "reference",
+          "property": "size",
+          "expression": "token.fontSizeHeading3",
+          "start": 3468,
+          "end": 3490
+        }
+      ],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    },
+    {
+      "id": "ConfigProvider",
+      "name": "全局配置",
+      "category": "其他",
+      "result": "本次范围已核查",
+      "inheritance": "通过根 ConfigProvider 继承全局主题，局部无覆盖时使用 Ant Design 派生 Token。",
+      "findings": [],
+      "manual": "已阅读对应示例；原生组件语义状态和结构属性保留，不为每个组件重复覆盖全局 Token。"
+    }
+  ],
+  "sharedCSS": {
+    "changed": "目录卡片与弹层示意的字号、字重、间距、边框、圆角、阴影、动效时长连接主题 Token；demo-block 内边距连接 paddingLG。",
+    "retained": "250px 栅格最小列宽、178/175px 缩略图画布、0.9 缩放与111.111%补偿、170px弹出菜单画布、46px抽屉示意偏移为展示构图；零圆角和零偏移为结构开关；2px焦点描边与偏移为固定可见性规则。"
+  },
+  "validation": {
+    "build": "passed",
+    "lint": "passed",
+    "theme": "47 source roles light/dark, overrides, density, radius, typography and preset checks passed",
+    "browser": "71 light + 71 dark component routes opened; preview presence checked. Representative visuals and retained explanations checked. Not every interaction state exercised.",
+    "existingWarning": "List deprecated; no runtime crash observed"
+  }
+}

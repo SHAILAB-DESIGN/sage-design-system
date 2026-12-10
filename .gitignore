@@ -1,0 +1,12 @@
+.DS_Store
+**/.DS_Store
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.pnpm-store/
+**/.pnpm-store/
+*.zip
+*.log
+.workbuddy/
+library-read-*/
