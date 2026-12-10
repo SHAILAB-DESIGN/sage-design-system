@@ -205,9 +205,6 @@ export default function WithAIView(): React.JSX.Element {
                                 </Button>
                             </div>
                             <pre><code>{onlinePrompt(activeSkill.name)}</code></pre>
-                            <Button variant="link" size="sm" href={skillDocumentUrl(skillDocPath(activeSkill.name))}>
-                                查看 SKILL.md
-                            </Button>
                         </section>
                         <div className={styles.skillDetailFooter}>
                             <span className={styles.skillDetailHint}>
