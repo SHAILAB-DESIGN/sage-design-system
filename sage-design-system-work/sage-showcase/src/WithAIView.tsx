@@ -87,7 +87,7 @@ function skillDocumentUrl(path: string): string {
 }
 
 function onlinePrompt(name: SkillName): string {
-    return `读取 ${skillDocumentUrl(skillDocPath(name))}，按照说明完成我接下来的任务。`;
+    return `读取 ${skillDocumentUrl(skillDocPath(name))}，${skillPackages[name].promptInstruction}。`;
 }
 
 function downloadPath(name: SkillName): string {

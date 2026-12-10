@@ -3,36 +3,42 @@
         "label": "设计系统实现-基础版UI",
         "archive": "sage-design-system.zip",
         "entry": "sage-design-system/SKILL.md",
-        "summary": "用真实组件和语义 Token 完成页面，交付前跑一遍合规检查。"
+        "summary": "用真实组件和语义 Token 完成页面，交付前跑一遍合规检查。",
+        "promptInstruction": "按其中规范，用真实 Inkstone 组件和语义 Token 实现我描述的页面，并在交付前进行设计合规检查"
     },
     "sage-design-system-new": {
         "label": "设计系统实现-客户端版UI",
         "archive": "sage-design-system-new.zip",
         "entry": "sage-design-system-new/SKILL.md",
-        "summary": "以 develop 分支最新组件库为事实源，用真实组件与语义 Token 落地页面。"
+        "summary": "以 develop 分支最新组件库为事实源，用真实组件与语义 Token 落地页面。",
+        "promptInstruction": "以端砚客户端 develop 分支的组件库为依据，先核对真实组件的导入路径和 Props，再实现我描述的界面"
     },
     "shusheng-image-spec": {
         "label": "书生 IP 生图规范",
         "archive": "shusheng-image-spec.zip",
         "entry": "skills/shusheng-image-spec/SKILL.md",
-        "summary": "用于产品、科研传播和运营物料的书生生图规范，包含三视图、换装规则和构图示例。"
+        "summary": "用于产品、科研传播和运营物料的书生生图规范，包含三视图、换装规则和构图示例。",
+        "promptInstruction": "按书生 IP 规范为我描述的场景生成图像，保留角色的比例、面部和发型特征"
     },
     "generate-interninkstone-cover": {
         "label": "科研封面生成",
         "archive": "generate-interninkstone-cover.zip",
         "entry": "generate-interninkstone-cover/SKILL.md",
-        "summary": "按模块生成封面与缩略图，低饱和、轻盈，输出四张候选。"
+        "summary": "按模块生成封面与缩略图，低饱和、轻盈，输出四张候选。",
+        "promptInstruction": "根据我提供的主题和用途，选用对应画幅，生成 4 张风格一致的科研封面候选"
     },
     "research-achievement-storytelling": {
         "label": "实验室科研表达模板",
         "archive": "research-achievement-storytelling-main.zip",
         "entry": "research-achievement-storytelling-main/SKILL.md",
-        "summary": "把论文与实验材料整理成可核验的科研成果叙事，并生成可编辑 PPT。"
+        "summary": "把论文与实验材料整理成可核验的科研成果叙事，并生成可编辑 PPT。",
+        "promptInstruction": "根据我提供的材料整理一份可核验的科研成果叙事，并按我的要求输出汇报稿或可编辑 PPT"
     },
     "react-cli": {
         "label": "React 项目脚手架",
         "archive": "xlab-web-react-cli-skill.zip",
         "entry": "react-cli/SKILL.md",
-        "summary": "创建 React、TypeScript 和 Vite 项目，按需配置路由、登录与部署。"
+        "summary": "创建 React、TypeScript 和 Vite 项目，按需配置路由、登录与部署。",
+        "promptInstruction": "先确认项目名称和所需功能，再用 xlab-web 模板创建 React、TypeScript 和 Vite 项目"
     }
 }
