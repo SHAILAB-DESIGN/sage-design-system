@@ -229,7 +229,7 @@ export default function BrandView(): React.JSX.Element {
                 <SectionHeading
                     id="brand-color-title"
                     title="核心颜色 · 砚蓝"
-                    description="以品牌主色为起点向浅延展 5 档；深色承载品牌识别，浅色用于底色与层次过渡。"
+                    description="以品牌主色为起点向浅延展 5 档；深蓝用于品牌标识，浅蓝用于背景和分区。"
                 />
                 <div className={styles.brandSwatchGrid}>
                     {BRAND_BLUES.map(color => (
