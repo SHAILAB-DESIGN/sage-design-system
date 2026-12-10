@@ -17,7 +17,7 @@ import skillPackages from './skill-packages.json';
 type SkillName = keyof typeof skillPackages;
 type LinkPromptId = `online:${SkillName}`;
 
-type PromptId = 'page' | 'cover-fields' | 'cover-natural' | 'story-brief' | 'story-gaps' | 'new-page' | 'new-manifest' | 'ip-ui' | 'ip-research' | 'expert-site' | 'react-cli-project';
+type PromptId = 'page' | 'cover-fields' | 'cover-natural' | 'story-brief' | 'story-gaps' | 'new-page' | 'new-manifest' | 'ip-ui' | 'ip-research' | 'react-cli-project';
 
 type SkillPrompt = {
     id: PromptId;
@@ -122,17 +122,6 @@ const SKILLS: SkillChoice[] = [
         prompts: [
             { id: 'story-brief', label: '成果页生成', text: STORY_PROMPTS.brief },
             { id: 'story-gaps', label: '材料缺口检查', text: STORY_PROMPTS.gaps },
-        ],
-    },
-    {
-        name: 'expert-discovery',
-        description: '根据品牌信息、示例内容和环境配置生成独立 React 站点，适配对话、附件与工作空间接口，并支持按环境开展本地调试和后端联调。',
-        icon: BlocksIcon,
-        hue: 'var(--chart-4)',
-        tags: ['科研 Agent', '前端接入', '接口适配'],
-        prompts: [
-            { id: 'expert-site', label: '生成接入站点', text: `$expert-discovery
-为我的科研 Agent 生成接入书生端砚的独立前端站点，请先引导我逐项确认所需信息。` },
         ],
     },
     {
