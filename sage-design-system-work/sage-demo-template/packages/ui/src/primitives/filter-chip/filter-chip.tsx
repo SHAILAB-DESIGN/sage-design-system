@@ -25,6 +25,7 @@ export const FilterChip = forwardRef<HTMLButtonElement, FilterChipProps>(
                 type="button"
                 className={clsx(styles.root, className)}
                 aria-pressed={selected}
+                data-inkstone-component="FilterChip"
             >
                 {icon ? <span className={styles.icon}>{icon}</span> : null}
                 {children}

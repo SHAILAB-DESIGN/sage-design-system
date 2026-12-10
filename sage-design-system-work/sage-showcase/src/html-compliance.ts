@@ -84,16 +84,39 @@ function componentFor(element: Element): string {
     return control && control !== element ? componentFor(control) : '文字与样式';
 }
 
+const ANTD_CONTROL_CLASSES = [
+    'ant-btn',
+    'ant-input',
+    'ant-select',
+    'ant-select-selector',
+    'ant-input-affix-wrapper',
+    'ant-checkbox',
+    'ant-radio',
+    'ant-modal',
+    'ant-picker',
+    'ant-upload',
+    'ant-switch',
+    'ant-slider',
+    'ant-input-number',
+    'ant-mentions',
+];
+const ANTD_CONTROL_ANCESTOR_SELECTOR = [
+    '.ant-input-affix-wrapper',
+    '.ant-select',
+    '.ant-checkbox',
+    '.ant-radio',
+    '.ant-picker',
+    '.ant-upload',
+    '.ant-input-number',
+    '.ant-mentions',
+].join(',');
+
 function hasInkstoneEvidence(element: Element): boolean {
-    return element.hasAttribute('data-inkstone-component')
-        || element.classList.contains('ant-btn')
-        || element.classList.contains('ant-input')
-        || element.classList.contains('ant-select')
-        || element.classList.contains('ant-select-selector')
-        || element.classList.contains('ant-input-affix-wrapper')
-        || element.classList.contains('ant-checkbox')
-        || element.classList.contains('ant-radio')
-        || element.classList.contains('ant-modal');
+    // 新版复合组件在根节点提供稳定标记，内部原生控件继承该证据；
+    // 旧版 antd 控件既可能在原生节点上，也可能包在它的外层。
+    return Boolean(element.closest('[data-inkstone-component]'))
+        || ANTD_CONTROL_CLASSES.some(className => element.classList.contains(className))
+        || Boolean(element.closest(ANTD_CONTROL_ANCESTOR_SELECTOR));
 }
 
 function hasAccessibleName(element: Element, doc: Document): boolean {

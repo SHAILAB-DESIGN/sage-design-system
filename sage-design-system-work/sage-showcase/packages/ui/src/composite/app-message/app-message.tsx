@@ -60,7 +60,12 @@ export function AppMessageAction({
     readonly onClick: () => void;
 }): React.JSX.Element {
     return (
-        <button type="button" className={styles.action} onClick={onClick}>
+        <button
+            type="button"
+            className={styles.action}
+            onClick={onClick}
+            data-inkstone-component="AppMessageAction"
+        >
             {children}
         </button>
     );

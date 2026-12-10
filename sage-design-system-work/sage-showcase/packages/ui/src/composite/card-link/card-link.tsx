@@ -86,6 +86,7 @@ export const CardButton = forwardRef<HTMLButtonElement, CardButtonProps>(
                     className
                 )}
                 {...props}
+                data-inkstone-component="CardButton"
             />
         );
     }

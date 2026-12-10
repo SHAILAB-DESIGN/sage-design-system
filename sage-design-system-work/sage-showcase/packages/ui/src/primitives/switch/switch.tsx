@@ -53,6 +53,7 @@ export function Switch({
             readOnly={readOnly}
             nativeButton
             render={<button type="button" />}
+            data-inkstone-component="Switch"
             className={clsx(
                 styles.root,
                 size === 'small' && styles.small,

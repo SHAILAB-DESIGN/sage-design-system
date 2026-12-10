@@ -43,6 +43,7 @@ export function Pagination({
             aria-label={ariaLabel}
             className={clsx(styles.nav, className)}
             data-size={size}
+            data-inkstone-component="Pagination"
         >
             <button
                 type="button"
