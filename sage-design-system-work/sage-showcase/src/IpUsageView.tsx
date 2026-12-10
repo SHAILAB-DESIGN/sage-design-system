@@ -79,7 +79,7 @@ export default function IpUsageView(): React.JSX.Element {
                     <h2>{d.intro.title}</h2><p>{d.intro.description}</p>
                     <div className={styles.skillEntry}>
                         <div className={styles.skillEntryCopy}>
-                            <strong>书生 IP 全场景视觉 Skill</strong>
+                            <strong>书生 IP 生图规范 Skill</strong>
                             <span>导入 AI 工具，按规范生成书生形象素材</span>
                         </div>
                         <Button
