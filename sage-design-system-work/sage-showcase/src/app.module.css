@@ -527,12 +527,6 @@
     font-size: var(--font-size-md);
 }
 
-.skillPromptList {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(18em, 1fr));
-    gap: var(--spacing-12);
-}
-
 .skillPrompt {
     min-width: 0;
     padding: var(--spacing-16);

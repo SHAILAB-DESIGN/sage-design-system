@@ -15,15 +15,6 @@ import styles from './app.module.css';
 import skillPackages from './skill-packages.json';
 
 type SkillName = keyof typeof skillPackages;
-type LinkPromptId = `online:${SkillName}`;
-
-type PromptId = 'page' | 'cover-fields' | 'cover-natural' | 'story-brief' | 'story-gaps' | 'new-page' | 'new-manifest' | 'ip-ui' | 'ip-research' | 'react-cli-project';
-
-type SkillPrompt = {
-    id: PromptId;
-    label: string;
-    text: string;
-};
 
 type SkillChoice = {
     /** Skill 目录名，也是卡片上的唯一标识。 */
@@ -36,38 +27,7 @@ type SkillChoice = {
     hue: string;
     /** 能力标签，1-3 个，帮助用户快速判断这个 Skill 能做什么。 */
     tags: string[];
-    prompts: SkillPrompt[];
 };
-
-const USAGE_PROMPT = '调用 sage-design-system Skill，基于真实 Inkstone 组件和语义 Token 完成这个页面，并在交付前运行设计合规检查。';
-const NEW_SYSTEM_PROMPTS = {
-    page: `$sage-design-system-new
-基于 develop 分支最新组件库实现这个页面。先复用真实组件和语义 Token，交付前运行设计合规扫描。`,
-    manifest: `$sage-design-system-new
-先不要写代码。列出这个页面涉及的组件清单、真实导入路径和主要 Props，标注哪些项目里已有、哪些需要待确认。`,
-} as const;
-const COVER_PROMPTS = {
-    fields: `$generate-interninkstone-cover
-module: app
-subject: DNA 序列设计智能体
-theme: 未来科技感`,
-    natural: `$generate-interninkstone-cover
-为 news 模块生成“新型蛋白质折叠结构”的封面图。类似 @image#1:img_v3_0214n_f106592a-c8a5-4ced-96f8-757ee292532g.jpg`,
-} as const;
-const STORY_PROMPTS = {
-    brief: `$research-achievement-storytelling
-成果：910 高峰生命育种智能选配
-材料：论文 PDF、验收记录、产线测试报告
-汇报：面向产业合作方的 1 页成果页`,
-    gaps: `$research-achievement-storytelling
-先不要生成 PPT。基于我提供的材料输出叙事检查卡，按 P0/P1/P2 列出缺口，并标注哪些说法缺少来源。`,
-} as const;
-const SHUSHENG_IP_PROMPTS = {
-    ui: `$shusheng-image-spec
-出一个书生夹着科研平板微笑引路的 3/4 侧面透明底造型，用于新手引导页。`,
-    research: `$shusheng-image-spec
-按 L1 出一个书生手捧磨砂天蓝分子星轨模型的透明底图，用于 AI4S 模型发布 PPT。`,
-} as const;
 
 const SKILLS: SkillChoice[] = [
     {
@@ -76,9 +36,6 @@ const SKILLS: SkillChoice[] = [
         icon: BlocksIcon,
         hue: 'var(--chart-6)',
         tags: ['前端开发', '组件与样式', '合规检查'],
-        prompts: [
-            { id: 'page', label: '页面实现', text: USAGE_PROMPT },
-        ],
     },
     {
         name: 'sage-design-system-new',
@@ -86,10 +43,6 @@ const SKILLS: SkillChoice[] = [
         icon: SparklesIcon,
         hue: 'var(--chart-3)',
         tags: ['前端开发', '最新组件库', 'Token 规范'],
-        prompts: [
-            { id: 'new-page', label: '页面实现', text: NEW_SYSTEM_PROMPTS.page },
-            { id: 'new-manifest', label: '组件核对', text: NEW_SYSTEM_PROMPTS.manifest },
-        ],
     },
     {
         name: 'shusheng-image-spec',
@@ -97,10 +50,6 @@ const SKILLS: SkillChoice[] = [
         icon: WandSparklesIcon,
         hue: 'var(--chart-4)',
         tags: ['全场景生图', '科研与产品', '节日换装'],
-        prompts: [
-            { id: 'ip-ui', label: '产品引导', text: SHUSHENG_IP_PROMPTS.ui },
-            { id: 'ip-research', label: '科研发布配图', text: SHUSHENG_IP_PROMPTS.research },
-        ],
     },
     {
         name: 'generate-interninkstone-cover',
@@ -108,10 +57,6 @@ const SKILLS: SkillChoice[] = [
         icon: ImageIcon,
         hue: 'var(--chart-2)',
         tags: ['图片生成', '科研封面'],
-        prompts: [
-            { id: 'cover-fields', label: '结构化参数', text: COVER_PROMPTS.fields },
-            { id: 'cover-natural', label: '自然语言 + 参考图', text: COVER_PROMPTS.natural },
-        ],
     },
     {
         name: 'research-achievement-storytelling',
@@ -119,10 +64,6 @@ const SKILLS: SkillChoice[] = [
         icon: PresentationIcon,
         hue: 'var(--chart-1)',
         tags: ['成果汇报', 'PPT 生成', '材料核验'],
-        prompts: [
-            { id: 'story-brief', label: '成果页生成', text: STORY_PROMPTS.brief },
-            { id: 'story-gaps', label: '材料缺口检查', text: STORY_PROMPTS.gaps },
-        ],
     },
     {
         name: 'react-cli',
@@ -130,10 +71,6 @@ const SKILLS: SkillChoice[] = [
         icon: BlocksIcon,
         hue: 'var(--chart-6)',
         tags: ['前端脚手架', 'React', '项目初始化'],
-        prompts: [
-            { id: 'react-cli-project', label: '创建项目', text: `$react-cli
-创建一个 React 前端项目，需要路由和中英文切换；请先确认项目名称及其他配置。` },
-        ],
     },
 ];
 
@@ -158,21 +95,21 @@ function downloadPath(name: SkillName): string {
 }
 
 export default function WithAIView(): React.JSX.Element {
-    const [copyState, setCopyState] = useState<{ id: PromptId | LinkPromptId; status: 'copied' | 'error' } | null>(null);
+    const [copyState, setCopyState] = useState<{ name: SkillName; status: 'copied' | 'error' } | null>(null);
     const [openedSkill, setOpenedSkill] = useState<SkillName | null>(null);
     const activeSkill = SKILLS.find(skill => skill.name === openedSkill) ?? null;
 
-    async function copyPrompt(id: PromptId | LinkPromptId, text: string): Promise<void> {
+    async function copyPrompt(name: SkillName): Promise<void> {
         try {
-            await navigator.clipboard.writeText(text);
-            setCopyState({ id, status: 'copied' });
+            await navigator.clipboard.writeText(onlinePrompt(name));
+            setCopyState({ name, status: 'copied' });
         } catch {
-            setCopyState({ id, status: 'error' });
+            setCopyState({ name, status: 'error' });
         }
     }
 
-    function isCopied(id: PromptId | LinkPromptId): boolean {
-        return copyState?.id === id && copyState.status === 'copied';
+    function isCopied(name: SkillName): boolean {
+        return copyState?.name === name && copyState.status === 'copied';
     }
 
     return (
@@ -216,15 +153,15 @@ export default function WithAIView(): React.JSX.Element {
                                 className={styles.skillTileAction}
                                 variant="primary"
                                 size="sm"
-                                icon={isCopied(`online:${skill.name}`) ? <CheckIcon /> : <CopyIcon />}
+                                icon={isCopied(skill.name) ? <CheckIcon /> : <CopyIcon />}
                                 aria-label={
-                                    isCopied(`online:${skill.name}`)
+                                    isCopied(skill.name)
                                         ? `已复制 ${skillPackages[skill.name].label} 的提示词`
                                         : `复制 ${skillPackages[skill.name].label} 的提示词给 AI`
                                 }
-                                onClick={() => void copyPrompt(`online:${skill.name}`, onlinePrompt(skill.name))}
+                                onClick={() => void copyPrompt(skill.name)}
                             >
-                                {isCopied(`online:${skill.name}`) ? '已复制' : '复制给 AI'}
+                                {isCopied(skill.name) ? '已复制' : '复制给 AI'}
                             </Button>
                         </div>
                     </article>
@@ -255,16 +192,16 @@ export default function WithAIView(): React.JSX.Element {
                                 ))}
                             </ul>
                         </div>
-                        <section className={styles.skillPrompt} aria-label="链接式提示词">
+                        <section className={styles.skillPrompt} aria-label="提示词">
                             <div className={styles.skillPromptHeader}>
-                                <span>链接式提示词</span>
+                                <span>提示词</span>
                                 <Button
-                                    variant="ghost"
+                                    variant="primary"
                                     size="sm"
-                                    icon={isCopied(`online:${activeSkill.name}`) ? <CheckIcon /> : <CopyIcon />}
-                                    onClick={() => void copyPrompt(`online:${activeSkill.name}`, onlinePrompt(activeSkill.name))}
+                                    icon={isCopied(activeSkill.name) ? <CheckIcon /> : <CopyIcon />}
+                                    onClick={() => void copyPrompt(activeSkill.name)}
                                 >
-                                    {isCopied(`online:${activeSkill.name}`) ? '已复制' : '复制给 AI'}
+                                    {isCopied(activeSkill.name) ? '已复制' : '复制给 AI'}
                                 </Button>
                             </div>
                             <pre><code>{onlinePrompt(activeSkill.name)}</code></pre>
@@ -272,33 +209,11 @@ export default function WithAIView(): React.JSX.Element {
                                 查看 SKILL.md
                             </Button>
                         </section>
-                        <div className={styles.skillPromptList}>
-                            {activeSkill.prompts.map(prompt => (
-                                <section
-                                    className={styles.skillPrompt}
-                                    key={prompt.id}
-                                    aria-label={`${activeSkill.name} · ${prompt.label}提示词`}
-                                >
-                                    <div className={styles.skillPromptHeader}>
-                                        <span>{prompt.label}</span>
-                                        <Button
-                                            variant="ghost"
-                                            size="sm"
-                                            icon={isCopied(prompt.id) ? <CheckIcon /> : <CopyIcon />}
-                                            onClick={() => void copyPrompt(prompt.id, prompt.text)}
-                                        >
-                                            {isCopied(prompt.id) ? '已复制' : '复制'}
-                                        </Button>
-                                    </div>
-                                    <pre><code>{prompt.text}</code></pre>
-                                </section>
-                            ))}
-                        </div>
                         <div className={styles.skillDetailFooter}>
                             <span className={styles.skillDetailHint}>
                                 {copyState?.status === 'error' ? '复制失败，请手动选择提示词。' : '完整包包含配套脚本、模板和素材。'}
                             </span>
-                            <Button variant="primary" icon={<DownloadIcon />} href={downloadPath(activeSkill.name)} download>
+                            <Button variant="secondary" icon={<DownloadIcon />} href={downloadPath(activeSkill.name)} download>
                                 下载此 Skill
                             </Button>
                         </div>
