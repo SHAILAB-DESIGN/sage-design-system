@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { unzipSync } from 'fflate';
+import { unzipSync, zipSync } from 'fflate';
 
 const metadata = new URL('../src/skill-packages.json', import.meta.url);
 const publicDirectory = new URL('../public/', import.meta.url);
@@ -15,8 +15,13 @@ const index = [
     '',
 ];
 
-for (const [name, { label, archive, entry, summary }] of Object.entries(skills)) {
-    const bytes = await readFile(new URL(`downloads/${archive}`, publicDirectory));
+for (const [name, { label, archive, entry, source: sourcePath, summary }] of Object.entries(skills)) {
+    const archiveUrl = new URL(`downloads/${archive}`, publicDirectory);
+    if (sourcePath) {
+        const sourceBytes = await readFile(new URL(`../${sourcePath}`, import.meta.url));
+        await writeFile(archiveUrl, zipSync({ [entry]: sourceBytes }, { mtime: new Date(2020, 0, 1) }));
+    }
+    const bytes = await readFile(archiveUrl);
     const unpacked = unzipSync(bytes, { filter: file => file.name === entry });
     if (!unpacked[entry]) throw new Error(`Missing ${entry} in ${archive}`);
 

@@ -34,6 +34,14 @@
         "summary": "把论文与实验材料整理成可核验的科研成果叙事，并生成可编辑 PPT。",
         "promptInstruction": "根据我提供的材料整理一份可核验的科研成果叙事，并按我的要求输出汇报稿或可编辑 PPT"
     },
+    "sage-theme-generator": {
+        "label": "主题配置生成",
+        "archive": "sage-theme-generator.zip",
+        "entry": "sage-theme-generator/SKILL.md",
+        "source": "skills/sage-theme-generator/SKILL.md",
+        "summary": "按端砚主题规则生成可导入预览的 JSON。",
+        "promptInstruction": "生成一套新风格，并输出可导入的主题 JSON"
+    },
     "react-cli": {
         "label": "React 项目脚手架",
         "archive": "xlab-web-react-cli-skill.zip",

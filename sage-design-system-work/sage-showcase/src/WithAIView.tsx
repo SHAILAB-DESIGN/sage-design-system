@@ -13,8 +13,8 @@ import {
 import { Button, Modal, Tag } from '@inkstone/ui';
 import styles from './app.module.css';
 import skillPackages from './skill-packages.json';
+import { downloadPath, onlinePrompt, THEME_SKILL, type SkillName } from './skill-links';
 
-type SkillName = keyof typeof skillPackages;
 
 type SkillChoice = {
     /** Skill 目录名，也是卡片上的唯一标识。 */
@@ -66,6 +66,13 @@ const SKILLS: SkillChoice[] = [
         tags: ['成果汇报', 'PPT 生成', '材料核验'],
     },
     {
+        name: THEME_SKILL,
+        description: '生成可导入主题配置器的 JSON。',
+        icon: WandSparklesIcon,
+        hue: 'var(--chart-4)',
+        tags: ['主题定制', 'JSON'],
+    },
+    {
         name: 'react-cli',
         description: '使用 xlab-web-cli 的 xlab-web 模板创建前端项目，可选路由、中英文、SSO、埋点、会话回放和 CI/CD 配置。使用前请确认 Node 版本及相关仓库和包源的访问权限。',
         icon: BlocksIcon,
@@ -73,26 +80,6 @@ const SKILLS: SkillChoice[] = [
         tags: ['前端脚手架', 'React', '项目初始化'],
     },
 ];
-
-function skillDocPath(name: SkillName): string {
-    return `skills/${name}/SKILL.md`;
-}
-
-function skillDocumentUrl(path: string): string {
-    const configuredBase = import.meta.env.VITE_SKILL_DOCS_BASE_URL?.trim();
-    const base = configuredBase
-        ? new URL(`${configuredBase.replace(/\/+$/, '')}/`)
-        : new URL(import.meta.env.BASE_URL, window.location.href);
-    return new URL(path, base).href;
-}
-
-function onlinePrompt(name: SkillName): string {
-    return `读取 ${skillDocumentUrl(skillDocPath(name))}，${skillPackages[name].promptInstruction}。`;
-}
-
-function downloadPath(name: SkillName): string {
-    return `${import.meta.env.BASE_URL}downloads/${skillPackages[name].archive}`;
-}
 
 export default function WithAIView(): React.JSX.Element {
     const [copyState, setCopyState] = useState<{ name: SkillName; status: 'copied' | 'error' } | null>(null);
@@ -112,6 +99,20 @@ export default function WithAIView(): React.JSX.Element {
         return copyState?.name === name && copyState.status === 'copied';
     }
 
+    const activeCopyButton = activeSkill ? (
+        <Button
+            variant="primary"
+            size="sm"
+            icon={isCopied(activeSkill.name) ? <CheckIcon /> : <CopyIcon />}
+            onClick={() => void copyPrompt(activeSkill.name)}
+        >
+            {isCopied(activeSkill.name) ? '已复制' : '复制给 AI'}
+        </Button>
+    ) : null;
+    const copyError = copyState?.status === 'error'
+        ? copyState.name === THEME_SKILL ? '复制失败，可下载 Skill 后发给 AI。' : '复制失败，请选择提示词文字手动复制。'
+        : null;
+
     return (
         <div className={styles.withAiLinks}>
             <div className={styles.skillTileList} aria-label="可用 Skill 列表">
@@ -125,7 +126,7 @@ export default function WithAIView(): React.JSX.Element {
                             variant="link"
                             size="sm"
                             className={styles.skillTileHit}
-                            aria-label={`查看 ${skillPackages[skill.name].label} 的完整说明与提示词`}
+                            aria-label={`查看 ${skillPackages[skill.name].label} 的${skill.name === THEME_SKILL ? '详情' : '完整说明与提示词'}`}
                             onClick={() => setOpenedSkill(skill.name)}
                         />
                         <span className={styles.skillTileIcon} aria-hidden="true">
@@ -163,7 +164,7 @@ export default function WithAIView(): React.JSX.Element {
                 ))}
             </div>
             <span className={styles.skillDetailHint} role="status">
-                {copyState?.status === 'error' ? '复制失败，请选择提示词文字手动复制。' : ''}
+                {copyError}
             </span>
 
             <Modal
@@ -171,43 +172,49 @@ export default function WithAIView(): React.JSX.Element {
                 onCancel={() => setOpenedSkill(null)}
                 title={activeSkill ? skillPackages[activeSkill.name].label : undefined}
                 chrome="sectioned"
-                width={880}
+                width={activeSkill?.name === THEME_SKILL ? 480 : 880}
                 styles={{ body: { maxHeight: '66vh', overflowY: 'auto' } }}
             >
                 {activeSkill ? (
                     <div className={styles.skillDetail}>
-                        <div className={styles.skillDetailHead}>
-                            <code>{activeSkill.name}</code>
-                            <p>{activeSkill.description}</p>
-                            <ul className={styles.skillTagRow} aria-label={`${skillPackages[activeSkill.name].label} 的能力标签`}>
-                                {activeSkill.tags.map(tag => (
-                                    <li key={tag}>
-                                        <Tag size="sm">{tag}</Tag>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                        <section className={styles.skillPrompt} aria-label="提示词">
-                            <div className={styles.skillPromptHeader}>
-                                <span>提示词</span>
-                                <Button
-                                    variant="primary"
-                                    size="sm"
-                                    icon={isCopied(activeSkill.name) ? <CheckIcon /> : <CopyIcon />}
-                                    onClick={() => void copyPrompt(activeSkill.name)}
-                                >
-                                    {isCopied(activeSkill.name) ? '已复制' : '复制给 AI'}
-                                </Button>
-                            </div>
-                            <pre><code>{onlinePrompt(activeSkill.name)}</code></pre>
-                        </section>
+                        {activeSkill.name === THEME_SKILL ? (
+                            <div className={styles.skillDetailHead}><p>{activeSkill.description}</p></div>
+                        ) : (
+                            <>
+                                <div className={styles.skillDetailHead}>
+                                    <code>{activeSkill.name}</code>
+                                    <p>{activeSkill.description}</p>
+                                    <ul className={styles.skillTagRow} aria-label={`${skillPackages[activeSkill.name].label} 的能力标签`}>
+                                        {activeSkill.tags.map(tag => (
+                                            <li key={tag}>
+                                                <Tag size="sm">{tag}</Tag>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                                <section className={styles.skillPrompt} aria-label="提示词">
+                                    <div className={styles.skillPromptHeader}>
+                                        <span>提示词</span>
+                                        {activeCopyButton}
+                                    </div>
+                                    <pre><code>{onlinePrompt(activeSkill.name)}</code></pre>
+                                </section>
+                            </>
+                        )}
                         <div className={styles.skillDetailFooter}>
-                            <span className={styles.skillDetailHint}>
-                                {copyState?.status === 'error' ? '复制失败，请手动选择提示词。' : '完整包包含配套脚本、模板和素材。'}
-                            </span>
+                            {activeSkill.name === THEME_SKILL ? (
+                                copyState?.name === activeSkill.name && copyError && (
+                                    <span className={styles.skillDetailHint}>{copyError}</span>
+                                )
+                            ) : (
+                                <span className={styles.skillDetailHint}>
+                                    {copyState?.status === 'error' ? '复制失败，请手动选择提示词。' : '完整包包含配套脚本、模板和素材。'}
+                                </span>
+                            )}
                             <Button variant="secondary" icon={<DownloadIcon />} href={downloadPath(activeSkill.name)} download>
                                 下载此 Skill
                             </Button>
+                            {activeSkill.name === THEME_SKILL ? activeCopyButton : null}
                         </div>
                     </div>
                 ) : null}

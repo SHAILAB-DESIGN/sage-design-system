@@ -21,6 +21,8 @@ import {
     UploadIcon,
 } from '@inkstone/icons';
 import { ConfigProvider } from 'antd';
+import { onlinePrompt, THEME_SKILL } from './skill-links';
+import { loadSavedThemePresets, matchesSavedTheme, saveThemePreset, SAVED_PRESET_KEY_PREFIX } from './saved-theme-presets';
 import {
     Avatar,
     Button,
@@ -31,6 +33,8 @@ import {
     FormField,
     Input,
     ListItem,
+    Modal,
+    ModalFooter,
     PanelHeader,
     PillTabs,
     Progress,
@@ -50,7 +54,6 @@ import {
     Upload,
     type TableColumnsType,
 } from '@inkstone/ui';
-import { contrastRatio } from './theme-lab';
 import {
     activeThemePreset,
     applyBrand,
@@ -60,7 +63,6 @@ import {
     defaultSettings,
     effectiveMode,
     effectiveRoles,
-    mixColor,
     parseSettings,
     roleGroups,
     roleKeys,
@@ -69,6 +71,7 @@ import {
     themePreviewAntd,
     themePreviewStyle,
     type Mode,
+    type RoleColors,
     type RoleKey,
     type Settings,
 } from './theme-config-model';
@@ -83,6 +86,23 @@ const BASIC_GROUPS: Array<{ name: string; roles: RoleKey[] }> = [
 ];
 const QUICK_COLORS = ['#1554a8', '#8c40bf', '#359b8b', '#6e8a49', '#c58d3d', '#c96b68', '#667085'];
 const TITLE_FONTS = ['Source Han Serif CN', 'Noto Serif SC', 'Songti SC', 'PingFang SC'];
+const PRESET_SWATCH_ROLES = ['canvas', 'surface', 'primary', 'link'] as const;
+
+type PresetOption = { value: string; label: string; colors: RoleColors };
+type PresetSelectOption = PresetOption | { label: string; options: PresetOption[] };
+
+function ThemePresetLabel({ name, colors }: { name: string; colors: RoleColors }): React.JSX.Element {
+    return (
+        <span className={styles.themeConfigPresetLabel}>
+            <span className={styles.themeConfigPresetName}>{name}</span>
+            <span className={styles.themeConfigPresetSwatches} aria-hidden="true">
+                {PRESET_SWATCH_ROLES.map(role => (
+                    <span key={role} className={styles.themeConfigPresetSwatch} style={{ backgroundColor: colors[role] }} />
+                ))}
+            </span>
+        </span>
+    );
+}
 
 function loadSettings(): Settings {
     try {
@@ -91,16 +111,6 @@ function loadSettings(): Settings {
     } catch {
         return defaultSettings();
     }
-}
-
-function downloadSettings(settings: Settings): void {
-    const blob = new Blob([JSON.stringify(settings, null, 2)], { type: 'application/json' });
-    const href = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = href;
-    link.download = 'sage-theme-settings.json';
-    link.click();
-    URL.revokeObjectURL(href);
 }
 
 function ColorControl({
@@ -599,7 +609,7 @@ function PreviewSidebar({ active }: { active: string }): React.JSX.Element {
     );
 }
 
-function SettingsPreview({ settings, requestedMode }: { settings: Settings; requestedMode: Mode }): React.JSX.Element {
+function SettingsPreview({ settings, requestedMode, isCandidate }: { settings: Settings; requestedMode: Mode; isCandidate: boolean }): React.JSX.Element {
     const [preview, setPreview] = useState('website');
     const mode = effectiveMode(requestedMode, settings);
     const product = preview === 'projects' || preview === 'dashboard';
@@ -617,7 +627,7 @@ function SettingsPreview({ settings, requestedMode }: { settings: Settings; requ
                         { value: 'dashboard', label: '数据看板' },
                     ]}
                 />
-                <Tag>{mode === 'light' ? '浅色预览' : '深色预览'}</Tag>
+                <Tag>{isCandidate ? '候选 · ' : ''}{mode === 'light' ? '浅色预览' : '深色预览'}</Tag>
             </div>
             <ConfigProvider theme={themePreviewAntd(settings, mode)}>
                 <div
@@ -652,30 +662,50 @@ export default function ThemeConfigView({ theme }: { theme: Mode }): React.JSX.E
     const [group, setGroup] = useState('all');
     const [modifiedOnly, setModifiedOnly] = useState(false);
     const [status, setStatus] = useState('配置仅保存为本地实验草稿，不会覆盖项目 Token。');
-    const [prompt, setPrompt] = useState('把圆角改为 10，使用宽松密度。');
     const [candidate, setCandidate] = useState<Settings | null>(null);
-    const [endpoint, setEndpoint] = useState('');
-    const [model, setModel] = useState('');
-    const [apiKey, setApiKey] = useState('');
-    const [aiBusy, setAiBusy] = useState(false);
-    const [aiError, setAiError] = useState('');
+    const [savedPresets, setSavedPresets] = useState(loadSavedThemePresets);
+    const [selectedPresetId, setSelectedPresetId] = useState<string>();
+    const [presetDialogOpen, setPresetDialogOpen] = useState(false);
+    const [presetName, setPresetName] = useState('');
+    const [presetError, setPresetError] = useState('');
+    const [jsonImportOpen, setJsonImportOpen] = useState(false);
+    const [jsonDraft, setJsonDraft] = useState('');
+    const [jsonImportError, setJsonImportError] = useState('');
     const currentRef = useRef(settings);
-    const abortRef = useRef<AbortController | null>(null);
     const mode = effectiveMode(theme, settings);
     const colors = effectiveRoles(mode, settings);
+    const brandColor = settings.branding?.[mode].color
+        ?? (/^#[a-f\d]{6}$/i.test(colors.link) ? colors.link : defaultRoles(mode).link);
     const activePreset = activeThemePreset(settings);
+    const builtInOptions = themePresets.map(preset => ({
+        value: preset.id, label: preset.name, colors: preset.colors[theme] ?? preset.colors.light,
+    }));
+    const savedOptions = savedPresets.map(preset => ({
+        value: preset.id, label: preset.name, colors: effectiveRoles(effectiveMode(theme, preset.settings), preset.settings),
+        matchesCurrent: matchesSavedTheme(preset.settings, settings),
+    }));
+    const matchingOptions = [
+        ...savedOptions.filter(option => option.matchesCurrent),
+        ...builtInOptions.filter(option => option.value === activePreset?.id),
+    ];
+    const selectedPreset = matchingOptions.find(option => option.value === selectedPresetId) ?? matchingOptions[0];
+    const previewCandidate = tab === 'ai' ? candidate : null;
+    const previewColors = previewCandidate ? effectiveRoles(effectiveMode(theme, previewCandidate), previewCandidate) : colors;
 
     useEffect(() => {
         currentRef.current = settings;
         try {
             window.localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
         } catch {
-            setStatus('浏览器存储不可用，请导出 JSON 备份当前主题。');
+            setStatus('浏览器存储不可用，当前主题无法自动保存。');
         }
     }, [settings]);
 
     useEffect(() => {
         function sync(event: StorageEvent): void {
+            if (event.key === null || event.key.startsWith(SAVED_PRESET_KEY_PREFIX)) {
+                setSavedPresets(loadSavedThemePresets());
+            }
             if (event.key === STORAGE_KEY && event.newValue) {
                 try {
                     const next = parseSettings(JSON.parse(event.newValue));
@@ -691,7 +721,6 @@ export default function ThemeConfigView({ theme }: { theme: Mode }): React.JSX.E
         window.addEventListener('storage', sync);
         return () => {
             window.removeEventListener('storage', sync);
-            abortRef.current?.abort();
         };
     }, []);
 
@@ -702,11 +731,41 @@ export default function ThemeConfigView({ theme }: { theme: Mode }): React.JSX.E
         setFuture([]);
         currentRef.current = parsed;
         setSettings(parsed);
+        setCandidate(null);
         setStatus(message);
     }
 
     function update(recipe: (current: Settings) => Settings, message?: string): void {
         commit(recipe(currentRef.current), message);
+    }
+
+    function selectThemePreset(id: string | null): void {
+        if (id === null) return;
+        const saved = savedPresets.find(preset => preset.id === id);
+        setSelectedPresetId(id);
+        if (saved) {
+            commit(saved.settings);
+            setStatus(`已应用主题预设“${saved.name}”。`);
+        } else {
+            const preset = themePresets.find(item => item.id === id);
+            update(current => applyThemePreset(current, id), `已应用主题预设“${preset?.name ?? id}”。`);
+        }
+    }
+
+    function saveCandidatePreset(): void {
+        const name = presetName.trim();
+        if (!candidate || !name) return;
+        try {
+            if (!saveThemePreset(name, candidate)) {
+                setPresetError('已有同名预设，请换个名字。');
+                return;
+            }
+            setSavedPresets(loadSavedThemePresets());
+            setPresetDialogOpen(false);
+            setStatus(`已保存预设“${name}”。可在「基础配置」中选用。`);
+        } catch {
+            setPresetError('浏览器无法保存预设，请重试。');
+        }
     }
 
     function undo(): void {
@@ -716,6 +775,7 @@ export default function ThemeConfigView({ theme }: { theme: Mode }): React.JSX.E
         setPast(items => items.slice(0, -1));
         currentRef.current = previous;
         setSettings(previous);
+        setCandidate(null);
         setStatus('已撤销上一步修改。');
     }
 
@@ -726,6 +786,7 @@ export default function ThemeConfigView({ theme }: { theme: Mode }): React.JSX.E
         setFuture(items => items.slice(1));
         currentRef.current = next;
         setSettings(next);
+        setCandidate(null);
         setStatus('已重做修改。');
     }
 
@@ -738,120 +799,48 @@ export default function ThemeConfigView({ theme }: { theme: Mode }): React.JSX.E
         });
     }
 
+    async function copyThemePrompt(): Promise<void> {
+        try {
+            await navigator.clipboard.writeText(onlinePrompt(THEME_SKILL));
+            setStatus('已复制提示词，可粘贴到你常用的 AI。');
+        } catch {
+            setStatus('复制失败，请重试。');
+        }
+    }
+
+    function readThemeJson(text: string): Settings {
+        const content = text.trim().replace(/^```(?:json)?[^\S\r\n]*\r?\n([\s\S]*?)\r?\n```$/i, '$1');
+        try {
+            return parseSettings(JSON.parse(content));
+        } catch (error) {
+            if (error instanceof SyntaxError) throw new Error('请提供完整的主题 JSON 对象，检查是否混入了说明文字。');
+            throw error;
+        }
+    }
+
+    function previewImportedTheme(imported: Settings): void {
+        setCandidate(imported);
+        setTab('ai');
+        setStatus('已载入候选主题。可切换场景预览，满意后存为预设。');
+    }
+
+    function previewPastedTheme(): void {
+        try {
+            previewImportedTheme(readThemeJson(jsonDraft));
+            setJsonImportOpen(false);
+            setJsonDraft('');
+            setJsonImportError('');
+        } catch (error) {
+            setJsonImportError(error instanceof Error ? error.message : '请检查主题 JSON。');
+        }
+    }
+
     async function importTheme(file: File): Promise<void> {
         try {
             if (file.size > 1024 * 1024) throw new Error('主题文件不能超过 1 MB');
-            const parsed = parseSettings(JSON.parse(await file.text()));
-            commit(parsed);
-            setStatus(`已导入主题文件：${file.name}`);
+            previewImportedTheme(readThemeJson(await file.text()));
         } catch (error) {
             setStatus(error instanceof Error ? `导入失败：${error.message}` : '导入失败，请检查 JSON 文件。');
-        }
-    }
-
-    function localInstruction(): Settings | null {
-        const radius = prompt.match(/圆角.*?(\d{1,2})/);
-        const density = prompt.includes('紧凑') ? 'compact' : prompt.includes('宽松') ? 'comfortable' : prompt.includes('标准密度') ? 'standard' : null;
-        if (!radius && !density) return null;
-        return parseSettings({
-            ...currentRef.current,
-            ...(radius ? { radius: Number(radius[1]) } : {}),
-            ...(density ? { density } : {}),
-        });
-    }
-
-    async function generateTheme(): Promise<void> {
-        setAiError('');
-        const local = localInstruction();
-        if (local) {
-            setCandidate(local);
-            setStatus('已根据本地指令生成候选主题，确认后才会应用。');
-            return;
-        }
-        if (!endpoint.trim() || !model.trim()) {
-            setAiError('本地指令仅支持圆角和密度；其他需求请先填写模型服务地址与模型名称。');
-            return;
-        }
-        let url: URL;
-        try {
-            url = new URL(endpoint.trim());
-            const localHost = ['localhost', '127.0.0.1'].includes(url.hostname);
-            if (url.protocol !== 'https:' && !(url.protocol === 'http:' && localHost)) throw new Error();
-        } catch {
-            setAiError('模型服务必须使用 HTTPS；本地开发仅允许 localhost 或 127.0.0.1 的 HTTP 地址。');
-            return;
-        }
-        const controller = new AbortController();
-        abortRef.current = controller;
-        setAiBusy(true);
-        try {
-            const response = await fetch(`${url.toString().replace(/\/$/, '')}/chat/completions`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    ...(apiKey.trim() ? { Authorization: `Bearer ${apiKey.trim()}` } : {}),
-                },
-                body: JSON.stringify({
-                    model: model.trim(),
-                    stream: false,
-                    response_format: { type: 'json_object' },
-                    messages: [
-                        { role: 'system', content: '只返回 JSON 主题补丁。允许字段：colors.light/dark 中的 primary/canvas/surface/text/link/success/warning/error（六位 HEX），radius（0-20），density（compact/standard/comfortable），sans/serif。' },
-                        { role: 'user', content: prompt.trim() },
-                    ],
-                }),
-                signal: controller.signal,
-            });
-            if (!response.ok) throw new Error(`模型服务返回 ${response.status}`);
-            const payload = await response.json() as { choices?: Array<{ message?: { content?: string } }> };
-            const content = payload.choices?.[0]?.message?.content;
-            if (!content) throw new Error('模型没有返回主题内容');
-            const patch = JSON.parse(content.replace(/^```json\s*|\s*```$/g, '')) as {
-                colors?: Partial<Record<Mode, Record<string, string>>>;
-                radius?: number;
-                density?: Settings['density'];
-                sans?: string;
-                serif?: string;
-            };
-            const next = structuredClone(currentRef.current);
-            (['light', 'dark'] as const).forEach(patchMode => {
-                const patchColors = patch.colors?.[patchMode] ?? {};
-                Object.entries(patchColors).forEach(([key, value]) => {
-                    if (!['primary', 'canvas', 'surface', 'text', 'link', 'success', 'warning', 'error'].includes(key) || !/^#[a-f\d]{6}$/i.test(value)) {
-                        throw new Error(`模型返回了不支持的颜色字段：${key}`);
-                    }
-                    next.colors[patchMode][key as RoleKey] = value;
-                    if (key === 'primary') {
-                        next.colors[patchMode].primaryHover = mixColor(value, '#ffffff', 0.13);
-                        next.colors[patchMode].primaryActive = mixColor(value, '#000000', 0.12);
-                    }
-                    if (key === 'link') {
-                        next.colors[patchMode].linkHover = mixColor(value, '#000000', 0.12);
-                        next.colors[patchMode].linkActive = mixColor(value, '#000000', 0.24);
-                        next.colors[patchMode].ring = value;
-                    }
-                });
-            });
-            if (patch.radius !== undefined) next.radius = patch.radius;
-            if (patch.density !== undefined) next.density = patch.density;
-            if (patch.sans !== undefined) next.sans = patch.sans;
-            if (patch.serif !== undefined) next.serif = patch.serif;
-            const parsed = parseSettings(next);
-            (['light', 'dark'] as const).forEach(checkMode => {
-                const check = effectiveRoles(checkMode, parsed);
-                [['text', 'surface'], ['text', 'canvas'], ['primaryText', 'primary'], ['link', 'surface']].forEach(([foreground, background]) => {
-                    const ratio = contrastRatio(check[foreground as RoleKey], check[background as RoleKey]);
-                    if (ratio !== null && ratio < 4.5) throw new Error(`${checkMode} 主题的 ${foreground}/${background} 对比度不足 4.5:1`);
-                });
-            });
-            setCandidate(parsed);
-            setStatus('模型候选已通过格式与关键对比度检查，确认后才会应用。');
-        } catch (error) {
-            if (error instanceof DOMException && error.name === 'AbortError') setAiError('已停止生成。');
-            else setAiError(error instanceof Error ? `生成失败：${error.message}` : '生成失败，请检查模型服务与返回内容。');
-        } finally {
-            setAiBusy(false);
-            abortRef.current = null;
         }
     }
 
@@ -880,54 +869,45 @@ export default function ThemeConfigView({ theme }: { theme: Mode }): React.JSX.E
         <div className={styles.themeConfigLayout}>
             <section className={styles.themeConfigControls}>
                 <div className={styles.themeConfigToolbar}>
-                    <div>
+                    <PillTabs
+                        aria-label="主题配置工作区"
+                        value={tab}
+                        onValueChange={setTab}
+                        items={[
+                            { value: 'editor', label: '基础配置' },
+                            { value: 'ai', label: 'AI 定制' },
+                        ]}
+                    />
+                    <div className={styles.themeConfigToolbarActions}>
                         <Tooltip title="撤销"><Button variant="ghost" size="sm" shape="circle" icon={<Undo2Icon />} aria-label="撤销" disabled={!past.length} onClick={undo} /></Tooltip>
                         <Tooltip title="重做"><Button variant="ghost" size="sm" shape="circle" icon={<Redo2Icon />} aria-label="重做" disabled={!future.length} onClick={redo} /></Tooltip>
-                    </div>
-                    <div>
-                        <Upload
-                            accept=".json,application/json"
-                            multiple={false}
-                            maxCount={1}
-                            showUploadList={false}
-                            beforeUpload={file => {
-                                void importTheme(file);
-                                return false;
-                            }}
-                        >
-                            <Button variant="ghost" size="sm" icon={<UploadIcon />}>导入</Button>
-                        </Upload>
-                        <Button variant="ghost" size="sm" icon={<DownloadIcon />} onClick={() => { downloadSettings(settings); setStatus('已创建主题 JSON 下载任务。'); }}>导出</Button>
                         <Tooltip title="恢复默认主题"><Button variant="ghost" size="sm" shape="circle" icon={<RotateCcwIcon />} aria-label="恢复默认主题" onClick={() => { commit(defaultSettings(), '已恢复 Sage Inkstone 默认主题。'); setCandidate(null); }} /></Tooltip>
                     </div>
                 </div>
-                <PillTabs
-                    className={styles.themeConfigWorkspaceTabs}
-                    aria-label="主题配置工作区"
-                    value={tab}
-                    onValueChange={setTab}
-                    items={[
-                        { value: 'editor', label: '基础配置' },
-                        { value: 'ai', label: 'AI 定制' },
-                    ]}
-                />
-                <div className={styles.themeConfigOptionsRow}>
-                    <div className={styles.themeConfigPresetControl}>
-                        <span>主题预设</span>
-                        <Select
-                            aria-label="主题预设"
-                            className={styles.themeConfigPresetSelect}
-                            value={activePreset?.id}
-                            placeholder="自定义主题"
-                            onChange={id => {
-                                const preset = themePresets.find(item => item.id === id);
-                                update(current => applyThemePreset(current, id), `已应用主题预设“${preset?.name ?? id}”。`);
-                            }}
-                            options={themePresets.map(preset => ({ value: preset.id, label: preset.name }))}
-                        />
+                {tab === 'editor' ? (
+                    <div className={styles.themeConfigOptionsRow}>
+                        <div className={styles.themeConfigPresetControl}>
+                            <span>主题预设</span>
+                            <Select<string | null, PresetSelectOption>
+                                aria-label="主题预设"
+                                className={styles.themeConfigPresetSelect}
+                                value={selectedPreset?.value ?? null}
+                                placeholder="自定义主题"
+                                popupMatchSelectWidth={false}
+                                onChange={selectThemePreset}
+                                options={savedOptions.length ? [
+                                    { label: '本地预设', options: savedOptions },
+                                    { label: '内置预设', options: builtInOptions },
+                                ] : builtInOptions}
+                                optionRender={({ data }) => 'colors' in data
+                                    ? <ThemePresetLabel name={data.label} colors={data.colors} />
+                                    : data.label}
+                                labelRender={({ label }) => selectedPreset ? <ThemePresetLabel name={selectedPreset.label} colors={selectedPreset.colors} /> : label}
+                            />
+                        </div>
+                        <label className={styles.themeConfigAdvancedToggle}><span>高级</span><Switch aria-label="高级" checked={editorMode === 'advanced'} onChange={checked => setEditorMode(checked ? 'advanced' : 'basic')} /></label>
                     </div>
-                    <label className={styles.themeConfigAdvancedToggle}><span>高级</span><Switch aria-label="高级" checked={editorMode === 'advanced'} onChange={checked => { setEditorMode(checked ? 'advanced' : 'basic'); setTab('editor'); }} /></label>
-                </div>
+                ) : null}
                 <div className={styles.themeConfigControlBody}>
                     {tab === 'editor' ? (
                         <>
@@ -935,12 +915,12 @@ export default function ThemeConfigView({ theme }: { theme: Mode }): React.JSX.E
                                 <>
                                     <section className={`${styles.themeConfigGroup} ${styles.themeConfigBrandGroup}`}>
                                         <div className={styles.themeConfigGroupHeading}><h3>品牌色</h3><span>{mode === 'light' ? '浅色' : '深色'}主题</span></div>
-                                        <BrandControl value={settings.branding?.[mode].color ?? defaultRoles(mode).link} onCommit={color => update(current => applyBrand(current, mode, color), '品牌色及关联角色已更新。')} />
+                                        <BrandControl value={brandColor} onCommit={color => update(current => applyBrand(current, mode, color), '品牌色及关联角色已更新。')} />
                                         <div className={styles.themeConfigQuickColors} role="group" aria-label="快捷品牌色">
-                                            {QUICK_COLORS.map(color => <Tooltip key={color} title={color}><Button variant="ghost" size="sm" shape="circle" className={styles.themeConfigQuickColor} style={{ background: color }} aria-label={`使用品牌色 ${color}`} aria-pressed={(settings.branding?.[mode].color ?? defaultRoles(mode).link).toLowerCase() === color} onClick={() => update(current => applyBrand(current, mode, color), '品牌色及关联角色已更新。')} /></Tooltip>)}
+                                            {QUICK_COLORS.map(color => <Tooltip key={color} title={color}><Button variant="ghost" size="sm" shape="circle" className={styles.themeConfigQuickColor} style={{ background: color }} aria-label={`使用品牌色 ${color}`} aria-pressed={brandColor.toLowerCase() === color} onClick={() => update(current => applyBrand(current, mode, color), '品牌色及关联角色已更新。')} /></Tooltip>)}
                                         </div>
                                         <div className={styles.themeConfigPalette} role="group" aria-label="品牌色阶">
-                                            {brandPalette(settings.branding?.[mode].color ?? defaultRoles(mode).link).map((color, index) => <Tooltip key={`${color}-${index}`} title={color}><Button variant="ghost" size="sm" style={{ background: color }} aria-label={`使用品牌色阶 ${index + 1}：${color}`} onClick={() => update(current => applyBrand(current, mode, color), '品牌色及关联角色已更新。')} /></Tooltip>)}
+                                            {brandPalette(brandColor).map((color, index) => <Tooltip key={`${color}-${index}`} title={color}><Button variant="ghost" size="sm" style={{ background: color }} aria-label={`使用品牌色阶 ${index + 1}：${color}`} onClick={() => update(current => applyBrand(current, mode, color), '品牌色及关联角色已更新。')} /></Tooltip>)}
                                         </div>
                                     </section>
                                     {BASIC_GROUPS.map(basicGroup => <section className={styles.themeConfigGroup} key={basicGroup.name}><div className={styles.themeConfigGroupHeading}><h3>{basicGroup.name}</h3></div>{basicGroup.roles.map(renderColor)}</section>)}
@@ -968,24 +948,76 @@ export default function ThemeConfigView({ theme }: { theme: Mode }): React.JSX.E
 
                     {tab === 'ai' ? (
                         <div className={styles.themeAiPanel}>
-                            <div className={styles.themeConfigSectionHeading}><div><h2>AI 定制</h2><p>先生成隔离候选，确认后才会应用到预览。</p></div><SparklesIcon /></div>
-                            <Callout tone="info" title="密钥不持久化">API Key 仅保存在当前页面内存中，刷新即清除，也不会进入主题文件或本地存储。</Callout>
-                            <FormField label="描述想要的主题" htmlFor="theme-ai-prompt"><Input.TextArea id="theme-ai-prompt" rows={4} value={prompt} onChange={event => setPrompt(event.target.value)} placeholder="例如：把圆角改为 10，使用宽松密度。" /></FormField>
-                            <div className={styles.themeAiActions}><Button variant="primary" icon={<SparklesIcon />} loading={aiBusy} disabled={!prompt.trim()} onClick={() => void generateTheme()}>{aiBusy ? '正在生成' : '生成候选主题'}</Button>{aiBusy ? <Button variant="secondary" onClick={() => abortRef.current?.abort()}>停止</Button> : null}</div>
-                            <details className={styles.themeModelSettings}>
-                                <summary>模型服务设置（可选）</summary>
-                                <FormField label="服务地址" htmlFor="theme-model-url"><Input id="theme-model-url" value={endpoint} onChange={event => setEndpoint(event.target.value)} placeholder="https://api.example.com/v1" /></FormField>
-                                <FormField label="模型名称" htmlFor="theme-model-name"><Input id="theme-model-name" value={model} onChange={event => setModel(event.target.value)} placeholder="输入模型 ID" /></FormField>
-                                <FormField label="API Key" htmlFor="theme-model-key"><Input id="theme-model-key" type="password" value={apiKey} onChange={event => setApiKey(event.target.value)} placeholder="仅本次页面会话使用" autoComplete="off" /></FormField>
-                            </details>
-                            {aiError ? <Callout tone="error" title="无法生成主题">{aiError}</Callout> : null}
-                            {candidate ? <section className={styles.themeCandidate}><div className={styles.themeConfigGroupHeading}><h3>候选主题</h3><Tag>尚未应用</Tag></div><div className={styles.themeCandidateSwatches}>{(['canvas', 'surface', 'primary', 'link', 'success'] as RoleKey[]).map(role => <span key={role} style={{ background: effectiveRoles(mode, candidate)[role] }} title={roleRules[role].label} />)}</div><p>圆角 {candidate.radius}px · {{ compact: '紧凑', standard: '标准', comfortable: '宽松' }[candidate.density]} · {candidate.motion ? '标准动效' : '减少动效'}</p><div className={styles.themeAiActions}><Button variant="primary" onClick={() => { commit(candidate, '已应用 AI 候选主题。'); setCandidate(null); }}>预览并应用</Button><Button variant="ghost" onClick={() => setCandidate(null)}>放弃</Button></div></section> : null}
+                            <section className={styles.themeAiStep}>
+                                <div className={styles.themeConfigSectionHeading}>
+                                    <div><h2>预览风格</h2><p>上传或粘贴生成的 JSON。</p></div>
+                                    <Button variant="primary" size="xs" icon={<CopyIcon />} onClick={() => void copyThemePrompt()}>复制给 AI</Button>
+                                </div>
+                                <div className={styles.themeAiImportActions}>
+                                    <Upload
+                                        accept=".json,application/json"
+                                        multiple={false}
+                                        maxCount={1}
+                                        showUploadList={false}
+                                        beforeUpload={file => {
+                                            void importTheme(file);
+                                            return false;
+                                        }}
+                                    >
+                                        <Button variant="secondary" icon={<UploadIcon />}>上传 JSON</Button>
+                                    </Upload>
+                                    <Button variant="secondary" aria-haspopup="dialog" onClick={() => setJsonImportOpen(true)}>粘贴 JSON</Button>
+                                </div>
+                                {candidate ? (
+                                    <section className={styles.themeCandidate}>
+                                        <div className={styles.themeConfigGroupHeading}><h3>候选主题</h3><Tag>预览中</Tag></div>
+                                        <div className={styles.themeCandidateSwatches}>{PRESET_SWATCH_ROLES.map(role => <span key={role} style={{ background: previewColors[role] }} title={roleRules[role].label} />)}</div>
+                                        <p>圆角 {candidate.radius}px · {{ compact: '紧凑', standard: '标准', comfortable: '宽松' }[candidate.density]} · {candidate.motion ? '标准动效' : '减少动效'}</p>
+                                        <div className={styles.themeAiActions}>
+                                            <Button variant="primary" aria-haspopup="dialog" onClick={() => {
+                                                setPresetName('');
+                                                setPresetError('');
+                                                setPresetDialogOpen(true);
+                                            }}>存为预设</Button>
+                                            <Button variant="ghost" onClick={() => { setCandidate(null); setStatus('已退出候选预览。'); }}>放弃</Button>
+                                        </div>
+                                    </section>
+                                ) : null}
+                            </section>
+                            <Modal open={presetDialogOpen} onCancel={() => setPresetDialogOpen(false)} title="存为预设" chrome="sectioned" width={420}>
+                                <div className={styles.themeAiStep}>
+                                    <FormField label="预设名称" htmlFor="theme-preset-name">
+                                        <Input id="theme-preset-name" autoFocus maxLength={40} value={presetName} placeholder="例如：雨后松林" onChange={event => {
+                                            setPresetName(event.target.value);
+                                            setPresetError('');
+                                        }} onPressEnter={event => {
+                                            if (!event.nativeEvent.isComposing) saveCandidatePreset();
+                                        }} />
+                                    </FormField>
+                                    {presetError ? <Callout tone="error" title="无法保存预设">{presetError}</Callout> : null}
+                                </div>
+                                <ModalFooter>
+                                    <Button variant="primary" disabled={!presetName.trim() || !candidate} onClick={saveCandidatePreset}>保存</Button>
+                                </ModalFooter>
+                            </Modal>
+                            <Modal open={jsonImportOpen} onCancel={() => setJsonImportOpen(false)} title="粘贴主题 JSON" chrome="sectioned" width={600}>
+                                <div className={styles.themeAiStep}>
+                                    <Input.TextArea aria-label="主题 JSON" rows={10} value={jsonDraft} placeholder="粘贴 AI 返回的完整 JSON" onChange={event => {
+                                        setJsonDraft(event.target.value);
+                                        setJsonImportError('');
+                                    }} />
+                                    {jsonImportError ? <Callout tone="error" title="无法导入主题">{jsonImportError}</Callout> : null}
+                                </div>
+                                <ModalFooter>
+                                    <Button variant="primary" disabled={!jsonDraft.trim()} onClick={previewPastedTheme}>预览主题</Button>
+                                </ModalFooter>
+                            </Modal>
                         </div>
                     ) : null}
                 </div>
                 <span className={styles.themeConfigStatus} role="status" aria-live="polite">{status}</span>
             </section>
-            <SettingsPreview settings={settings} requestedMode={theme} />
+            <SettingsPreview settings={previewCandidate ?? settings} requestedMode={theme} isCandidate={previewCandidate !== null} />
         </div>
     );
 }

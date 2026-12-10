@@ -2665,13 +2665,9 @@
 
 .themeConfigToolbar {
     flex-shrink: 0;
+    flex-wrap: wrap;
     padding: var(--spacing-12) var(--spacing-16);
     border-bottom: var(--dimension-border-width) solid var(--separator);
-}
-
-.themeConfigWorkspaceTabs {
-    flex-shrink: 0;
-    margin: var(--spacing-12) var(--spacing-16) 0;
 }
 
 .themeConfigControlBody {
@@ -2708,6 +2704,33 @@
     min-width: 0;
 }
 
+.themeConfigPresetLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-8);
+    max-width: 100%;
+    vertical-align: middle;
+}
+
+.themeConfigPresetName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.themeConfigPresetSwatches {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: var(--spacing-4);
+}
+
+.themeConfigPresetSwatch {
+    width: var(--spacing-20);
+    height: var(--spacing-20);
+    border: var(--dimension-border-width) solid color-mix(in srgb, var(--foreground) 36%, transparent);
+    border-radius: var(--radius-sm);
+}
+
 .themeConfigAdvancedToggle {
     display: flex;
     align-items: center;
@@ -2718,8 +2741,9 @@
 }
 
 .themeConfigToolbar,
-.themeConfigToolbar > div,
+.themeConfigToolbarActions,
 .themeAiActions,
+.themeAiImportActions,
 .themeConfigBrandRow,
 .themeConfigPreviewToolbar,
 .themeCaseHeading,
@@ -2740,13 +2764,29 @@
     gap: var(--spacing-12);
 }
 
-.themeConfigToolbar > div {
+.themeConfigToolbarActions {
     gap: var(--spacing-4);
+    margin-inline-start: auto;
 }
 
-.themeAiActions {
+.themeAiActions,
+.themeAiImportActions {
     flex-wrap: wrap;
     gap: var(--spacing-8);
+}
+
+.themeAiImportActions > * {
+    flex: 1 1 8em;
+}
+
+.themeAiImportActions :global(.ant-upload-select),
+.themeAiImportActions :global(.ant-upload-select) > :global(.ant-upload),
+.themeAiImportActions button {
+    width: 100%;
+}
+
+.themeAiImportActions :global(.ant-upload-select) > :global(.ant-upload) {
+    display: block;
 }
 
 .themeConfigControlBody,
@@ -2763,8 +2803,14 @@
 }
 
 .themeAiPanel {
-    gap: var(--spacing-24);
-    padding: var(--spacing-24) var(--spacing-20);
+    gap: var(--spacing-16);
+    padding: var(--spacing-16) var(--spacing-20);
+}
+
+.themeAiStep {
+    display: grid;
+    min-width: 0;
+    gap: var(--spacing-12);
 }
 
 .themeConfigSectionHeading,
@@ -3049,27 +3095,6 @@
 
 .themeCandidateSwatches > span {
     flex: 1;
-}
-
-.themeModelSettings {
-    display: grid;
-    gap: var(--spacing-12);
-    padding: var(--spacing-12);
-    border: var(--dimension-border-width) solid var(--border);
-    border-radius: var(--radius-lg);
-}
-
-.themeModelSettings summary {
-    cursor: pointer;
-    font-weight: var(--font-weight-medium);
-}
-
-.themeModelSettings[open] summary {
-    margin-bottom: var(--spacing-16);
-}
-
-.themeModelSettings[open] {
-    grid-template-columns: minmax(0, 1fr);
 }
 
 .themeCandidate {
@@ -4298,6 +4323,31 @@
     .skillTileIcon > svg {
         width: var(--spacing-20);
         height: var(--spacing-20);
+    }
+
+    .themeConfigOptionsRow {
+        align-items: end;
+    }
+
+    .themeConfigPresetControl {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .themeConfigPresetLabel {
+        gap: var(--spacing-4);
+    }
+
+    .themeConfigPresetSwatches {
+        gap: var(--spacing-2);
+    }
+
+    .themeConfigPresetSwatch {
+        width: var(--spacing-16);
+        height: var(--spacing-16);
+    }
+
+    .themeConfigAdvancedToggle {
+        min-height: var(--control-height-medium);
     }
 
     .metricGrid,
