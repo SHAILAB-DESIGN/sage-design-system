@@ -14,3 +14,15 @@ library-read-*/
 # Download bundles required by the active showcase
 !sage-design-system-work/sage-showcase/public/downloads/*.zip
 !sage-design-system-work/sage-showcase/public/brand-assets/*.zip
+
+# Local archives, references and legacy prototype (keep on disk only)
+/archive/
+/resources/
+/CLEANUP.md
+/sage-design-system-work/*
+!/sage-design-system-work/.gitignore
+!/sage-design-system-work/README.md
+!/sage-design-system-work/sage-showcase/
+!/sage-design-system-work/sage-design-system/
+!/sage-design-system-work/sage-demo-template/
+/sage-design-system-work/sage-showcase/artifacts/
