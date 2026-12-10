@@ -32,14 +32,14 @@ export function Applications() {
     const scenes = [
             { key: 'product', label: '产品应用', children: <>
                 <div className={styles.boundaryBox}>
-                <Comparison yes={['首页问候、新手引导与对话身份', '任务等待、轻量空状态与非阻断式反馈']} no={d.boundary.noItems} /></div>
-                <h3 className={styles.subheading}>场景与形象选择</h3><RuleTable {...d.product} />
-                <details className={styles.disclosure}><summary>尺寸分级与同屏约束</summary><div className={styles.disclosureBody}><RuleList items={d.productSizes} /></div></details>
+                <Comparison yes={d.boundary.yesItems.slice(0, 2)} no={d.boundary.noItems} /></div>
+                <h3 className={styles.subheading}>各场景怎么用</h3><RuleTable {...d.product} />
+                <details className={styles.disclosure}><summary>尺寸与数量</summary><div className={styles.disclosureBody}><RuleList items={d.productSizes} /></div></details>
             </> },
             { key: 'operations', label: '运营传播', children: <>
                 <div className={styles.boundaryBox}>
-                <Comparison yes={['品牌活动、课程社群、节日专题与官网叙事', '与传播主题相关的周边及线下体验']} no={['严肃公告、合规声明与争议说明', '与角色无关的装饰堆叠，或遮挡标题与核心信息']} /></div>
-                <h3 className={styles.subheading}>场景与风格选择</h3><RuleTable {...d.operations} />
+                <Comparison yes={['活动海报、课程社群、节日与官网专题配图', '与活动主题相关的周边和线下物料']} no={['严肃公告、合规声明和争议说明', '仅为装饰而放置书生，或遮挡标题、正文和数据']} /></div>
+                <h3 className={styles.subheading}>各场景怎么用</h3><RuleTable {...d.operations} />
                 <details className={styles.disclosure}><summary>{d.channels.title}</summary><div className={styles.disclosureBody}><RuleTable {...d.channels} /></div></details>
             </> },
     ];
