@@ -10,3 +10,7 @@ dist/
 *.log
 .workbuddy/
 library-read-*/
+
+# Download bundles required by the active showcase
+!sage-design-system-work/sage-showcase/public/downloads/*.zip
+!sage-design-system-work/sage-showcase/public/brand-assets/*.zip

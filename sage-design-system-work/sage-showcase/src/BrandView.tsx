@@ -11,8 +11,7 @@ import styles from './app.module.css';
 
 const BRAND_ORIGIN = 'https://interninkstone-branding.ok.kimi.link';
 const BRAND_MANUAL_URL = `${BRAND_ORIGIN}/#p=2`;
-const BRAND_ASSETS_PAGE_URL = `${BRAND_ORIGIN}/#p=21`;
-const BRAND_ASSET_BASE = `${BRAND_ORIGIN}/assets`;
+const BRAND_ASSET_BASE = `${import.meta.env.BASE_URL}brand-assets`;
 const ALL_ASSETS = {
     url: `${BRAND_ASSET_BASE}/${encodeURIComponent('书生端砚_标识资源.zip')}`,
     fileName: '书生端砚_标识资源.zip',
@@ -161,7 +160,7 @@ export default function BrandView(): React.JSX.Element {
                 <SectionHeading
                     id="brand-logo-title"
                     title="标识与安全范围"
-                    description="X 为标识图形本体高度。所有比例从本体边缘起算，官方文件已内置安全范围。"
+                    description="X 为标识图形本体高度。所有比例从本体边缘起算，标识沿用原版文件的画布与留白。"
                 />
                 <div className={styles.brandLogoRules}>
                     <div className={styles.brandSafeArea} style={brandSurface('#FFFFFF')}>
@@ -260,12 +259,6 @@ export default function BrandView(): React.JSX.Element {
                 <SectionHeading
                     id="brand-download-title"
                     title="官方标识资源"
-                    description="SVG 为矢量源文件，PNG 为透明底 4 倍图；均来自品牌手册第 21 页，已包含 ≥ 0.5X 安全范围。"
-                    action={(
-                        <Button variant="ghost" icon={<ExternalLinkIcon />} href={BRAND_ASSETS_PAGE_URL} target="_blank" rel="noreferrer">
-                            查看资源来源
-                        </Button>
-                    )}
                 />
                 <div className={styles.brandAssetGrid}>
                     {BRAND_ASSETS.map((asset, index) => {
