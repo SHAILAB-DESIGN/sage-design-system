@@ -347,7 +347,7 @@
     display: none;
 }
 
-/* With AI：配图、名称、简介和操作。 */
+/* With AI */
 .skillTileList {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -358,7 +358,10 @@
 .skillTile {
     position: relative;
     display: grid;
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    gap: var(--spacing-8) var(--spacing-16);
+    padding: var(--spacing-20);
     overflow: hidden;
     border: var(--dimension-border-width) solid var(--border);
     border-radius: var(--radius-xl);
@@ -385,63 +388,31 @@
     color: transparent;
 }
 
-/*
- * 80px 配图带：48px 主题图标、48px 间距的单行四格，压在网格背景上。
- * 颜色取卡片辅助色（--skill-hue）最浅的两档：050 作底色、100 作图标，
- * 网格线取两档之间，保证图标比网格重、网格比底色重。
- */
-.skillArt {
-    /* 050 底 / 网格介于两档 / 100 图标：三层次保持「图标最重」的读法。 */
-    --skill-tint-050: color-mix(in srgb, var(--skill-hue) 9%, var(--background));
-    --skill-tint-mesh: color-mix(in srgb, var(--skill-hue) 17%, var(--background));
-    --skill-tint-100: color-mix(in srgb, var(--skill-hue) 30%, var(--background));
-
-    position: relative;
-    display: block;
-    height: calc(var(--spacing-48) + var(--spacing-32));
-    overflow: hidden;
-    border-bottom: var(--dimension-border-width) solid var(--border);
-    background-color: var(--skill-tint-050);
-    background-image:
-        repeating-linear-gradient(to right,
-            var(--skill-tint-mesh) 0 var(--dimension-border-width),
-            transparent var(--dimension-border-width) var(--spacing-24)),
-        repeating-linear-gradient(to bottom,
-            var(--skill-tint-mesh) 0 var(--dimension-border-width),
-            transparent var(--dimension-border-width) var(--spacing-24));
-}
-
-/* 暗色下底色本身极暗，同样的混合比例会看不见，按层次抬比例。 */
-[data-theme='dark'] .skillArt {
-    --skill-tint-050: color-mix(in srgb, var(--skill-hue) 20%, var(--background));
-    --skill-tint-mesh: color-mix(in srgb, var(--skill-hue) 34%, var(--background));
-    --skill-tint-100: color-mix(in srgb, var(--skill-hue) 50%, var(--background));
-}
-
-.skillIconGrid {
-    position: absolute;
-    inset: 0;
+.skillTileIcon {
+    grid-column: 1;
+    grid-row: 1;
     display: grid;
-    grid-template-columns: repeat(auto-fill, var(--spacing-48));
-    grid-auto-rows: var(--spacing-48);
-    place-content: center;
-    gap: var(--spacing-48);
-    overflow: hidden;
-    color: var(--skill-tint-100);
+    place-items: center;
+    align-self: center;
+    inline-size: var(--spacing-48);
+    aspect-ratio: 1;
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--skill-hue) 12%, var(--card));
+    color: var(--skill-hue);
 }
 
-.skillIconGrid > svg {
-    display: block;
-    width: var(--spacing-48);
-    height: var(--spacing-48);
+.skillTileIcon > svg {
+    width: var(--spacing-24);
+    height: var(--spacing-24);
 }
 
-.skillTileBody {
+.skillTileHeading {
+    grid-column: 2;
+    grid-row: 1;
     display: grid;
-    align-content: start;
+    align-content: center;
     min-width: 0;
     gap: var(--spacing-4);
-    padding: var(--spacing-16) var(--spacing-20) 0;
 }
 
 .skillTileLabel {
@@ -451,21 +422,20 @@
 }
 
 .skillTileName {
-    overflow: hidden;
     color: var(--muted-foreground);
     font-size: var(--font-size-md);
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
 }
 
 .skillTileSummary {
-    margin: var(--spacing-4) 0 0;
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
     color: var(--muted-foreground);
     font-size: var(--font-size-md);
     line-height: var(--line-height-body);
 }
 
-/* 能力标签：统一用组件的默认米色（neutral filled），不与配图带的辅助色抢色相。 */
 .skillTagRow {
     display: flex;
     flex-wrap: wrap;
@@ -480,11 +450,17 @@
 }
 
 .skillTileFooter {
-    display: flex;
-    flex-wrap: wrap;
+    grid-column: 2;
+    grid-row: 3;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: var(--spacing-8);
-    padding: var(--spacing-16) var(--spacing-20) var(--spacing-20);
+    gap: var(--spacing-12);
+    margin-block-start: var(--spacing-8);
+}
+
+.skillTileFooter .skillTagRow {
+    margin: 0;
 }
 
 .skillTileAction {
@@ -4310,6 +4286,20 @@
 }
 
 @media (max-width: 40em) {
+    .skillTile {
+        column-gap: var(--spacing-12);
+        padding: var(--spacing-16);
+    }
+
+    .skillTileIcon {
+        inline-size: var(--spacing-40);
+    }
+
+    .skillTileIcon > svg {
+        width: var(--spacing-20);
+        height: var(--spacing-20);
+    }
+
     .metricGrid,
     .capabilityGrid,
     .coverageGrid,
@@ -4431,5 +4421,11 @@
 
     .themeWebsiteHero > div {
         flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 23em) {
+    .skillTileFooter {
+        grid-column: 1 / -1;
     }
 }

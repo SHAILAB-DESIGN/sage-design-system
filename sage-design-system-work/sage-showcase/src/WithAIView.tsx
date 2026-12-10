@@ -21,9 +21,9 @@ type SkillChoice = {
     name: SkillName;
     /** 弹窗里的完整说明。 */
     description: string;
-    /** 卡片顶部配图带里重复排布的主题图标。 */
+    /** Skill 的主题图标。 */
     icon: IconComponent;
-    /** 配图带用的辅助色（设计系统图表的低饱和色系），取它最浅的两档做底与图标。 */
+    /** 图标与衬底使用的设计系统辅助色。 */
     hue: string;
     /** 能力标签，1-3 个，帮助用户快速判断这个 Skill 能做什么。 */
     tags: string[];
@@ -128,18 +128,15 @@ export default function WithAIView(): React.JSX.Element {
                             aria-label={`查看 ${skillPackages[skill.name].label} 的完整说明与提示词`}
                             onClick={() => setOpenedSkill(skill.name)}
                         />
-                        {/* 配图带：48px 主题图标、48px 间距、单行四格，底色与图标取同一辅助色的 050 / 100 档。 */}
-                        <span className={styles.skillArt} aria-hidden="true">
-                            <span className={styles.skillIconGrid}>
-                                {Array.from({ length: 6 }, (_, index) => (
-                                    <skill.icon key={index} size={48} strokeWidth={1.5} />
-                                ))}
-                            </span>
+                        <span className={styles.skillTileIcon} aria-hidden="true">
+                            <skill.icon strokeWidth={1.5} />
                         </span>
-                        <div className={styles.skillTileBody}>
+                        <div className={styles.skillTileHeading}>
                             <span className={styles.skillTileLabel}>{skillPackages[skill.name].label}</span>
                             <code className={styles.skillTileName}>{skill.name}</code>
-                            <p className={styles.skillTileSummary}>{skillPackages[skill.name].summary}</p>
+                        </div>
+                        <p className={styles.skillTileSummary}>{skillPackages[skill.name].summary}</p>
+                        <div className={styles.skillTileFooter}>
                             <ul className={styles.skillTagRow} aria-label={`${skillPackages[skill.name].label} 的能力标签`}>
                                 {skill.tags.map(tag => (
                                     <li key={tag}>
@@ -147,11 +144,9 @@ export default function WithAIView(): React.JSX.Element {
                                     </li>
                                 ))}
                             </ul>
-                        </div>
-                        <div className={styles.skillTileFooter}>
                             <Button
                                 className={styles.skillTileAction}
-                                variant="primary"
+                                variant="secondary"
                                 size="sm"
                                 icon={isCopied(skill.name) ? <CheckIcon /> : <CopyIcon />}
                                 aria-label={
