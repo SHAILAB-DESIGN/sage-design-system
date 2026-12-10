@@ -13,7 +13,7 @@ import {
 import { Button, Modal, Tag } from '@inkstone/ui';
 import styles from './app.module.css';
 
-type PromptId = 'page' | 'cover-fields' | 'cover-natural' | 'story-brief' | 'story-gaps' | 'new-page' | 'new-manifest' | 'ip-ui' | 'ip-research' | 'expert-site';
+type PromptId = 'page' | 'cover-fields' | 'cover-natural' | 'story-brief' | 'story-gaps' | 'new-page' | 'new-manifest' | 'ip-ui' | 'ip-research' | 'expert-site' | 'react-cli-project';
 
 type SkillPrompt = {
     id: PromptId;
@@ -152,6 +152,20 @@ const SKILLS: SkillChoice[] = [
         prompts: [
             { id: 'expert-site', label: '生成接入站点', text: `$expert-discovery
 为我的科研 Agent 生成接入书生端砚的独立前端站点，请先引导我逐项确认所需信息。` },
+        ],
+    },
+    {
+        name: 'react-cli',
+        label: 'React 项目脚手架',
+        summary: '创建 React、TypeScript 和 Vite 项目，按需配置路由、登录与部署。',
+        description: '使用 xlab-web-cli 的 xlab-web 模板创建前端项目，可选路由、中英文、SSO、埋点、会话回放和 CI/CD 配置。使用前请确认 Node 版本及相关仓库和包源的访问权限。',
+        icon: BlocksIcon,
+        hue: 'var(--chart-6)',
+        tags: ['前端脚手架', 'React', '项目初始化'],
+        href: `${import.meta.env.BASE_URL}downloads/xlab-web-react-cli-skill.zip`,
+        prompts: [
+            { id: 'react-cli-project', label: '创建项目', text: `$react-cli
+创建一个 React 前端项目，需要路由和中英文切换；请先确认项目名称及其他配置。` },
         ],
     },
 ];
