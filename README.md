@@ -4,6 +4,10 @@
 
 本项目将品牌、IP、组件、主题、Token 和页面规则汇集到一个工作台中，并提供真实组件调用、业务接入模板及本地合规检查工具，帮助团队从查阅规范走到实际实现。
 
+**在线预览：[打开设计系统工作台](https://shailab-design.github.io/sage-design-system/)**
+
+预览通过 GitHub Pages 发布，`main` 分支更新后自动部署。
+
 ## 包含哪些内容
 
 | 模块 | 内容 | 页面入口 |
@@ -40,7 +44,7 @@ corepack pnpm install --frozen-lockfile
 corepack pnpm dev
 ```
 
-这是私有仓库，克隆前需要有仓库访问权限及有效的 GitHub 身份认证。
+仓库为 Public，可直接克隆；提交代码需要相应的写入权限。
 
 启动后访问 **http://127.0.0.1:5173**；若端口被占用，以终端实际输出为准。开发命令会先同步规范数据、生成布局 Token，再启动 Vite。
 

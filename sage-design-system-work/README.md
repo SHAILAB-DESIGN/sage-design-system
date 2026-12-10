@@ -120,13 +120,15 @@ python3 -m unittest discover -s scripts -p 'test_*.py'
 3. 保留资源目录结构，确认 SVG、PNG、视频、字体与 ZIP 均能访问。
 4. 验证浅色 / 深色主题、直接打开页面 Hash、刷新、公开 Storybook 预览和下载操作。
 
+当前在线预览为 [GitHub Pages 工作台](https://shailab-design.github.io/sage-design-system/)。根目录 `.github/workflows/deploy-pages.yml` 在 `main` 更新时自动安装依赖、同步数据、检查类型、构建并发布。合规报告步骤保留实际结果，现有合规问题会显示在 Actions 摘要中，不阻塞预览发布；类型或构建失败则停止发布。
+
 本地预览生产包，在 `sage-showcase/` 内运行：
 
 ```sh
 corepack pnpm exec vite preview --host 127.0.0.1
 ```
 
-以终端输出的预览端口为准。当前实现默认按域名根路径部署；侧栏仍有以 `/` 开头的资源路径，部署到子目录时需要同时处理 Vite `base` 和应用资源路径，仅修改 `base` 不足以保证所有资源正常。
+以终端输出的预览端口为准。Vite 使用相对 `base`（`./`），侧栏和正式素材通过 `import.meta.env.BASE_URL` 生成路径，支持部署到域名根目录或 GitHub Pages 的仓库子目录。新增资源应沿用该方式，避免写死以 `/` 开头的站点根路径。
 
 Hash 用于页面切换；主题、组件与 Story 等状态可能记录在查询参数中。无需为每个 Hash 配置独立服务端页面。完整品牌手册与公开 Storybook 属于外部链接或预览，联网可用性需单独确认。
 

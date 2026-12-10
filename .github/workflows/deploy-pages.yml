@@ -1,0 +1,58 @@
+name: Deploy design system to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: sage-design-system-work/sage-showcase
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+      - name: Install pnpm
+        run: npm install --global pnpm@10.33.2
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Sync design data and generate tokens
+        run: pnpm data:sync && pnpm tokens:app
+      - name: Generate design compliance report
+        id: compliance
+        continue-on-error: true
+        run: pnpm report:design
+      - name: Record compliance status
+        if: steps.compliance.outcome == 'failure'
+        run: echo 'Design compliance has outstanding findings. See the report step and the site report; preview deployment does not certify compliance.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Build static preview
+        run: pnpm exec vite build
+      - name: Configure Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Upload static site
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: sage-design-system-work/sage-showcase/dist
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
