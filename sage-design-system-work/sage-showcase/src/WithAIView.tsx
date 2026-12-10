@@ -211,10 +211,12 @@ export default function WithAIView(): React.JSX.Element {
                                     {copyState?.status === 'error' ? '复制失败，请手动选择提示词。' : '完整包包含配套脚本、模板和素材。'}
                                 </span>
                             )}
-                            <Button variant="secondary" icon={<DownloadIcon />} href={downloadPath(activeSkill.name)} download>
-                                下载此 Skill
-                            </Button>
-                            {activeSkill.name === THEME_SKILL ? activeCopyButton : null}
+                            <div className={styles.skillDetailFooterActions}>
+                                <Button variant="secondary" icon={<DownloadIcon />} href={downloadPath(activeSkill.name)} download>
+                                    下载此 Skill
+                                </Button>
+                                {activeSkill.name === THEME_SKILL ? activeCopyButton : null}
+                            </div>
                         </div>
                     </div>
                 ) : null}

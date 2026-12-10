@@ -498,6 +498,14 @@
     border-top: var(--dimension-border-width) solid var(--border);
 }
 
+.skillDetailFooterActions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--spacing-8);
+    margin-inline-start: auto;
+}
+
 .skillDetailHint {
     color: var(--muted-foreground);
     font-size: var(--font-size-md);
