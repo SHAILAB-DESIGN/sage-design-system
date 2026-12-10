@@ -1,5 +1,5 @@
 /**
- * packages/icons/CHANGELOG.md 的读写。格式：
+ * packages/icons/CHANGELOG.md 的读写。格式与根仓 CHANGELOG 相同：
  * 顶部固定「## 未发布」，其下按版本倒序排列；每个小节是若干 `- ` 条目。
  */
 import { readFile, writeFile } from 'node:fs/promises';

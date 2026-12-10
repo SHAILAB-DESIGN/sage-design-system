@@ -12,7 +12,7 @@ import {
     type UploadProps,
     type UploadRef,
 } from 'antd';
-import { DownloadIcon, EyeIcon, Trash2Icon } from '@inkstone/icons';
+import { WorkspaceDownloadIcon, EyeIcon, Trash2Icon } from '@inkstone/icons';
 import clsx from 'clsx';
 import { FileKindIcon } from '../../composite/file-kind-icon/file-kind-icon';
 import { LoadingIcon } from '../../composite/loading-icon/loading-icon';
@@ -54,7 +54,9 @@ function renderFileIcon(file: UploadFile): ReactNode {
 /** 操作按钮的名称由 antd 给（删除文件 / 下载文件 / 预览文件），图标只作装饰。 */
 const LIST_ACTION_ICONS = {
     removeIcon: (file: UploadFile) => <Trash2Icon {...iconProps(file)} />,
-    downloadIcon: (file: UploadFile) => <DownloadIcon {...iconProps(file)} />,
+    downloadIcon: (file: UploadFile) => (
+        <WorkspaceDownloadIcon {...iconProps(file)} />
+    ),
     previewIcon: (file: UploadFile) => <EyeIcon {...iconProps(file)} />,
 };
 

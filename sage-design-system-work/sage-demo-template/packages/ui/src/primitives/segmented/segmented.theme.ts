@@ -1,6 +1,15 @@
 import generated from '../../theme/generated/tokens.generated.json';
 import type { ThemeConfig } from 'antd';
 
+export const roundSegmentedTheme = {
+    components: {
+        Segmented: {
+            controlHeightSM: 26,
+            controlPaddingHorizontalSM: 10,
+        },
+    },
+} satisfies ThemeConfig;
+
 function luminance(hex: string): number {
     const [r, g, b] = [1, 3, 5].map(i => {
         const c = parseInt(hex.slice(i, i + 2), 16) / 255;

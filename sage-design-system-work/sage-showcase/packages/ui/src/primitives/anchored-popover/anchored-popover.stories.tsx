@@ -42,8 +42,6 @@ const meta = {
     title: '组件/基础控件/AnchoredPopover',
     tags: ['status-draft'],
     component: RangeAnchorDemo,
-    // 浮层跟着文字定位，文字滚出视口时贴在视口边上，点击才显示。
-    parameters: { overlay: 'click' },
     args: { side: 'top', sideOffset: 8, appearance: 'content' },
 } satisfies Meta<typeof RangeAnchorDemo>;
 

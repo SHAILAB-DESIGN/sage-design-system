@@ -231,35 +231,6 @@ export function useFontScale(): number {
     return useContext(FontScaleContext);
 }
 
-/** 恢复控件的标准圆角，颜色与字体继续继承所在作用域的主题。 */
-export function DefaultControlRadiusProvider({
-    children,
-}: PropsWithChildren): React.JSX.Element {
-    const themeId = useContext(ThemeContext);
-    const radius = generated.themes[themeId].radius;
-    const theme = useMemo(() => {
-        const controlRadius = {
-            borderRadius: radius.md,
-            borderRadiusSM: radius.md,
-            borderRadiusLG: radius.md,
-        };
-        return {
-            // AutoComplete / Select 等控件读取公共 token；仅恢复 Input 不足以隔离侧栏圆角。
-            token: {
-                ...controlRadius,
-                borderRadiusLG: radius.xl,
-            },
-            // 这些组件在基础主题里另有圆角映射，需同步恢复以覆盖父主题的组件配置。
-            components: {
-                Input: controlRadius,
-                Button: controlRadius,
-                Dropdown: { borderRadiusSM: radius.md },
-            },
-        };
-    }, [radius]);
-    return <ConfigProvider theme={theme}>{children}</ConfigProvider>;
-}
-
 export function SidebarAppearanceProvider({
     children,
 }: PropsWithChildren): React.JSX.Element {

@@ -49,8 +49,12 @@ export interface UseResizableWidthOptions {
     readonly initialWidth?: number;
     /** 双击手柄复位到的宽度；不传则不响应双击。 */
     readonly resetWidth?: number;
+    /** Home 是否恢复默认；否则在 `homeEndKeys` 开启时跳到最小宽度。 */
+    readonly homeResets?: boolean;
     /** 还没有自定义宽度时的测量回退（如面板实际宽度），返回值会被夹紧。 */
     readonly measureWidth?: () => number;
+    /** 已提交的自定义宽度；`undefined` 表示恢复默认。 */
+    readonly onWidthChange?: (width: number | undefined) => void;
     /** 拖拽期间加在 `resizingClassTarget` 上的类名（用于光标、禁选等全局样式）。 */
     readonly resizingClassName: string;
     /** 拖拽类名加在 `<html>`（默认）还是 `<body>` 上。 */
@@ -108,6 +112,20 @@ function resizingClassElement(
     return target === 'body' ? document.body : document.documentElement;
 }
 
+function releasePointerCapture(
+    element: HTMLElement | null,
+    pointerId: number
+): void {
+    if (!element) return;
+    try {
+        if (element.hasPointerCapture?.(pointerId)) {
+            element.releasePointerCapture?.(pointerId);
+        }
+    } catch {
+        // The pointer may already be gone; finishing the drag must still continue.
+    }
+}
+
 export function useResizableWidth(
     options: UseResizableWidthOptions
 ): ResizableWidth {
@@ -119,6 +137,9 @@ export function useResizableWidth(
     const widthRef = useRef<number | undefined>(undefined);
     const previousInlineWidthRef = useRef<string | undefined>(undefined);
     const sessionRef = useRef<ResizeSession | undefined>(undefined);
+    const windowListenersCleanupRef = useRef<(() => void) | undefined>(
+        undefined
+    );
     const [width, setWidth] = useState<number | undefined>(
         options.initialWidth
     );
@@ -140,13 +161,17 @@ export function useResizableWidth(
         return clamped;
     }, []);
 
-    const commit = useCallback((nextWidth: number): void => {
+    const commit = useCallback((nextWidth: number | undefined): void => {
         setWidth(nextWidth);
         setBoundsSnapshot(optionsRef.current.getBounds().max);
     }, []);
 
     const apply = useCallback(
-        (nextWidth: number): void => commit(write(nextWidth)),
+        (nextWidth: number): void => {
+            const applied = write(nextWidth);
+            commit(applied);
+            optionsRef.current.onWidthChange?.(applied);
+        },
         [commit, write]
     );
 
@@ -161,15 +186,54 @@ export function useResizableWidth(
         );
     }, []);
 
-    const finish = useCallback((): void => {
+    const reset = useCallback((): void => {
+        widthRef.current = undefined;
+        const { widthProperty, getBounds } = optionsRef.current;
+        document.documentElement.style.removeProperty(widthProperty);
+        handleRef.current?.setAttribute('aria-valuenow', String(readWidth()));
+        commit(undefined);
+        setBoundsSnapshot(getBounds().max);
+        optionsRef.current.onWidthChange?.(undefined);
+    }, [commit, readWidth]);
+
+    const updatePointer = useCallback(
+        (event: Pick<PointerEvent, 'pointerId' | 'clientX'>): boolean => {
+            const session = sessionRef.current;
+            if (!session || session.pointerId !== event.pointerId) return false;
+            const { edge, dragMode = 'delta' } = optionsRef.current;
+            const delta = event.clientX - session.startX;
+            const nextWidth =
+                dragMode === 'absolute'
+                    ? event.clientX
+                    : session.startWidth + (edge === 'right' ? delta : -delta);
+            session.currentWidth = write(nextWidth);
+            return true;
+        },
+        [write]
+    );
+
+    const endResizeSession = useCallback((): ResizeSession | undefined => {
         const session = sessionRef.current;
         sessionRef.current = undefined;
+        const cleanupWindowListeners = windowListenersCleanupRef.current;
+        windowListenersCleanupRef.current = undefined;
+        cleanupWindowListeners?.();
         const { resizingClassName, resizingClassTarget } = optionsRef.current;
         resizingClassElement(resizingClassTarget).classList.remove(
             resizingClassName
         );
-        if (session) commit(session.currentWidth);
-    }, [commit]);
+        if (session) {
+            releasePointerCapture(handleRef.current, session.pointerId);
+        }
+        return session;
+    }, []);
+
+    const finish = useCallback((): void => {
+        const session = endResizeSession();
+        if (!session) return;
+        commit(session.currentWidth);
+        optionsRef.current.onWidthChange?.(session.currentWidth);
+    }, [commit, endResizeSession]);
 
     const sync = useCallback(
         (): void => commit(readWidth()),
@@ -196,12 +260,8 @@ export function useResizableWidth(
 
     useLayoutEffect(
         () => () => {
-            sessionRef.current = undefined;
-            const { widthProperty, resizingClassName, resizingClassTarget } =
-                optionsRef.current;
-            resizingClassElement(resizingClassTarget).classList.remove(
-                resizingClassName
-            );
+            endResizeSession();
+            const { widthProperty } = optionsRef.current;
             const previousWidth = previousInlineWidthRef.current;
             if (previousWidth === undefined) return;
             const rootStyle = document.documentElement.style;
@@ -211,7 +271,7 @@ export function useResizableWidth(
                 rootStyle.removeProperty(widthProperty);
             }
         },
-        []
+        [endResizeSession]
     );
 
     const onPointerDown = useCallback(
@@ -223,6 +283,7 @@ export function useResizableWidth(
             } = optionsRef.current;
             if (event.button !== 0 || !pointerEnabled) return;
             event.preventDefault();
+            if (sessionRef.current) finish();
             const startWidth = readWidth();
             sessionRef.current = {
                 pointerId: event.pointerId,
@@ -234,34 +295,78 @@ export function useResizableWidth(
             resizingClassElement(resizingClassTarget).classList.add(
                 resizingClassName
             );
-            event.currentTarget.setPointerCapture?.(event.pointerId);
+            const pointerId = event.pointerId;
+            const onWindowPointerMove = (pointerEvent: PointerEvent): void => {
+                if (
+                    pointerEvent.target === handleRef.current ||
+                    handleRef.current?.hasPointerCapture?.(pointerId)
+                ) {
+                    return;
+                }
+                if (updatePointer(pointerEvent)) {
+                    pointerEvent.preventDefault();
+                }
+            };
+            const onWindowPointerEnd = (pointerEvent: PointerEvent): void => {
+                if (sessionRef.current?.pointerId !== pointerEvent.pointerId) {
+                    return;
+                }
+                finish();
+            };
+            const onWindowBlur = (): void => finish();
+            const onVisibilityChange = (): void => {
+                if (document.visibilityState === 'hidden') finish();
+            };
+            window.addEventListener('pointermove', onWindowPointerMove, {
+                capture: true,
+                passive: false,
+            });
+            window.addEventListener('pointerup', onWindowPointerEnd, true);
+            window.addEventListener('pointercancel', onWindowPointerEnd, true);
+            window.addEventListener('blur', onWindowBlur);
+            document.addEventListener('visibilitychange', onVisibilityChange);
+            windowListenersCleanupRef.current = () => {
+                window.removeEventListener(
+                    'pointermove',
+                    onWindowPointerMove,
+                    true
+                );
+                window.removeEventListener(
+                    'pointerup',
+                    onWindowPointerEnd,
+                    true
+                );
+                window.removeEventListener(
+                    'pointercancel',
+                    onWindowPointerEnd,
+                    true
+                );
+                window.removeEventListener('blur', onWindowBlur);
+                document.removeEventListener(
+                    'visibilitychange',
+                    onVisibilityChange
+                );
+            };
+            try {
+                event.currentTarget.setPointerCapture?.(pointerId);
+            } catch {
+                // Window-level listeners keep the drag active and finish on release.
+            }
         },
-        [commit, readWidth]
+        [commit, finish, readWidth, updatePointer]
     );
 
     const onPointerMove = useCallback(
         (event: React.PointerEvent<HTMLDivElement>): void => {
-            const session = sessionRef.current;
-            if (!session || session.pointerId !== event.pointerId) return;
-            const { edge, dragMode = 'delta' } = optionsRef.current;
-            const delta = event.clientX - session.startX;
-            const nextWidth =
-                dragMode === 'absolute'
-                    ? event.clientX
-                    : session.startWidth + (edge === 'right' ? delta : -delta);
-            session.currentWidth = write(nextWidth);
-            event.preventDefault();
+            if (updatePointer(event)) event.preventDefault();
         },
-        [write]
+        [updatePointer]
     );
 
     const onPointerEnd = useCallback(
         (event: React.PointerEvent<HTMLDivElement>): void => {
             const session = sessionRef.current;
             if (!session || session.pointerId !== event.pointerId) return;
-            if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
-                event.currentTarget.releasePointerCapture?.(event.pointerId);
-            }
             finish();
         },
         [finish]
@@ -275,6 +380,8 @@ export function useResizableWidth(
                 shiftKeyboardStep,
                 homeEndKeys = false,
                 getBounds,
+                resetWidth,
+                homeResets = false,
             } = optionsRef.current;
             let nextWidth: number;
             if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
@@ -286,6 +393,11 @@ export function useResizableWidth(
                         : keyboardStep;
                 nextWidth = readWidth() + (grows ? step : -step);
             } else if (homeEndKeys && event.key === 'Home') {
+                if (homeResets && resetWidth !== undefined) {
+                    event.preventDefault();
+                    reset();
+                    return;
+                }
                 nextWidth = getBounds().min;
             } else if (homeEndKeys && event.key === 'End') {
                 nextWidth = getBounds().max;
@@ -295,14 +407,15 @@ export function useResizableWidth(
             event.preventDefault();
             apply(nextWidth);
         },
-        [apply, readWidth]
+        [apply, readWidth, reset]
     );
 
     const resetWidth = options.resetWidth;
     const onDoubleClick = useCallback((): void => {
         const target = optionsRef.current.resetWidth;
-        if (target !== undefined) apply(target);
-    }, [apply]);
+        if (target === 0) reset();
+        else if (target !== undefined) apply(target);
+    }, [apply, reset]);
 
     const bounds = options.getBounds();
     return {

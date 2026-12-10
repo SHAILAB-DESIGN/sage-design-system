@@ -306,6 +306,7 @@ video {
 
 body {
     background: var(--background);
+    -webkit-font-smoothing: antialiased;
 }
 
 button,

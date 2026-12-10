@@ -36,11 +36,20 @@
         "foreground": {
             "$value": "#ffffff"
         },
-        "foreground-hover": {
-            "$value": "#eeeeee"
-        },
         "muted-foreground": {
             "$value": "#9e9e9e"
+        },
+        "chat-activity-muted-foreground": {
+            "$value": "#7d838d"
+        },
+        "chat-activity-highlight": {
+            "$value": "#ffffff"
+        },
+        "markdown-foreground": {
+            "$value": "#e6e8eb"
+        },
+        "markdown-muted-foreground": {
+            "$value": "#a2a8b2"
         },
         "border": {
             "$value": "#3c3c3c"
@@ -52,6 +61,18 @@
             "$value": "#323232"
         },
         "brand-mark": {
+            "$value": "#ffffff"
+        },
+        "brand-ink": {
+            "$value": "#8fb2e8"
+        },
+        "brand-glow": {
+            "$value": "#f0bc52"
+        },
+        "brand-blush": {
+            "$value": "#e9938a"
+        },
+        "brand-glint": {
             "$value": "#ffffff"
         },
         "primary": {
@@ -77,6 +98,9 @@
         },
         "link-hover": {
             "$value": "#6495d6"
+        },
+        "link-hover-surface": {
+            "$value": "#162a46"
         },
         "link-active": {
             "$value": "#88addd"
@@ -107,6 +131,12 @@
         },
         "status-warning-border": {
             "$value": "#bf8f49"
+        },
+        "status-attention-surface": {
+            "$value": "#33291a"
+        },
+        "status-attention-foreground": {
+            "$value": "#e5ae4b"
         },
         "status-success-surface": {
             "$value": "#212905"
@@ -140,6 +170,18 @@
         },
         "sidebar-accent-foreground": {
             "$value": "#ffffff"
+        },
+        "sidebar-update-surface": {
+            "$value": "#21252b"
+        },
+        "sidebar-update-hover": {
+            "$value": "#2b2d31"
+        },
+        "update-art-ink": {
+            "$value": "palette:blue/200"
+        },
+        "update-paper": {
+            "$value": "#16181c"
         },
         "toast": {
             "$value": "#ffffff"
@@ -220,6 +262,33 @@
         "category-skill-border": {
             "$value": "#6d2596"
         },
+        "reviewer": {
+            "$value": "#c9b8e0"
+        },
+        "reviewer-soft": {
+            "$value": "#2b2638"
+        },
+        "account-menu-foreground": {
+            "$value": "#e6e8eb"
+        },
+        "account-menu-icon": {
+            "$value": "#a2a8b2"
+        },
+        "account-menu-secondary-foreground": {
+            "$value": "#7d838d"
+        },
+        "account-menu-hover": {
+            "$value": "#262a31"
+        },
+        "account-menu-success": {
+            "$value": "#6cc498"
+        },
+        "account-menu-danger": {
+            "$value": "#e4745f"
+        },
+        "settings-danger-surface": {
+            "$value": "#3a2220"
+        },
         "sidebar-theme-background": {
             "$value": "#101010"
         },
@@ -260,7 +329,7 @@
             "$value": "#3c3c3c"
         },
         "sidebar-theme-border-strong": {
-            "$value": "{color.border-strong}"
+            "$value": "#545454"
         },
         "sidebar-theme-separator": {
             "$value": "#323232"
@@ -321,6 +390,10 @@
         },
         "sidebar-theme-status-info-border": {
             "$value": "#2b68bb"
+        },
+        "status-recovery-foreground": {
+            "$value": "#c1add3",
+            "$description": "暂时中断与继续操作的低强调提示"
         }
     },
     "shadow": {

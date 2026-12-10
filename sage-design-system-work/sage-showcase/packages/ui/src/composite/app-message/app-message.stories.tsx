@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../../primitives/antd-anchors';
 import {
@@ -15,7 +15,13 @@ function AppMessageDemo({
     readonly content: string;
 }): React.JSX.Element {
     const appMessage = useAppMessage();
-    return <Button onClick={() => appMessage[type](content)}>显示提示</Button>;
+    // 进入即弹出一条，方便验收截图；按钮用于重复触发。
+    useEffect(() => {
+        appMessage[type](content);
+    }, [appMessage, type, content]);
+    return (
+        <Button onClick={() => appMessage[type](content)}>再显示一次</Button>
+    );
 }
 
 const meta = {
@@ -70,29 +76,6 @@ export const WithAction: Story = {
                 }
             >
                 显示带操作的提示
-            </Button>
-        );
-    },
-};
-
-export const SkillImportSuccessWithUseNow: Story = {
-    name: '技能导入成功（立即使用）',
-    render: function SkillImportSuccessWithUseNow() {
-        const message = useAppMessage();
-        return (
-            <Button
-                onClick={() =>
-                    message.success(close => (
-                        <>
-                            技能导入成功，
-                            <AppMessageAction onClick={close}>
-                                立即使用
-                            </AppMessageAction>
-                        </>
-                    ))
-                }
-            >
-                显示技能导入成功提示
             </Button>
         );
     },

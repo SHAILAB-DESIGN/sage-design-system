@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
-import { CheckIcon, CopyIcon, DownloadIcon } from '@inkstone/icons';
+import { CheckIcon, CopyIcon, WorkspaceDownloadIcon } from '@inkstone/icons';
 import { StatusButton } from './status-button';
 
 const meta = {
@@ -48,7 +48,7 @@ export const Pending: Story = {
         label: '导出日志',
         pendingLabel: '正在导出…',
         succeededLabel: '已导出',
-        icon: <DownloadIcon size={14} />,
+        icon: <WorkspaceDownloadIcon size={14} />,
         onAction: () =>
             new Promise<void>(resolve => window.setTimeout(resolve, 1500)),
     },

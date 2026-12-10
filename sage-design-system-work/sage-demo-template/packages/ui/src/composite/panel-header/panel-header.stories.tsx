@@ -23,10 +23,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = { name: '默认' };
-export const Small: Story = {
-    name: '二级标题',
-    args: { size: 'sm', title: '添加' },
-};
 export const WithMeta: Story = {
     name: '同行弱信息',
     args: { meta: 'v0.2.5', subtitle: '最近 2000 条运行记录' },

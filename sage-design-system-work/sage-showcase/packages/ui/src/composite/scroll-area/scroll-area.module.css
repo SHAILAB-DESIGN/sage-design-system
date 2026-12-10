@@ -1,7 +1,8 @@
 /*
  * 悬浮滚动条（Base UI ScrollArea）：原生滚动条被隐藏，滚动条叠在外框的右缘与底缘，不占内容宽度。
- * 交互对齐 Base UI 官方示例：悬停滚动区或正在滚动时显示，此时轨道可点击（跳到点击处）、
- * thumb 可拖；其余时间隐藏且点击穿透。内容贴右缘有可点元素时，调用方给内容留出 ≥10px 的右内边距。
+ * `hover` 模式在悬停或滚动时显示，`scroll` 模式只在滚动时显示，`always` 模式有溢出就常显；
+ * 显示时轨道可点击（跳到点击处）、thumb 可拖，其余时间隐藏且点击穿透。内容贴右缘有可点元素时，
+ * 调用方给内容留出 ≥10px 的右内边距。
  * 布局默认值写在 :where() 里（零特异性），调用方的类名总能覆盖。
  */
 :where(.root) {
@@ -106,40 +107,44 @@
 
 .scrollbar {
     display: flex;
-    padding: 2px;
-    /* 轨道透明，只显示与原生滚动条同宽的 6px 滑块：滚动区悬停 / 滚动时出现。 */
-    border-radius: 999px;
+    /*
+     * 默认 10px 轨 + 2px 内边距 → 6px 滑块；宿主可用 --scroll-area-* 覆盖
+     * （插件模块按设计稿 8px / radius 8 / color-mix）。
+     */
+    padding: var(--scroll-area-padding, 2px);
+    border-radius: var(--scroll-area-thumb-radius, 999px);
     background: transparent;
-    opacity: 0;
-    pointer-events: none;
+    opacity: var(--scroll-area-scrollbar-opacity, 0);
+    pointer-events: var(--scroll-area-scrollbar-pointer-events, none);
     transition: opacity 150ms;
 }
 
 .scrollbar[data-orientation='vertical'] {
-    width: 10px;
+    width: var(--scroll-area-size, 10px);
 }
 
 .scrollbar[data-orientation='horizontal'] {
-    height: 10px;
+    height: var(--scroll-area-size, 10px);
 }
 
 .scrollbar[data-scrolling] {
     transition-duration: var(--duration-instant);
 }
 
-.scrollbar:is([data-hovering], [data-scrolling]),
+.root[data-thumb='hover'] > .scrollbar:is([data-hovering], [data-scrolling]),
+.root[data-thumb='scroll'] > .scrollbar[data-scrolling],
 .root[data-thumb='always'] > .scrollbar {
     opacity: 1;
     pointer-events: auto;
 }
 
 .scrollbar[data-hovering] > .thumb {
-    background: var(--border-strong);
+    background: var(--scroll-area-thumb-hover, var(--border-strong));
 }
 
 .thumb {
-    border-radius: 999px;
-    background: var(--border);
+    border-radius: var(--scroll-area-thumb-radius, 999px);
+    background: var(--scroll-area-thumb, var(--border));
 }
 
 .thumb[data-orientation='vertical'] {

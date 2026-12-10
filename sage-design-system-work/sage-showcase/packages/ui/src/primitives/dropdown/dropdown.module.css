@@ -23,7 +23,7 @@
 
 /* 两种 ARIA 单选语义共用选中外观，优先级覆盖 antd 的选中态。 */
 .menu.menu .selectedChoice.selectedChoice {
-    background: var(--accent);
+    background: var(--dropdown-selected-background, var(--accent));
     color: var(--foreground);
     font-weight: 600;
 }
@@ -42,7 +42,7 @@
     display: flex;
     min-width: 0;
     align-items: var(--dropdown-choice-align);
-    gap: var(--spacing-16);
+    gap: var(--dropdown-choice-gap, var(--spacing-16));
 }
 
 .choiceLabel {
@@ -57,5 +57,9 @@
     margin-top: var(--dropdown-choice-indicator-offset);
     flex: 0 0 16px;
     align-items: center;
-    color: var(--muted-foreground);
+    color: var(--dropdown-choice-indicator-color, var(--muted-foreground));
+}
+
+.choiceIndicator > svg {
+    stroke-width: var(--dropdown-choice-indicator-stroke, 1.5);
 }

@@ -38,20 +38,23 @@
 }
 
 .preview {
-    max-width: min(320px, calc(100vw - 64px));
+    max-width: min(304px, calc(100vw - 36px));
 }
 
 .preview .container {
-    width: 320px;
-    border-radius: var(--radius-xl);
+    width: 304px;
+    max-width: calc(100vw - 36px);
+    padding: 11px 13px;
+    overflow: hidden;
+    border-radius: 10px;
     /* 预览的是正文片段，和 main 的问题预览一样用白色阅读面，不用提示气泡的浅灰底。 */
     border-color: var(--border);
     background: var(--popover);
-    color: var(--foreground);
-    line-height: var(--line-height-body);
-    max-width: calc(100vw - 64px);
-    padding: var(--spacing-16);
-    font-size: var(--font-size-md);
+    color: var(--markdown-foreground);
+    box-shadow: 0 6px 20px
+        color-mix(in srgb, var(--shadow-color) 12%, transparent);
+    font-size: var(--font-size-sm);
+    line-height: 1.55;
 }
 
 .help {

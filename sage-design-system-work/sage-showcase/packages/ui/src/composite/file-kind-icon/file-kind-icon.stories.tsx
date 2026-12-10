@@ -25,3 +25,12 @@ export const File: Story = {
 export const Directory: Story = { name: '文件夹', args: { kind: 'directory' } };
 export const Image: Story = { name: '图片', args: { fileName: 'photo.png' } };
 export const Pdf: Story = { name: 'PDF', args: { fileName: 'report.pdf' } };
+
+export const AnimatedImage: Story = {
+    name: '动画图片',
+    args: { fileName: 'capture.apng' },
+};
+export const JfifImage: Story = {
+    name: 'JPEG 别名',
+    args: { fileName: 'photo.jfif' },
+};

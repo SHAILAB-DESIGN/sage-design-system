@@ -52,3 +52,17 @@
     user-select: none !important;
     /* stylelint-enable declaration-no-important */
 }
+
+/*
+ * 覆盖预览 iframe 等会自行接收指针事件的子表面，保证拖拽期间 pointerup 仍能从窗口层收到。
+ * 层叠与 toast 同层，但松手后立即移除，不参与常驻布局。
+ */
+:global(.inkstone-resizing)::after {
+    position: fixed;
+    z-index: var(--layer-app-message);
+    inset: 0;
+    cursor: col-resize;
+    content: '';
+    app-region: no-drag;
+    -webkit-app-region: no-drag;
+}

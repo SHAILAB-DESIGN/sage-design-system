@@ -31,20 +31,22 @@
     margin: 0;
     overflow: hidden;
     color: var(--foreground);
-    font-size: var(--panel-header-title-font-size, var(--font-size-lg));
+    font-size: var(--font-size-lg);
     /* 普通标题可由宿主配置字重；未配置时保持半粗，lg 仍使用自己的字重。 */
     font-weight: var(
         --panel-header-title-font-weight,
         var(--font-weight-semibold)
     );
-    line-height: var(--panel-header-title-line-height, 24px);
+    line-height: 24px;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
+/* 设计稿设置子页顶栏：14 / medium，避免沿用分区大标题的 16 / semibold。 */
 .sm .title {
     font-size: var(--font-size-md);
     font-weight: var(--font-weight-medium);
+    line-height: 22px;
 }
 
 .lg .title {

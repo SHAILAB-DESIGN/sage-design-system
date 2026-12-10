@@ -18,12 +18,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** 高 32、前置 16px 搜索图标；有值时出现清除按钮。聚焦只变边框色、不加外发光。 */
+/** 聚焦只变边框色、不加外发光；默认带清除按钮。 */
 export const Default: Story = { name: '默认' };
-export const Focused: Story = {
-    name: '聚焦',
-    args: { autoFocus: true },
-};
 export const WithValue: Story = {
     name: '有值',
     args: { defaultValue: '蛋白质' },

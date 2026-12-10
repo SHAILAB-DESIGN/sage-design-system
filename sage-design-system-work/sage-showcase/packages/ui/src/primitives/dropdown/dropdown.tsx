@@ -43,7 +43,7 @@ import {
     type MenuRef,
 } from 'antd';
 import clsx from 'clsx';
-import { CheckIcon } from '@inkstone/icons';
+import { MenuCheckIcon } from '@inkstone/icons';
 import classes from './dropdown.module.css';
 
 export const MENU_ICON_SIZE = 16;
@@ -184,7 +184,7 @@ function decorateItems(
                             aria-hidden="true"
                         >
                             {selected ? (
-                                <CheckIcon size={MENU_ICON_SIZE} />
+                                <MenuCheckIcon size={MENU_ICON_SIZE} />
                             ) : null}
                         </span>
                     </span>

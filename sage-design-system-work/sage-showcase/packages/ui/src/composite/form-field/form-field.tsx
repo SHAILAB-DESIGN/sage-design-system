@@ -13,6 +13,8 @@ interface FormFieldBaseProps {
     /** 错误文字的 id，调用方把它挂到控件的 `aria-describedby` 上。 */
     readonly errorId?: string;
     readonly className?: string;
+    /** 标签 / legend 的附加样式，用于调用方收口字段标题排版。 */
+    readonly labelClassName?: string;
     readonly children: ReactNode;
 }
 
@@ -52,8 +54,16 @@ export function FormFieldError({
 
 /** 表单字段外壳：标签、必填星号、弱提示与错误文字的统一排版。 */
 export function FormField(props: FormFieldProps): React.JSX.Element {
-    const { label, required, hint, error, errorId, className, children } =
-        props;
+    const {
+        label,
+        required,
+        hint,
+        error,
+        errorId,
+        className,
+        labelClassName,
+        children,
+    } = props;
     const caption = (
         <>
             {label}
@@ -75,7 +85,9 @@ export function FormField(props: FormFieldProps): React.JSX.Element {
                 className={clsx(styles.root, className)}
                 disabled={props.disabled}
             >
-                <legend className={styles.label}>{caption}</legend>
+                <legend className={clsx(styles.label, labelClassName)}>
+                    {caption}
+                </legend>
                 {children}
                 {errorText}
             </fieldset>
@@ -83,7 +95,10 @@ export function FormField(props: FormFieldProps): React.JSX.Element {
     }
     return (
         <div className={clsx(styles.root, className)}>
-            <label className={styles.label} htmlFor={props.htmlFor}>
+            <label
+                className={clsx(styles.label, labelClassName)}
+                htmlFor={props.htmlFor}
+            >
                 {caption}
             </label>
             {children}

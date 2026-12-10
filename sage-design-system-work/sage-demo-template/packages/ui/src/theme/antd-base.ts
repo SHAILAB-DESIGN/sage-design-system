@@ -163,10 +163,7 @@ export function createAntdTheme(tokens: ThemeValues): ThemeConfig {
             // 底色、边框、阴影与留白在 popover.module.css。
             Popover: { zIndexPopup: tokens.layer.popupBase },
             // antd 默认组标题与菜单项同字号，只靠颜色区分，读起来像禁用项；压到 xs 与项形成字阶。
-            // 菜单项字号取正文字号（14px）：侧栏导航、项目与任务行都是 14px，弹层菜单跟随，
-            // 不靠组件侧的 CSS 优先级去压 antd 的注入样式。
             Menu: {
-                fontSize: tokens.fontSize.md,
                 groupTitleFontSize: tokens.fontSize.xs,
             },
             // 档位滑块：1px 轨道取深边框色，已选段取墨色，悬停不变色。antd 自带的圆形滑块（handle 的 ::after）

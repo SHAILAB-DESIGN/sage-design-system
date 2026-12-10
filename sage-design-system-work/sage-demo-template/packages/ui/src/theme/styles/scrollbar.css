@@ -6,6 +6,7 @@
  * 滚动区看起来没有滚动条）。每个元素各自复位，祖先悬停不会带出子元素的滚动条。
  * 滑块常显、轨道透明：与 ScrollArea 的悬浮滚动条一致，滚动条只显示 6px 滑块；
  * 悬停容器时滑块加深一档。
+ * 尺寸 / 圆角 / 色值可用 --native-scrollbar-* 在局部宿主覆盖（默认外观不变）。
  */
 * {
     --native-scrollbar-thumb: var(--border);
@@ -16,8 +17,8 @@
 }
 
 ::-webkit-scrollbar {
-    width: var(--spacing-10);
-    height: var(--spacing-10);
+    width: var(--native-scrollbar-size, var(--spacing-10));
+    height: var(--native-scrollbar-size, var(--spacing-10));
     background: transparent;
 }
 
@@ -27,8 +28,9 @@
 }
 
 ::-webkit-scrollbar-thumb {
-    border: var(--dimension-ring-width) solid transparent;
-    border-radius: 999px;
+    border: var(--native-scrollbar-thumb-border, var(--dimension-ring-width))
+        solid transparent;
+    border-radius: var(--native-scrollbar-thumb-radius, 999px);
     background: var(--native-scrollbar-thumb);
     background-clip: padding-box;
 }

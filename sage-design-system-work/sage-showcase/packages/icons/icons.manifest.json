@@ -2,13 +2,193 @@
     "version": "0.1.0",
     "lucide": "1.48.0",
     "icons": {
+        "account-check-update": {
+            "component": "AccountCheckUpdateIcon",
+            "kind": "custom",
+            "source": "svg/account-check-update.svg",
+            "size": 24,
+            "hash": "sha256:fc51652d654331e5a179fdee21d0a9b0ef624118056a03169b3beafcd6438b0d",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "account-copy-id": {
+            "component": "AccountCopyIdIcon",
+            "kind": "custom",
+            "source": "svg/account-copy-id.svg",
+            "size": 24,
+            "hash": "sha256:e3e7899c1ae74f86bc869f3db34357f2e2a7d58b33ac7b91cb602e4f9e34931b",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "account-feedback": {
+            "component": "AccountFeedbackIcon",
+            "kind": "custom",
+            "source": "svg/account-feedback.svg",
+            "size": 24,
+            "hash": "sha256:14fc37807926b516a25c29688117c123b0c5f45d88ac780bbb3600ce96958830",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "account-guide": {
+            "component": "AccountGuideIcon",
+            "kind": "custom",
+            "source": "svg/account-guide.svg",
+            "size": 24,
+            "hash": "sha256:36fcd79fbd8ad4d4dc15966fa6ad11d3ed5c6b1c5b34bde41277232ad2ef04f8",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "account-id-copied": {
+            "component": "AccountIdCopiedIcon",
+            "kind": "custom",
+            "source": "svg/account-id-copied.svg",
+            "size": 24,
+            "hash": "sha256:60a5471b0daef7514d91c5d2f5bd11416c9ba7bc0ca676d7610faec27d052510",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "account-settings": {
+            "component": "AccountSettingsIcon",
+            "kind": "custom",
+            "source": "svg/account-settings.svg",
+            "size": 24,
+            "hash": "sha256:b94ede1a4546cb39a5a19f37d04e4368fa1ddd5699cb09093b41d8c9b6eefb1c",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "account-sign-out": {
+            "component": "AccountSignOutIcon",
+            "kind": "custom",
+            "source": "svg/account-sign-out.svg",
+            "size": 24,
+            "hash": "sha256:bf7c03221c0b7eb5f3db4faf34794a71068cc160402ff1d624fa73236320e213",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "account-web": {
+            "component": "AccountWebIcon",
+            "kind": "custom",
+            "source": "svg/account-web.svg",
+            "size": 24,
+            "hash": "sha256:2c25dc766a3d6f1f6abb1a55421a5388fed6246841bd2a7b47680583f61c0ab8",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "agent-paper": {
+            "component": "AgentPaperIcon",
+            "kind": "custom",
+            "source": "svg/agent-paper.svg",
+            "size": 24,
+            "hash": "sha256:5545726ed8f90b39f6e1915ff6412388303165f869955fc389802fafe66c9fbf",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
         "approve-for-me": {
             "component": "ApproveForMeIcon",
             "kind": "custom",
             "source": "svg/approve-for-me.svg",
             "size": 24,
-            "hash": "sha256:4fee2c484ac6213bdea63723518833e409ed4d4aca9d98296cd2d366060542ac",
+            "hash": "sha256:ac1a84be143d61673a66f83f3ae9bb7438e203cc890b87bd51dc9745022ba66f",
             "addedIn": "0.1.0",
+            "changedIn": "unreleased"
+        },
+        "chat-action-check": {
+            "component": "ChatActionCheckIcon",
+            "kind": "custom",
+            "source": "svg/chat-action-check.svg",
+            "size": 24,
+            "hash": "sha256:2728c2dc056e400683ae092f651d31e09e61e09975f311acd4c049db28ca570b",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "chat-action-copy": {
+            "component": "ChatActionCopyIcon",
+            "kind": "custom",
+            "source": "svg/chat-action-copy.svg",
+            "size": 24,
+            "hash": "sha256:e3e7899c1ae74f86bc869f3db34357f2e2a7d58b33ac7b91cb602e4f9e34931b",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "chat-action-flag": {
+            "component": "ChatActionFlagIcon",
+            "kind": "custom",
+            "source": "svg/chat-action-flag.svg",
+            "size": 24,
+            "hash": "sha256:5a092404afa3223b73a73a8bcbb926ce35493693e05f0a58ccf2c2528bfa5d24",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "chat-action-more": {
+            "component": "ChatActionMoreIcon",
+            "kind": "custom",
+            "source": "svg/chat-action-more.svg",
+            "size": 24,
+            "hash": "sha256:a2aa1b7a5b75f64fe28e9eacb14df7f5917af43971af581c456ea391ef79ca3d",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "chat-action-thumbs-down": {
+            "component": "ChatActionThumbsDownIcon",
+            "kind": "custom",
+            "source": "svg/chat-action-thumbs-down.svg",
+            "size": 24,
+            "hash": "sha256:baa07388fcc196304550c2c34c35934c0ff532f6a9b222f2978fb5b8655f6a24",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "chat-action-thumbs-up": {
+            "component": "ChatActionThumbsUpIcon",
+            "kind": "custom",
+            "source": "svg/chat-action-thumbs-up.svg",
+            "size": 24,
+            "hash": "sha256:2dd8f2411f40e3cbb9ddb5039b554bde905feb0e93c07d70cc4d379bd78a8250",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "composer-caret": {
+            "component": "ComposerCaretIcon",
+            "kind": "custom",
+            "source": "svg/composer-caret.svg",
+            "size": 24,
+            "hash": "sha256:c6fccf96ce9c92a6a1ae0e386a8975817f1c0e996baa644bdbb40703c029b067",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "composer-inline-connector": {
+            "component": "ComposerInlineConnectorIcon",
+            "kind": "custom",
+            "source": "svg/composer-inline-connector.svg",
+            "size": 24,
+            "hash": "sha256:648a58250a189ea4e2414b41533f1fe1202fb7205f43cf39c7a9fb5d80abf2e6",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "composer-inline-skill": {
+            "component": "ComposerInlineSkillIcon",
+            "kind": "custom",
+            "source": "svg/composer-inline-skill.svg",
+            "size": 24,
+            "hash": "sha256:10017846a90b82873e379bb509b6d3027ae191fb96dbecf460c7f35407cd29d1",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "composer-plus": {
+            "component": "ComposerPlusIcon",
+            "kind": "custom",
+            "source": "svg/composer-plus.svg",
+            "size": 24,
+            "hash": "sha256:4ecf6c34da060c8b592fcc3e26e53ae362496a52109fdad40daf6b7d4378ab4f",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "composer-tool-slash": {
+            "component": "ComposerToolSlashIcon",
+            "kind": "custom",
+            "source": "svg/composer-tool-slash.svg",
+            "size": 24,
+            "hash": "sha256:6fdce16eaebe970c9b69187696521f94f6fe2b6aa0caf5137ce4d53a24010b10",
+            "addedIn": "unreleased",
             "changedIn": "unreleased"
         },
         "conversation": {
@@ -16,7 +196,7 @@
             "kind": "custom",
             "source": "svg/conversation.svg",
             "size": 24,
-            "hash": "sha256:dd72520b6ca9561ac7755364f75481aec863c518697acc2a59d672b5995a5350",
+            "hash": "sha256:cdd06cdb2837f772a1f9b1b5f6904d5645b682df56d502c55065c3a929cb3750",
             "addedIn": "unreleased",
             "changedIn": "unreleased"
         },
@@ -74,6 +254,33 @@
             "addedIn": "unreleased",
             "changedIn": "unreleased"
         },
+        "ink-drop": {
+            "component": "InkDropIcon",
+            "kind": "custom",
+            "source": "svg/ink-drop.svg",
+            "size": 24,
+            "hash": "sha256:062d30801523b77958cb7b124fed5d4ffe7323eb283a79944b7af33fa4af2789",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "menu-check": {
+            "component": "MenuCheckIcon",
+            "kind": "custom",
+            "source": "svg/menu-check.svg",
+            "size": 24,
+            "hash": "sha256:2728c2dc056e400683ae092f651d31e09e61e09975f311acd4c049db28ca570b",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "model-selector": {
+            "component": "ModelSelectorIcon",
+            "kind": "custom",
+            "source": "svg/model-selector.svg",
+            "size": 24,
+            "hash": "sha256:728f3d7bf667fec0733c3fc9eda9719a2d84b43851989e161696668b29a34601",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
         "model": {
             "component": "ModelIcon",
             "kind": "custom",
@@ -119,6 +326,24 @@
             "addedIn": "unreleased",
             "changedIn": "unreleased"
         },
+        "plaza-search": {
+            "component": "PlazaSearchIcon",
+            "kind": "custom",
+            "source": "svg/plaza-search.svg",
+            "size": 24,
+            "hash": "sha256:78e8376d65b2b82fe202b714e22a49c4fcb8c12a39e324375976d4a14d2ff430",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "plug-pair": {
+            "component": "PlugPairIcon",
+            "kind": "custom",
+            "source": "svg/plug-pair.svg",
+            "size": 24,
+            "hash": "sha256:648a58250a189ea4e2414b41533f1fe1202fb7205f43cf39c7a9fb5d80abf2e6",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
         "plugin": {
             "component": "PluginIcon",
             "kind": "custom",
@@ -128,12 +353,174 @@
             "addedIn": "unreleased",
             "changedIn": "unreleased"
         },
+        "power-plug": {
+            "component": "PowerPlugIcon",
+            "kind": "custom",
+            "source": "svg/power-plug.svg",
+            "size": 24,
+            "hash": "sha256:74794c7e3b880d66fcebe3847537307beec32c3a532ce012398dd3cab1125fef",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "preview-ask": {
+            "component": "PreviewAskIcon",
+            "kind": "custom",
+            "source": "svg/preview-ask.svg",
+            "size": 24,
+            "hash": "sha256:54cc0c107563158ef71a17b114103e520a1d47018afd288f87d350804541e040",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "preview-expand": {
+            "component": "PreviewExpandIcon",
+            "kind": "custom",
+            "source": "svg/preview-expand.svg",
+            "size": 24,
+            "hash": "sha256:fb114d0b5e41620e2b6f408775875e9b84d5fbeb655c223ac1a979919f32829b",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "preview-eye": {
+            "component": "PreviewEyeIcon",
+            "kind": "custom",
+            "source": "svg/preview-eye.svg",
+            "size": 24,
+            "hash": "sha256:0bb52f84d4dac1d6a8ab66a6df842c19c4d867fb0b9a91128c5983033799fdb7",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "preview-minus": {
+            "component": "PreviewMinusIcon",
+            "kind": "custom",
+            "source": "svg/preview-minus.svg",
+            "size": 24,
+            "hash": "sha256:e16511c6477bb0b13c2b6ddfdfe0dc07a888f8aca2400d4cc34b110a6642d079",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "preview-more": {
+            "component": "PreviewMoreIcon",
+            "kind": "custom",
+            "source": "svg/preview-more.svg",
+            "size": 24,
+            "hash": "sha256:a2aa1b7a5b75f64fe28e9eacb14df7f5917af43971af581c456ea391ef79ca3d",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "preview-plus": {
+            "component": "PreviewPlusIcon",
+            "kind": "custom",
+            "source": "svg/preview-plus.svg",
+            "size": 24,
+            "hash": "sha256:4ecf6c34da060c8b592fcc3e26e53ae362496a52109fdad40daf6b7d4378ab4f",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "preview-shrink": {
+            "component": "PreviewShrinkIcon",
+            "kind": "custom",
+            "source": "svg/preview-shrink.svg",
+            "size": 24,
+            "hash": "sha256:dd528c6c619fe513de0c7eb6b261ff01850b1212db7137eb1a0bcab6b768460c",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "preview-spin": {
+            "component": "PreviewSpinIcon",
+            "kind": "custom",
+            "source": "svg/preview-spin.svg",
+            "size": 24,
+            "hash": "sha256:4b5dc4115f0900bff3da0e7067798773c2f631affbaaa9205d64f3fd355ae5af",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "preview-trace": {
+            "component": "PreviewTraceIcon",
+            "kind": "custom",
+            "source": "svg/preview-trace.svg",
+            "size": 24,
+            "hash": "sha256:832ac430dd394abb5d826e3882884d4f66d4fa1675a5b3daf76ea6d54186965f",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
         "project-folder-add": {
             "component": "ProjectFolderAddIcon",
             "kind": "custom",
             "source": "svg/project-folder-add.svg",
             "size": 24,
-            "hash": "sha256:4218d4559028a968c78172d546f0732659f646dfbbcce873c3b072bca8d42d0a",
+            "hash": "sha256:c681bd7e7d5f97dde4eaaefded771c8a749df9d313eadf040f784e5ddf716c98",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "project-folder-dashed": {
+            "component": "ProjectFolderDashedIcon",
+            "kind": "custom",
+            "source": "svg/project-folder-dashed.svg",
+            "size": 24,
+            "hash": "sha256:c3f9d0c20bd34dddc3444287065c1bf135f7d305a39a2373b996f4ba9cee44bc",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "project-folder-open": {
+            "component": "ProjectFolderOpenIcon",
+            "kind": "custom",
+            "source": "svg/project-folder-open.svg",
+            "size": 24,
+            "hash": "sha256:0f7cbac28fbd37ed3f5577c87e69514e71898a53cdd5ed3b0c57d1fbaaafa98f",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "provenance-code": {
+            "component": "ProvenanceCodeIcon",
+            "kind": "custom",
+            "source": "svg/provenance-code.svg",
+            "size": 24,
+            "hash": "sha256:2741d71f540bfcbdbb5ee42f6904c69cbf0947704f76c8eefa50da5698223818",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "provenance-copy": {
+            "component": "ProvenanceCopyIcon",
+            "kind": "custom",
+            "source": "svg/provenance-copy.svg",
+            "size": 24,
+            "hash": "sha256:e3e7899c1ae74f86bc869f3db34357f2e2a7d58b33ac7b91cb602e4f9e34931b",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "queue-grip": {
+            "component": "QueueGripIcon",
+            "kind": "custom",
+            "source": "svg/queue-grip.svg",
+            "size": 24,
+            "hash": "sha256:9c56203f7bb30e42d4af4a59e3031354034d8d9c4e4f24861d88d3f7613e9570",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "queue-send": {
+            "component": "QueueSendIcon",
+            "kind": "custom",
+            "source": "svg/queue-send.svg",
+            "size": 24,
+            "hash": "sha256:a6f2c795a4216854a21ba233cc471a4ce0ac5150609fadeb37dabe0ba61aef78",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "reference-warn": {
+            "component": "ReferenceWarnIcon",
+            "kind": "custom",
+            "source": "svg/reference-warn.svg",
+            "size": 24,
+            "hash": "sha256:619e844dffc5fb761c7b4abb9859a752cbbebe823a648d839c935a3963006355",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "research-chart": {
+            "component": "ResearchChartIcon",
+            "kind": "custom",
+            "source": "svg/research-chart.svg",
+            "size": 24,
+            "hash": "sha256:b50789eec7989637bf3cd8135cf9dc01bfd8f7876843f79cf827de98d807a1ac",
             "addedIn": "unreleased",
             "changedIn": "unreleased"
         },
@@ -155,6 +542,33 @@
             "addedIn": "unreleased",
             "changedIn": "unreleased"
         },
+        "revision-final": {
+            "component": "RevisionFinalIcon",
+            "kind": "custom",
+            "source": "svg/revision-final.svg",
+            "size": 24,
+            "hash": "sha256:1fff09d9ae4669a53628579bcc915684ff2f67ddecd13992732bd0ef52676d82",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "revision-marked": {
+            "component": "RevisionMarkedIcon",
+            "kind": "custom",
+            "source": "svg/revision-marked.svg",
+            "size": 24,
+            "hash": "sha256:9982fba3d6fb246b16c9758fdb9d05cf505eb409583c3fd5c8090d3ce4466654",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "revision-original": {
+            "component": "RevisionOriginalIcon",
+            "kind": "custom",
+            "source": "svg/revision-original.svg",
+            "size": 24,
+            "hash": "sha256:73c24281ec9ccdcbd6f19c5167af17631a0a8db5e8883d83eafab5f4a4aed677",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
         "running-tasks": {
             "component": "RunningTasksIcon",
             "kind": "custom",
@@ -173,12 +587,255 @@
             "addedIn": "unreleased",
             "changedIn": "unreleased"
         },
+        "send-arrow": {
+            "component": "SendArrowIcon",
+            "kind": "custom",
+            "source": "svg/send-arrow.svg",
+            "size": 24,
+            "hash": "sha256:271807b70f8de2b57a90088002e8eabbd3914cecb7778a08a312631d9eb3bc01",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "server-break": {
+            "component": "ServerBreakIcon",
+            "kind": "custom",
+            "source": "svg/server-break.svg",
+            "size": 24,
+            "hash": "sha256:32987fb22f3e83b5f8bb1172b4dc964c3f3d89225db1401cdc341af43bd6f59c",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "settings-chip": {
+            "component": "SettingsChipIcon",
+            "kind": "custom",
+            "source": "svg/settings-chip.svg",
+            "size": 24,
+            "hash": "sha256:f9db5999c6a7c948801cf01e24d6b5a60568181319d16b1b335d4e881fffe29f",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "settings-info": {
+            "component": "SettingsInfoIcon",
+            "kind": "custom",
+            "source": "svg/settings-info.svg",
+            "size": 24,
+            "hash": "sha256:522c9c85860fe4cb7f798cc13f3da624997953e6287d04c8d11e5b2292c88895",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "settings-key": {
+            "component": "SettingsKeyIcon",
+            "kind": "custom",
+            "source": "svg/settings-key.svg",
+            "size": 24,
+            "hash": "sha256:c8cdb9ba9dd5f6460ba543a882fa5aa79b4c1a5f7120f0e0dc85e1aaa45fb7a7",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "settings-server": {
+            "component": "SettingsServerIcon",
+            "kind": "custom",
+            "source": "svg/settings-server.svg",
+            "size": 24,
+            "hash": "sha256:916635f835a29fdb818820d1d6570564d8d2e5d2333c822bcc0fedfad42442a0",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "settings-user": {
+            "component": "SettingsUserIcon",
+            "kind": "custom",
+            "source": "svg/settings-user.svg",
+            "size": 24,
+            "hash": "sha256:4822f704dba1098dfdc7933046f9035eae77e8704aaaf2907001b9c344d1d6d6",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "sidebar-chevron": {
+            "component": "SidebarChevronIcon",
+            "kind": "custom",
+            "source": "svg/sidebar-chevron.svg",
+            "size": 24,
+            "hash": "sha256:b3badee5fbb9a0f7047b6ddea1253d25ce8d81741e565dc12032c933d333d2df",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "sidebar-compose": {
+            "component": "SidebarComposeIcon",
+            "kind": "custom",
+            "source": "svg/sidebar-compose.svg",
+            "size": 24,
+            "hash": "sha256:dd7fdee8e030df9cdcb35ea92df9b6e62893a924c9d2c4877ec9d68707ddbf3d",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "sidebar-edit": {
+            "component": "SidebarEditIcon",
+            "kind": "custom",
+            "source": "svg/sidebar-edit.svg",
+            "size": 24,
+            "hash": "sha256:f4e9be35dbf84bf476d605a660ec6b159c8ac091416fdf70f483c53de5267072",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "sidebar-external": {
+            "component": "SidebarExternalIcon",
+            "kind": "custom",
+            "source": "svg/sidebar-external.svg",
+            "size": 24,
+            "hash": "sha256:b5b79446879fa831140525a60cf4dac946e4a4741c99abdd78e3b0c19883950e",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "sidebar-folder-move": {
+            "component": "SidebarFolderMoveIcon",
+            "kind": "custom",
+            "source": "svg/sidebar-folder-move.svg",
+            "size": 24,
+            "hash": "sha256:1a5e658c8e9e053c910dcc6bba7248209e301c3c0b2b3e97e151990deabeaca5",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "sidebar-folder-out": {
+            "component": "SidebarFolderOutIcon",
+            "kind": "custom",
+            "source": "svg/sidebar-folder-out.svg",
+            "size": 24,
+            "hash": "sha256:4fddf183c8cd6b07e0801ea43c4d7934806112cb28df613c8e18afa9f5ed017a",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "sidebar-folder": {
+            "component": "SidebarFolderIcon",
+            "kind": "custom",
+            "source": "svg/sidebar-folder.svg",
+            "size": 24,
+            "hash": "sha256:0f7cbac28fbd37ed3f5577c87e69514e71898a53cdd5ed3b0c57d1fbaaafa98f",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "sidebar-mail": {
+            "component": "SidebarMailIcon",
+            "kind": "custom",
+            "source": "svg/sidebar-mail.svg",
+            "size": 24,
+            "hash": "sha256:3eab52eadb7cfeddc2d3368f58c7dca6532abd6f4bded33008e2d2137f22d7a0",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
         "sidebar-model": {
             "component": "SidebarModelIcon",
             "kind": "custom",
             "source": "svg/sidebar-model.svg",
             "size": 24,
             "hash": "sha256:c8e580eddfd34e525cf0a7c0a843dbbb763701cb732b3863c1edb36637c095a8",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "sidebar-new-task": {
+            "component": "SidebarNewTaskIcon",
+            "kind": "custom",
+            "source": "svg/sidebar-new-task.svg",
+            "size": 24,
+            "hash": "sha256:ef4173e925022058b2a54ab1a7b3cb5a64f13f7f1058a54d0dd369be68d63dc4",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "sidebar-panel": {
+            "component": "SidebarPanelIcon",
+            "kind": "custom",
+            "source": "svg/sidebar-panel.svg",
+            "size": 24,
+            "hash": "sha256:13753f130da014e53624b28852c0028d4d6dcfa53c0f66fa6391a514edbc72bf",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "sidebar-paper": {
+            "component": "SidebarPaperIcon",
+            "kind": "custom",
+            "source": "svg/sidebar-paper.svg",
+            "size": 24,
+            "hash": "sha256:f01e38360583382e5b14ada3c5fcc1c60f5809b2045fed3618e2e727529b3fdc",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "sidebar-pin-solid": {
+            "component": "SidebarPinSolidIcon",
+            "kind": "custom",
+            "source": "svg/sidebar-pin-solid.svg",
+            "size": 24,
+            "hash": "sha256:b9d1f0a04674f965deb8484a88bd83de4d8f817108b4b4764d61d5276ece3da7",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "sidebar-pin": {
+            "component": "SidebarPinIcon",
+            "kind": "custom",
+            "source": "svg/sidebar-pin.svg",
+            "size": 24,
+            "hash": "sha256:b409a17f32e8b3dea156040e963ac0bae271c5e86f95ce6344c7f12e4ed74440",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "sidebar-plugin-agent": {
+            "component": "SidebarPluginAgentIcon",
+            "kind": "custom",
+            "source": "svg/sidebar-plugin-agent.svg",
+            "size": 24,
+            "hash": "sha256:b253cc70f43d62ca38bf65d290c9adf98d9029d50a09ef61b258b614927d114d",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "sidebar-plugin-connector": {
+            "component": "SidebarPluginConnectorIcon",
+            "kind": "custom",
+            "source": "svg/sidebar-plugin-connector.svg",
+            "size": 24,
+            "hash": "sha256:648a58250a189ea4e2414b41533f1fe1202fb7205f43cf39c7a9fb5d80abf2e6",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "sidebar-plugin-skill": {
+            "component": "SidebarPluginSkillIcon",
+            "kind": "custom",
+            "source": "svg/sidebar-plugin-skill.svg",
+            "size": 24,
+            "hash": "sha256:10017846a90b82873e379bb509b6d3027ae191fb96dbecf460c7f35407cd29d1",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "sidebar-plugin": {
+            "component": "SidebarPluginIcon",
+            "kind": "custom",
+            "source": "svg/sidebar-plugin.svg",
+            "size": 24,
+            "hash": "sha256:74794c7e3b880d66fcebe3847537307beec32c3a532ce012398dd3cab1125fef",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "sidebar-research-app": {
+            "component": "SidebarResearchAppIcon",
+            "kind": "custom",
+            "source": "svg/sidebar-research-app.svg",
+            "size": 24,
+            "hash": "sha256:09580d37bbea944432e44f198eb792cff0607691f94d2093e91279f4d676f81d",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "sidebar-search": {
+            "component": "SidebarSearchIcon",
+            "kind": "custom",
+            "source": "svg/sidebar-search.svg",
+            "size": 24,
+            "hash": "sha256:78e8376d65b2b82fe202b714e22a49c4fcb8c12a39e324375976d4a14d2ff430",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "sidebar-trash": {
+            "component": "SidebarTrashIcon",
+            "kind": "custom",
+            "source": "svg/sidebar-trash.svg",
+            "size": 24,
+            "hash": "sha256:cfdbc28f017baeaf6854158238c65c51e85fc69f6fe1d101577f9444d69b00f1",
             "addedIn": "unreleased",
             "changedIn": "unreleased"
         },
@@ -191,12 +848,57 @@
             "addedIn": "unreleased",
             "changedIn": "unreleased"
         },
+        "spark": {
+            "component": "SparkIcon",
+            "kind": "custom",
+            "source": "svg/spark.svg",
+            "size": 24,
+            "hash": "sha256:b1d9fec7651cbcd02c4beec395b1293974caabee765ba46b0ae09e381cb978af",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "suggestion-back": {
+            "component": "SuggestionBackIcon",
+            "kind": "custom",
+            "source": "svg/suggestion-back.svg",
+            "size": 24,
+            "hash": "sha256:cbfae6d898315479616c07618aeecd2fd4a97bdbaf051193e42490a54817661c",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
         "terminal-window": {
             "component": "TerminalWindowIcon",
             "kind": "custom",
             "source": "svg/terminal-window.svg",
             "size": 24,
             "hash": "sha256:ce86191eb602d0ff22b1d9bc1f43cd430775a3d986c4635fe8c4ea69fe9e17a0",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "theme-monitor": {
+            "component": "ThemeMonitorIcon",
+            "kind": "custom",
+            "source": "svg/theme-monitor.svg",
+            "size": 24,
+            "hash": "sha256:3c9a976675f9b50be736c1045474efe44a74ad81a07ba6a98d1a2de23fe6a651",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "theme-moon": {
+            "component": "ThemeMoonIcon",
+            "kind": "custom",
+            "source": "svg/theme-moon.svg",
+            "size": 24,
+            "hash": "sha256:88604e167f4ac5609cbf3bcfcd7e554b19e527d9b584daa30875b8264695444e",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "theme-sun": {
+            "component": "ThemeSunIcon",
+            "kind": "custom",
+            "source": "svg/theme-sun.svg",
+            "size": 24,
+            "hash": "sha256:e59f819594f38c5889cd8ea6d27bdbbde9f432320d93a16f7045d0418d8bd768",
             "addedIn": "unreleased",
             "changedIn": "unreleased"
         },
@@ -224,6 +926,123 @@
             "source": "svg/work-mode-research.svg",
             "size": 24,
             "hash": "sha256:c171af9909809ff85eb4294b5af19f7aa35935048c458389b73584f3761b8680",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "workspace-add": {
+            "component": "WorkspaceAddIcon",
+            "kind": "custom",
+            "source": "svg/workspace-add.svg",
+            "size": 24,
+            "hash": "sha256:4ecf6c34da060c8b592fcc3e26e53ae362496a52109fdad40daf6b7d4378ab4f",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "workspace-artifact-atom": {
+            "component": "WorkspaceArtifactAtomIcon",
+            "kind": "custom",
+            "source": "svg/workspace-artifact-atom.svg",
+            "size": 24,
+            "hash": "sha256:5e2eb3e17d334ed9d92d22c9757d04814a0325994e68d6fd447f217901f5283b",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "workspace-artifact-flask": {
+            "component": "WorkspaceArtifactFlaskIcon",
+            "kind": "custom",
+            "source": "svg/workspace-artifact-flask.svg",
+            "size": 24,
+            "hash": "sha256:075b4add2f35b3b0895f5c799f2d8e216c78445bc94654707814bb04bb36186c",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "workspace-artifact-globe": {
+            "component": "WorkspaceArtifactGlobeIcon",
+            "kind": "custom",
+            "source": "svg/workspace-artifact-globe.svg",
+            "size": 24,
+            "hash": "sha256:2c25dc766a3d6f1f6abb1a55421a5388fed6246841bd2a7b47680583f61c0ab8",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "workspace-artifact-image": {
+            "component": "WorkspaceArtifactImageIcon",
+            "kind": "custom",
+            "source": "svg/workspace-artifact-image.svg",
+            "size": 24,
+            "hash": "sha256:a37e54c7220977500e18f3fee8ae91839f5e5b23156a686db2ee0aafd5788a4a",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "workspace-artifact-table": {
+            "component": "WorkspaceArtifactTableIcon",
+            "kind": "custom",
+            "source": "svg/workspace-artifact-table.svg",
+            "size": 24,
+            "hash": "sha256:43d31cf575ef0a30e402cf4fe231da009d63c9e7959061525ecd1674b51335c0",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "workspace-collapse": {
+            "component": "WorkspaceCollapseIcon",
+            "kind": "custom",
+            "source": "svg/workspace-collapse.svg",
+            "size": 24,
+            "hash": "sha256:09f1bd24925d28c8c64bc8a6d69ceacf263cf3b3f28a8d0ec3a455fb42544ddb",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "workspace-download": {
+            "component": "WorkspaceDownloadIcon",
+            "kind": "custom",
+            "source": "svg/workspace-download.svg",
+            "size": 24,
+            "hash": "sha256:0b1492a6db85c0245dd34f867bed205d7e181d30724f5bf386860d0c6ff81c5f",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "workspace-files": {
+            "component": "WorkspaceFilesIcon",
+            "kind": "custom",
+            "source": "svg/workspace-files.svg",
+            "size": 24,
+            "hash": "sha256:08ecc29b86159cfbc2eb50527e19a7809b35a311a4fd7ca8946f0266d1ca6a77",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "workspace-fullscreen-exit": {
+            "component": "WorkspaceFullscreenExitIcon",
+            "kind": "custom",
+            "source": "svg/workspace-fullscreen-exit.svg",
+            "size": 24,
+            "hash": "sha256:f2f6dceaff63e3daff9094e48fe999dcf867912b86ca3f30381e7d234b5c8fe1",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "workspace-fullscreen": {
+            "component": "WorkspaceFullscreenIcon",
+            "kind": "custom",
+            "source": "svg/workspace-fullscreen.svg",
+            "size": 24,
+            "hash": "sha256:306805f92dc792bcb6ab3e692af4e9639d4baf0eaee9b013557efb879d3fac9b",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "workspace-reference": {
+            "component": "WorkspaceReferenceIcon",
+            "kind": "custom",
+            "source": "svg/workspace-reference.svg",
+            "size": 24,
+            "hash": "sha256:402d4eee35c77932bdacae9546d87c64713ae2bab0b47d80ddaec80c04a42931",
+            "addedIn": "unreleased",
+            "changedIn": "unreleased"
+        },
+        "workspace-revision": {
+            "component": "WorkspaceRevisionIcon",
+            "kind": "custom",
+            "source": "svg/workspace-revision.svg",
+            "size": 24,
+            "hash": "sha256:5a4c28df5ad88b4076f2d6ab075ffb14a4285e4eded45508ce4fdc0c56d3543e",
             "addedIn": "unreleased",
             "changedIn": "unreleased"
         },

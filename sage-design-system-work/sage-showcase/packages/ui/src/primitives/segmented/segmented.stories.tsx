@@ -31,3 +31,11 @@ export const Disabled: Story = {
     name: '禁用',
     args: { disabled: true },
 };
+export const Round: Story = {
+    name: '圆角小尺寸',
+    args: {
+        options: ['全部', '网页', '论文'],
+        shape: 'round',
+        size: 'sm',
+    },
+};

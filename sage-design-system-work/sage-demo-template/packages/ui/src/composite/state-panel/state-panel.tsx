@@ -14,10 +14,10 @@ export interface StatePanelProps extends Omit<
     'role' | 'className' | 'title'
 > {
     readonly variant: 'loading' | 'empty' | 'error';
-    /** error：强调错误的描边、文字与圆底图标；默认保留中性外观。 */
-    readonly tone?: 'neutral' | 'error';
     /** 标题前的图标或 Spin。 */
     readonly icon?: ReactNode;
+    /** 空态插图；未传时沿用 Empty 的默认插图。 */
+    readonly image?: ReactNode;
     /** 标题；`titleAs` 决定它在文档大纲里的层级。 */
     readonly title?: ReactNode;
     readonly titleAs?: 'h1' | 'h2' | 'h3' | 'strong';
@@ -44,8 +44,8 @@ export interface StatePanelProps extends Omit<
  */
 export function StatePanel({
     variant,
-    tone,
     icon,
+    image,
     title,
     titleAs: Title = 'h2',
     description,
@@ -96,7 +96,6 @@ export function StatePanel({
                 fill && styles.fill,
                 overlay && styles.overlay,
                 small && styles.small,
-                tone === 'error' && styles.errorTone,
                 className
             )}
             role={variant === 'error' ? 'alert' : 'status'}
@@ -104,7 +103,7 @@ export function StatePanel({
         >
             {variant === 'empty' ? (
                 <Empty
-                    image={iconContent}
+                    image={image ?? iconContent}
                     styles={{
                         root: { margin: 0 },
                         image: { height: 'auto', marginBottom: small ? 8 : 12 },

@@ -55,6 +55,10 @@ export const AlwaysThumb: Story = {
     name: '常显 thumb',
     args: { thumb: 'always' },
 };
+export const ScrollThumb: Story = {
+    name: '仅滚动时显示',
+    args: { thumb: 'scroll' },
+};
 export const Horizontal: Story = {
     name: '横向滚动',
     args: {

@@ -106,8 +106,10 @@ export {
     type DisclosureChevronProps,
 } from './composite/disclosure-chevron/disclosure-chevron';
 export {
+    isInlineDataUrl,
     RemoteImage,
     type RemoteImageProps,
+    type RemoteImageStatus,
 } from './composite/remote-image/remote-image';
 export { usePrefersReducedMotion } from './composite/use-prefers-reduced-motion/use-prefers-reduced-motion';
 export { focusableControls } from './composite/focusable-controls/focusable-controls';
@@ -134,7 +136,6 @@ export {
 export {
     UIProviders,
     SidebarAppearanceProvider,
-    DefaultControlRadiusProvider,
     useFontScale,
 } from './theme/ui-providers';
 export {
@@ -174,10 +175,7 @@ export {
     type PaginationProps,
     type PaginationSize,
 } from './composite/pagination/pagination';
-export {
-    SearchInput,
-    type SearchInputProps,
-} from './primitives/search-input/search-input';
+export { SearchInput } from './primitives/search-input/search-input';
 export {
     Dropdown,
     MENU_ICON_SIZE,

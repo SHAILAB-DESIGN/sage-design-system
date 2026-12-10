@@ -10,10 +10,12 @@ import React from 'react';
 import { Tabs as BaseTabs } from '@base-ui/react/tabs';
 import clsx from 'clsx';
 import styles from './pill-tabs.module.css';
+import { Tooltip } from '../tooltip/tooltip';
 
 export interface PillTabItem<T extends string = string> {
     readonly value: T;
     readonly label: React.ReactNode;
+    readonly tooltip?: React.ReactNode;
     readonly count?: number;
     readonly disabled?: boolean;
 }
@@ -51,26 +53,39 @@ export function PillTabs<T extends string = string>({
                 aria-label={ariaLabel}
                 className={clsx(styles.list, className)}
             >
-                {items.map(item => (
-                    <BaseTabs.Tab
-                        key={item.value}
-                        value={item.value}
-                        disabled={item.disabled}
-                        className={styles.tab}
-                    >
-                        {/* 只有带数字时才包一层，不带数字的标签 DOM 保持原样。 */}
-                        {item.count === undefined ? (
-                            item.label
-                        ) : (
-                            <span className={styles.tabContent}>
-                                {item.label}
-                                <span className={styles.count}>
-                                    {item.count}
+                {items.map(item => {
+                    const tab = (
+                        <BaseTabs.Tab
+                            key={item.value}
+                            value={item.value}
+                            disabled={item.disabled}
+                            className={styles.tab}
+                        >
+                            {/* 只有带数字时才包一层，不带数字的标签 DOM 保持原样。 */}
+                            {item.count === undefined ? (
+                                item.label
+                            ) : (
+                                <span className={styles.tabContent}>
+                                    {item.label}
+                                    <span className={styles.count}>
+                                        {item.count}
+                                    </span>
                                 </span>
-                            </span>
-                        )}
-                    </BaseTabs.Tab>
-                ))}
+                            )}
+                        </BaseTabs.Tab>
+                    );
+                    return item.tooltip ? (
+                        <Tooltip
+                            key={item.value}
+                            title={item.tooltip}
+                            appearance="compact"
+                        >
+                            {tab}
+                        </Tooltip>
+                    ) : (
+                        tab
+                    );
+                })}
             </BaseTabs.List>
         </BaseTabs.Root>
     );

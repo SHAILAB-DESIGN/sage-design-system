@@ -67,11 +67,11 @@
     color: var(--primary-foreground);
 }
 
-/* 次按钮是白底加 --border 描边（设计稿默认、悬停、按下都是 #eeeeeb），悬停铺 --accent；--secondary 的弱实底留给 soft。 */
+/* 次按钮是白底加 --border-strong 描边，悬停铺 --accent；--secondary 的弱实底留给 soft。 */
 .secondary {
     background: var(--card);
     color: var(--foreground);
-    border-color: var(--border);
+    border-color: var(--border-strong);
 }
 
 .soft {
@@ -156,7 +156,7 @@
 }
 
 .secondary:not(:disabled):not([aria-disabled='true']):hover {
-    border-color: var(--border);
+    border-color: var(--border-strong);
     background: var(--accent);
 }
 

@@ -11,6 +11,8 @@ type SliderClassNames = Exclude<
 
 export type SliderProps = Omit<SliderSingleProps, 'classNames'> & {
     readonly classNames?: SliderClassNames;
+    /** 使用自绘刻度标签时可关闭共享的刻度线。 */
+    readonly showTicks?: boolean;
 };
 
 type SliderMarks = NonNullable<SliderProps['marks']>;
@@ -66,6 +68,7 @@ function withTicks(marks: SliderMarks, current: number): SliderMarks {
 export function Slider({
     classNames,
     marks,
+    showTicks = true,
     value,
     defaultValue,
     onChange,
@@ -82,7 +85,7 @@ export function Slider({
             min={min}
             value={value}
             defaultValue={defaultValue}
-            marks={marks ? withTicks(marks, current) : undefined}
+            marks={marks && showTicks ? withTicks(marks, current) : marks}
             onChange={next => {
                 setUncontrolled(next);
                 onChange?.(next);

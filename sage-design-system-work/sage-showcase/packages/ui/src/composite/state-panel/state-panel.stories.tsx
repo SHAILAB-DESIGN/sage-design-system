@@ -1,6 +1,5 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { TriangleAlertIcon } from '@inkstone/icons';
 import { Button, Spin } from '../../primitives/antd-anchors';
 import { StatePanel } from './state-panel';
 
@@ -35,15 +34,6 @@ export const Error: Story = {
         title: '加载失败',
         description: '网络连接中断，请稍后重试。',
         actions: <Button size="sm">重试</Button>,
-    },
-};
-export const EmphasizedError: Story = {
-    name: '强调错误',
-    args: {
-        ...Error.args,
-        tone: 'error',
-        compact: true,
-        icon: <TriangleAlertIcon size={24} aria-hidden="true" />,
     },
 };
 export const Compact: Story = {

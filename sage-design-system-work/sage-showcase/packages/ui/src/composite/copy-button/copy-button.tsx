@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { type ReactNode } from 'react';
 import { CheckIcon, CopyIcon } from '@inkstone/icons';
 import {
     StatusButton,
@@ -7,12 +7,16 @@ import {
 
 export interface CopyButtonProps extends Omit<
     StatusButtonProps,
-    'onAction' | 'icon' | 'succeededIcon'
+    'onAction' | 'succeededIcon'
 > {
     /** 写入剪贴板；抛错视为复制失败。 */
     readonly onCopy: () => Promise<void> | void;
     /** 复制与对勾图标的像素尺寸；不传则跟随按钮。 */
     readonly iconSize?: number;
+    /** 复制图标；不传使用通用复制图形。 */
+    readonly icon?: ReactNode;
+    /** 成功态图标；不传使用通用对勾图形。 */
+    readonly succeededIcon?: ReactNode;
 }
 
 /**
@@ -22,6 +26,8 @@ export interface CopyButtonProps extends Omit<
 export function CopyButton({
     onCopy,
     iconSize,
+    icon,
+    succeededIcon,
     display = 'icon',
     resetAfterMs = 1_000,
     ...rest
@@ -31,8 +37,12 @@ export function CopyButton({
             {...rest}
             display={display}
             resetAfterMs={resetAfterMs}
-            icon={<CopyIcon aria-hidden="true" size={iconSize} />}
-            succeededIcon={<CheckIcon aria-hidden="true" size={iconSize} />}
+            icon={icon ?? <CopyIcon aria-hidden="true" size={iconSize} />}
+            succeededIcon={
+                succeededIcon ?? (
+                    <CheckIcon aria-hidden="true" size={iconSize} />
+                )
+            }
             onAction={onCopy}
         />
     );

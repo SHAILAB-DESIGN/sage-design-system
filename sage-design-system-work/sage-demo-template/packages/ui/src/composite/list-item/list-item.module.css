@@ -18,7 +18,7 @@
     min-width: 0;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
+    gap: var(--list-item-row-gap, 12px);
 }
 
 /* 图标与文字同进退：行尾操作放不下时整体换行，图标不会和标题拆开。 */
@@ -61,11 +61,11 @@
 
 .description {
     display: -webkit-box;
-    margin-top: 2px;
+    margin-top: var(--list-item-description-gap, 2px);
     overflow: hidden;
     color: var(--muted-foreground);
-    font-size: var(--font-size-xs);
-    line-height: 18px;
+    font-size: var(--list-item-description-size, var(--font-size-xs));
+    line-height: var(--list-item-description-leading, 18px);
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
 }

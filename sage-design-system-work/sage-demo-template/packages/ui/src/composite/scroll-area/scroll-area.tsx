@@ -17,8 +17,11 @@ export const SCROLL_AREA_CLASS_NAME = 'app-scroll-area';
 
 /** 哪个方向可滚动：决定视口的 overflow 与渲染哪条滚动条；`none` 时视口不裁切也不滚动。 */
 export type ScrollAreaOrientation = 'both' | 'vertical' | 'horizontal' | 'none';
-/** thumb 何时可见：`hover` 为悬停滚动区或正在滚动时；`always` 为有溢出就常显。 */
-export type ScrollAreaThumb = 'hover' | 'always';
+/**
+ * thumb 何时可见：`hover` 为悬停滚动区或正在滚动时；`scroll` 只在滚动时出现；
+ * `always` 为有溢出就常显。
+ */
+export type ScrollAreaThumb = 'hover' | 'scroll' | 'always';
 type ScrollAreaContentTag = 'div' | 'ol' | 'ul' | 'pre' | 'form' | 'section';
 
 // Base UI 视口默认内联 `overflow: scroll`（双向）；按方向收窄，与原生 overflow-x/overflow-y 一一对应。

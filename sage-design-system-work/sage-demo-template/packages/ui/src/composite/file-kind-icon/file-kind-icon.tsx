@@ -16,7 +16,7 @@ export interface FileKindIconProps extends Omit<IconProps, 'ref'> {
 export function isImageFile(fileName = '', mimeType = ''): boolean {
     return (
         mimeType.toLowerCase().startsWith('image/') ||
-        /\.(avif|bmp|gif|heic|jpeg|jpg|png|svg|tif|tiff|webp)$/iu.test(
+        /\.(apng|avif|bmp|gif|heic|jfif|jpeg|jpg|png|svg|tif|tiff|webp)$/iu.test(
             fileName.trim()
         )
     );

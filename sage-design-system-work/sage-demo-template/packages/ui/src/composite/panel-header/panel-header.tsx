@@ -25,7 +25,7 @@ export interface PanelHeaderProps {
     readonly actions?: ReactNode;
     /** 底部分隔线。 */
     readonly divider?: boolean;
-    /** sm：子页 / 二级标题；md：面板 / 弹窗标题；lg：详情页大标题。 */
+    /** sm：设置子页「← 名称」；md：面板 / 弹窗标题；lg：详情页大标题。 */
     readonly size?: 'sm' | 'md' | 'lg';
     readonly className?: string;
 }

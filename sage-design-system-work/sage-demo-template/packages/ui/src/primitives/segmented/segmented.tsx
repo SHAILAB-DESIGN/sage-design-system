@@ -1,10 +1,12 @@
 import React from 'react';
 import {
+    ConfigProvider,
     Segmented as AntdSegmented,
     type SegmentedProps as AntdSegmentedProps,
 } from 'antd';
 import clsx from 'clsx';
 import styles from './segmented.module.css';
+import { roundSegmentedTheme } from './segmented.theme';
 
 const sizes = { sm: 'small', md: 'middle', lg: 'large' } as const;
 
@@ -24,11 +26,15 @@ export function Segmented<Value = string | number>({
     className,
     ...props
 }: SegmentedProps<Value>): React.JSX.Element {
-    return (
+    const segmented = (
         <AntdSegmented<Value>
             {...props}
             size={sizes[size]}
             className={clsx(styles.root, styles[size], className)}
         />
+    );
+    if (props.shape !== 'round') return segmented;
+    return (
+        <ConfigProvider theme={roundSegmentedTheme}>{segmented}</ConfigProvider>
     );
 }

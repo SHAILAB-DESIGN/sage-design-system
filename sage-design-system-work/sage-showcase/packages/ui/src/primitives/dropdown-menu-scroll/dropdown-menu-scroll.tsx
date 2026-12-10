@@ -31,6 +31,8 @@ export interface DropdownMenuScrollProps {
     readonly className?: string;
     readonly thumb?: ScrollAreaThumb;
     readonly fade?: boolean;
+    /** 不包 ScrollArea，由菜单自身使用浏览器原生滚动条；header / footer 固定在外。 */
+    readonly native?: boolean;
     /** rc-dropdown 经 antd 传下来的弹层 ref，只用到 `focus()`。 */
     readonly ref?: Ref<Pick<MenuRef, 'focus'>>;
 }
@@ -42,6 +44,7 @@ export function DropdownMenuScroll({
     className,
     thumb,
     fade,
+    native,
     ref,
 }: DropdownMenuScrollProps): React.JSX.Element {
     const menuRef = useRef<MenuRef>(null);
@@ -50,6 +53,28 @@ export function DropdownMenuScroll({
         () => ({ focus: options => menuRef.current?.focus(options) }),
         []
     );
+    const menuElement = isValidElement<{ ref?: Ref<MenuRef> }>(menu)
+        ? cloneElement(menu, { ref: menuRef })
+        : menu;
+    if (native) {
+        return (
+            <div
+                className={clsx(
+                    styles.root,
+                    (header || footer) && styles.panel,
+                    className
+                )}
+            >
+                {Boolean(header) && (
+                    <div className={styles.header}>{header}</div>
+                )}
+                {menuElement}
+                {Boolean(footer) && (
+                    <div className={styles.footer}>{footer}</div>
+                )}
+            </div>
+        );
+    }
     const scroll = (
         <ScrollArea
             className={clsx(
@@ -63,9 +88,7 @@ export function DropdownMenuScroll({
             // 焦点留在菜单上：视口不进 Tab 顺序，方向键由菜单处理。
             tabIndex={-1}
         >
-            {isValidElement<{ ref?: Ref<MenuRef> }>(menu)
-                ? cloneElement(menu, { ref: menuRef })
-                : menu}
+            {menuElement}
         </ScrollArea>
     );
     if (!header && !footer) return scroll;

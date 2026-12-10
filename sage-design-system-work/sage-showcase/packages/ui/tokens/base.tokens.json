@@ -86,20 +86,32 @@
             "$value": "#1a2332",
             "$description": "默认正文：画布上的主要文字与图标"
         },
-        "foreground-hover": {
-            "$value": "#000000",
-            "$description": "正文色文字动作的悬停状态"
-        },
         "muted-foreground": {
             "$value": "#7a8394",
             "$description": "次级文字：描述、占位与面板次要内容"
+        },
+        "chat-activity-muted-foreground": {
+            "$value": "#7a8394",
+            "$description": "对话运行状态与执行记录图标的基础色"
+        },
+        "chat-activity-highlight": {
+            "$value": "#ffffff",
+            "$description": "对话执行记录扫光的高光色"
+        },
+        "markdown-foreground": {
+            "$value": "#1a2332",
+            "$description": "Markdown 阅读正文与标题：对话回答的基准墨色"
+        },
+        "markdown-muted-foreground": {
+            "$value": "#3a4556",
+            "$description": "Markdown 四级及以下标题：比正文略弱的次级墨色"
         },
         "border": {
             "$value": "#eeeeeb",
             "$description": "容器边界"
         },
         "border-strong": {
-            "$value": "#d0d0cd",
+            "$value": "#e6e6e3",
             "$description": "加强的装饰边线"
         },
         "separator": {
@@ -109,6 +121,22 @@
         "brand-mark": {
             "$value": "palette:blue/800",
             "$description": "品牌标识色"
+        },
+        "brand-ink": {
+            "$value": "palette:blue/800",
+            "$description": "品牌形象的深色主体：首页头像"
+        },
+        "brand-glow": {
+            "$value": "#e2a12e",
+            "$description": "品牌形象的暖金点缀：头像旁的星星"
+        },
+        "brand-blush": {
+            "$value": "#f4a79d",
+            "$description": "品牌形象的腮红"
+        },
+        "brand-glint": {
+            "$value": "#ffffff",
+            "$description": "品牌形象的眼睛高光"
         },
         "primary": {
             "$value": "#1a2332",
@@ -141,6 +169,10 @@
         "link-hover": {
             "$value": "#3f7dcf",
             "$description": "链接悬停"
+        },
+        "link-hover-surface": {
+            "$value": "#f4f7fb",
+            "$description": "文字链接按钮悬停时的底色"
         },
         "link-active": {
             "$value": "#0c3c80",
@@ -181,6 +213,14 @@
         "status-warning-border": {
             "$value": "#d2ab7b",
             "$description": "warning 状态边界"
+        },
+        "status-attention-surface": {
+            "$value": "#fdf3e3",
+            "$description": "需要用户处理的状态衬底"
+        },
+        "status-attention-foreground": {
+            "$value": "#b26b00",
+            "$description": "需要用户处理的状态文字"
         },
         "status-success-surface": {
             "$value": "#f3f5e9",
@@ -225,6 +265,22 @@
         "sidebar-accent-foreground": {
             "$value": "#1a2332",
             "$description": "侧栏交互强调上的文字"
+        },
+        "sidebar-update-surface": {
+            "$value": "#f6f6f3",
+            "$description": "侧栏「有更新」按钮底色"
+        },
+        "sidebar-update-hover": {
+            "$value": "#e8e9eb",
+            "$description": "侧栏「有更新」按钮悬停底色"
+        },
+        "update-art-ink": {
+            "$value": "palette:blue/700",
+            "$description": "更新提示插画描边与侧栏更新按钮焦点色"
+        },
+        "update-paper": {
+            "$value": "#ffffff",
+            "$description": "更新提示插画纸面、下载进度底色与重启按钮前景"
         },
         "toast": {
             "$value": "#1a2332",
@@ -322,6 +378,36 @@
             "$value": "#be9bd5",
             "$description": "Skill 类别边界"
         },
+        "reviewer": {
+            "$value": "#5a4e8a",
+            "$description": "评审专家身份色：图标与署名"
+        },
+        "reviewer-soft": {
+            "$value": "#eee8f4",
+            "$description": "评审专家待处理修订的弱衬底"
+        },
+        "account-menu-foreground": {
+            "$value": "{color.sidebar-theme-foreground}"
+        },
+        "account-menu-icon": {
+            "$value": "{color.sidebar-theme-primary-hover}"
+        },
+        "account-menu-secondary-foreground": {
+            "$value": "{color.sidebar-theme-muted-foreground}"
+        },
+        "account-menu-hover": {
+            "$value": "{color.sidebar-theme-accent}"
+        },
+        "account-menu-success": {
+            "$value": "#1e7b4f"
+        },
+        "account-menu-danger": {
+            "$value": "#b4412e"
+        },
+        "settings-danger-surface": {
+            "$value": "#fbece9",
+            "$description": "设置中确认危险操作时的背景"
+        },
         "sidebar-theme-background": {
             "$value": "#fefefb"
         },
@@ -362,7 +448,7 @@
             "$value": "#eeeeeb"
         },
         "sidebar-theme-border-strong": {
-            "$value": "{color.border-strong}"
+            "$value": "#e6e6e3"
         },
         "sidebar-theme-separator": {
             "$value": "#f3f3f0"
@@ -377,7 +463,7 @@
             "$value": "#3a4556"
         },
         "sidebar-theme-accent": {
-            "$value": "#f6f6f3"
+            "$value": "#f3f3f0"
         },
         "sidebar-theme-accent-active": {
             "$value": "#f3f3f0"
@@ -423,6 +509,10 @@
         },
         "sidebar-theme-status-info-border": {
             "$value": "#88addd"
+        },
+        "status-recovery-foreground": {
+            "$value": "#6e5d8f",
+            "$description": "暂时中断与继续操作的低强调提示"
         }
     },
     "radius": {
@@ -560,16 +650,13 @@
         "sidebar-sans": {
             "$value": [
                 "PingFang SC",
-                "Noto Sans SC",
-                "Inter",
+                "Hiragino Sans GB",
                 "Microsoft YaHei",
-                "-apple-system",
-                "BlinkMacSystemFont",
-                "Segoe UI",
+                "Noto Sans SC",
                 "system-ui",
                 "sans-serif"
             ],
-            "$description": "侧栏与侧栏浮层的 sans 字体：与界面正文一致，PingFang SC 优先"
+            "$description": "侧栏与侧栏浮层的 sans 字体"
         },
         "sidebar-serif": {
             "$value": [
@@ -838,19 +925,6 @@
                 "spread": "0px"
             },
             "$description": "浮层阴影：提示气泡、菜单、弹出面板共用"
-        },
-        "sidebar-preview": {
-            "$value": {
-                "color": {
-                    "hex": "{color.shadow-color}",
-                    "alpha": 0.08
-                },
-                "offsetX": "0px",
-                "offsetY": "6px",
-                "blur": "10px",
-                "spread": "0px"
-            },
-            "$description": "收起侧边栏后的悬停预览阴影"
         },
         "toast": {
             "$value": {

@@ -8,6 +8,16 @@ describe('文件图标映射', () => {
         expect(isImageFile('capture', 'image/png')).toBe(true);
         expect(isImageFile('diagram.SVG')).toBe(true);
         expect(isImageFile('photo.jpeg')).toBe(true);
+        for (const extension of [
+            'apng',
+            'avif',
+            'bmp',
+            'jfif',
+            'webp',
+            'gif',
+        ]) {
+            expect(isImageFile('photo.' + extension.toUpperCase())).toBe(true);
+        }
         expect(isImageFile('report.pdf')).toBe(false);
         expect(isImageFile('photo.png.txt')).toBe(false);
     });

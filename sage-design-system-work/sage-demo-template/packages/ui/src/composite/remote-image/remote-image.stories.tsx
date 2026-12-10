@@ -27,3 +27,11 @@ export const Broken: Story = {
     // 无法解码的图片数据，不发起网络请求。
     args: { src: 'data:image/png;base64,AAAA' },
 };
+export const InlineData: Story = {
+    name: '内联 data: 图片',
+    args: {
+        // 1×1 透明 PNG，内联 data: 直接按已加载渲染。
+        src: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+        fallbackWhileLoading: true,
+    },
+};

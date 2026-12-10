@@ -11,12 +11,19 @@
     --disabled-foreground: #a8afbb;
     --shadow-color: #1a2332;
     --foreground: #1a2332;
-    --foreground-hover: #000000;
     --muted-foreground: #7a8394;
+    --chat-activity-muted-foreground: #7a8394;
+    --chat-activity-highlight: #ffffff;
+    --markdown-foreground: #1a2332;
+    --markdown-muted-foreground: #3a4556;
     --border: #eeeeeb;
-    --border-strong: #d0d0cd;
+    --border-strong: #e6e6e3;
     --separator: #f3f3f0;
     --brand-mark: #0c3c80;
+    --brand-ink: #0c3c80;
+    --brand-glow: #e2a12e;
+    --brand-blush: #f4a79d;
+    --brand-glint: #ffffff;
     --primary: #1a2332;
     --primary-foreground: #ffffff;
     --primary-hover: #3a4556;
@@ -25,6 +32,7 @@
     --accent-active: #f3f3f0;
     --link: #1554a8;
     --link-hover: #3f7dcf;
+    --link-hover-surface: #f4f7fb;
     --link-active: #0c3c80;
     --error: #c03030;
     --error-active: #9a2020;
@@ -35,6 +43,8 @@
     --status-warning-surface: #faf5ec;
     --status-warning-foreground: #865b2b;
     --status-warning-border: #d2ab7b;
+    --status-attention-surface: #fdf3e3;
+    --status-attention-foreground: #b26b00;
     --status-success-surface: #f3f5e9;
     --status-success-foreground: #495812;
     --status-success-border: #9ead5d;
@@ -46,6 +56,10 @@
     --sidebar-foreground: #1a2332;
     --sidebar-accent: #eeeeeb;
     --sidebar-accent-foreground: #1a2332;
+    --sidebar-update-surface: #f6f6f3;
+    --sidebar-update-hover: #e8e9eb;
+    --update-art-ink: #1554a8;
+    --update-paper: #ffffff;
     --toast: #1a2332;
     --toast-foreground: #ffffff;
     --toast-error: #df7878;
@@ -70,6 +84,15 @@
     --category-skill-surface: #ece4f0;
     --category-skill-foreground: #42125c;
     --category-skill-border: #be9bd5;
+    --reviewer: #5a4e8a;
+    --reviewer-soft: #eee8f4;
+    --account-menu-foreground: #1a2332;
+    --account-menu-icon: #3a4556;
+    --account-menu-secondary-foreground: #7a8394;
+    --account-menu-hover: #f3f3f0;
+    --account-menu-success: #1e7b4f;
+    --account-menu-danger: #b4412e;
+    --settings-danger-surface: #fbece9;
     --sidebar-theme-background: #fefefb;
     --sidebar-theme-card: #ffffff;
     --sidebar-theme-overlay: rgba(26, 35, 50, 0.3);
@@ -82,12 +105,12 @@
     --sidebar-theme-disabled-foreground: #a8afbb;
     --sidebar-theme-popover: #ffffff;
     --sidebar-theme-border: #eeeeeb;
-    --sidebar-theme-border-strong: #d0d0cd;
+    --sidebar-theme-border-strong: #e6e6e3;
     --sidebar-theme-separator: #f3f3f0;
     --sidebar-theme-primary: #1a2332;
     --sidebar-theme-primary-foreground: #ffffff;
     --sidebar-theme-primary-hover: #3a4556;
-    --sidebar-theme-accent: #f6f6f3;
+    --sidebar-theme-accent: #f3f3f0;
     --sidebar-theme-accent-active: #f3f3f0;
     --sidebar-theme-secondary: #f9f9f6;
     --sidebar-theme-muted: #f6f6f3;
@@ -103,6 +126,7 @@
     --sidebar-theme-status-info-surface: #f4f7fb;
     --sidebar-theme-status-info-foreground: #1554a8;
     --sidebar-theme-status-info-border: #88addd;
+    --status-recovery-foreground: #6e5d8f;
     --radius-xs: 2px;
     --radius-sm: 4px;
     --radius-md: 6px;
@@ -134,8 +158,8 @@
         'SF Mono', 'SFMono-Regular', 'JetBrains Mono', 'Menlo', 'Consolas',
         ui-monospace, monospace;
     --font-sidebar-sans:
-        'PingFang SC', 'Noto Sans SC', 'Inter', 'Microsoft YaHei',
-        -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+        'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC',
+        system-ui, sans-serif;
     --font-sidebar-serif:
         'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC',
         'Georgia', serif;
@@ -188,7 +212,6 @@
     --shadow-composer: 0px 4px 16px 0px rgba(26, 35, 50, 0.04);
     --shadow-sm: 0px 1px 3px 0px rgba(26, 35, 50, 0.1);
     --shadow-popover: 0px 4px 12px 0px rgba(26, 35, 50, 0.1);
-    --shadow-sidebar-preview: 0px 6px 10px 0px rgba(26, 35, 50, 0.08);
     --shadow-toast: 0px 12px 32px 0px rgba(26, 35, 50, 0.3);
     --shadow-dialog: 0px 12px 40px 0px rgba(26, 35, 50, 0.2);
     --letter-spacing-tight: -0.02em;
@@ -217,12 +240,19 @@
     --disabled-foreground: #717171;
     --shadow-color: #000000;
     --foreground: #ffffff;
-    --foreground-hover: #eeeeee;
     --muted-foreground: #9e9e9e;
+    --chat-activity-muted-foreground: #7d838d;
+    --chat-activity-highlight: #ffffff;
+    --markdown-foreground: #e6e8eb;
+    --markdown-muted-foreground: #a2a8b2;
     --border: #3c3c3c;
     --border-strong: #545454;
     --separator: #323232;
     --brand-mark: #ffffff;
+    --brand-ink: #8fb2e8;
+    --brand-glow: #f0bc52;
+    --brand-blush: #e9938a;
+    --brand-glint: #ffffff;
     --primary: #ffffff;
     --primary-foreground: #101010;
     --primary-hover: #eeeeee;
@@ -231,6 +261,7 @@
     --accent-active: #323232;
     --link: #76a1da;
     --link-hover: #6495d6;
+    --link-hover-surface: #162a46;
     --link-active: #88addd;
     --error: #e58b8a;
     --error-active: #ea9e9d;
@@ -241,6 +272,8 @@
     --status-warning-surface: #3b260e;
     --status-warning-foreground: #dfc39e;
     --status-warning-border: #bf8f49;
+    --status-attention-surface: #33291a;
+    --status-attention-foreground: #e5ae4b;
     --status-success-surface: #212905;
     --status-success-foreground: #b8c487;
     --status-success-border: #70842a;
@@ -252,6 +285,10 @@
     --sidebar-foreground: #ffffff;
     --sidebar-accent: #3c3c3c;
     --sidebar-accent-foreground: #ffffff;
+    --sidebar-update-surface: #21252b;
+    --sidebar-update-hover: #2b2d31;
+    --update-art-ink: #b8ceea;
+    --update-paper: #16181c;
     --toast: #ffffff;
     --toast-foreground: #101010;
     --toast-error: #c63e3e;
@@ -276,6 +313,15 @@
     --category-skill-surface: #42125c;
     --category-skill-foreground: #ece4f0;
     --category-skill-border: #6d2596;
+    --reviewer: #c9b8e0;
+    --reviewer-soft: #2b2638;
+    --account-menu-foreground: #e6e8eb;
+    --account-menu-icon: #a2a8b2;
+    --account-menu-secondary-foreground: #7d838d;
+    --account-menu-hover: #262a31;
+    --account-menu-success: #6cc498;
+    --account-menu-danger: #e4745f;
+    --settings-danger-surface: #3a2220;
     --sidebar-theme-background: #101010;
     --sidebar-theme-card: #1b1b1b;
     --sidebar-theme-overlay: rgba(26, 35, 50, 0.6);
@@ -309,6 +355,7 @@
     --sidebar-theme-status-info-surface: #031e46;
     --sidebar-theme-status-info-foreground: #76a1da;
     --sidebar-theme-status-info-border: #2b68bb;
+    --status-recovery-foreground: #c1add3;
     --radius-xs: 2px;
     --radius-sm: 4px;
     --radius-md: 6px;
@@ -340,8 +387,8 @@
         'SF Mono', 'SFMono-Regular', 'JetBrains Mono', 'Menlo', 'Consolas',
         ui-monospace, monospace;
     --font-sidebar-sans:
-        'PingFang SC', 'Noto Sans SC', 'Inter', 'Microsoft YaHei',
-        -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+        'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC',
+        system-ui, sans-serif;
     --font-sidebar-serif:
         'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC',
         'Georgia', serif;
@@ -394,7 +441,6 @@
     --shadow-composer: 0px 4px 16px 0px rgba(0, 0, 0, 0.04);
     --shadow-sm: 0px 1px 3px 0px rgba(0, 0, 0, 0.25);
     --shadow-popover: 0px 6px 20px 0px rgba(0, 0, 0, 0.35);
-    --shadow-sidebar-preview: 0px 6px 10px 0px rgba(0, 0, 0, 0.08);
     --shadow-toast: 0px 12px 32px 0px rgba(0, 0, 0, 0.35);
     --shadow-dialog: 0px 12px 40px 0px rgba(0, 0, 0, 0.4);
     --letter-spacing-tight: -0.02em;
