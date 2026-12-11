@@ -98,9 +98,16 @@ export default function App(): React.JSX.Element {
     }, [theme]);
 
     useEffect(() => {
-        const syncHash = (): void => setCurrent(initialView());
-        window.addEventListener('hashchange', syncHash);
-        return () => window.removeEventListener('hashchange', syncHash);
+        const syncLocation = (): void => {
+            setCurrent(initialView());
+            setComponentDetail(Boolean(new URLSearchParams(window.location.search).get('component')));
+        };
+        window.addEventListener('hashchange', syncLocation);
+        window.addEventListener('popstate', syncLocation);
+        return () => {
+            window.removeEventListener('hashchange', syncLocation);
+            window.removeEventListener('popstate', syncLocation);
+        };
     }, []);
 
     useEffect(() => {
@@ -111,7 +118,19 @@ export default function App(): React.JSX.Element {
     const navigate = useCallback((view: ViewId): void => {
         setCurrent(view);
         if (view !== 'components') setComponentDetail(false);
-        window.history.replaceState(null, '', `#${view}`);
+        const url = new URL(window.location.href);
+        url.hash = `#${view}`;
+        if (view !== 'components') {
+            url.searchParams.delete('component');
+            url.searchParams.delete('story');
+        }
+        if (view !== 'ip') {
+            url.searchParams.delete('ip-section');
+        }
+        const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+        if (nextUrl !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
+            window.history.pushState(null, '', nextUrl);
+        }
         window.scrollTo(0, 0);
     }, []);
 

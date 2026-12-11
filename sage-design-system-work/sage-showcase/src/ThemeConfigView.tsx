@@ -70,6 +70,7 @@ import {
     themePresets,
     themePreviewAntd,
     themePreviewStyle,
+    themePreviewValues,
     type Mode,
     type RoleColors,
     type RoleKey,
@@ -167,6 +168,7 @@ function ColorControl({
                 </span>
                 <Input
                     aria-label={`${metadata.label}颜色值`}
+                    variant="bare"
                     size="sm"
                     value={draft}
                     onChange={event => setDraft(event.target.value)}
@@ -800,6 +802,27 @@ export default function ThemeConfigView({ theme }: { theme: Mode }): React.JSX.E
         });
     }
 
+    function downloadThemeTokens(): void {
+        const modes = (['light', 'dark'] as const).filter(mode => !settings.lightOnly || mode === 'light');
+        const sections = modes.map(mode => {
+            const values = Object.entries(themePreviewValues(settings, mode))
+                .sort(([left], [right]) => left.localeCompare(right))
+                .map(([name, value]) => `  --${name}: ${value};`);
+            return `/* ${mode === 'light' ? '浅色' : '深色'}主题 */\n:root[data-theme="${mode}"] {\n${values.join('\n')}\n}`;
+        });
+        const content = `/* Sage Inkstone design tokens — 实时调试导出 */\n${sections.join('\n\n')}\n`;
+        const blob = new Blob([content], { type: 'text/css;charset=utf-8' });
+        const objectUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = objectUrl;
+        link.download = 'sage-design-tokens.css';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+        setStatus('已导出当前调试的 design token。');
+    }
+
     async function copyThemePrompt(): Promise<void> {
         try {
             await navigator.clipboard.writeText(onlinePrompt(THEME_SKILL));
@@ -909,6 +932,9 @@ export default function ThemeConfigView({ theme }: { theme: Mode }): React.JSX.E
                             />
                         </div>
                         <label className={styles.themeConfigAdvancedToggle}><span>高级</span><Switch aria-label="高级" checked={editorMode === 'advanced'} onChange={checked => setEditorMode(checked ? 'advanced' : 'basic')} /></label>
+                        <Tooltip title="下载当前调试的 design token">
+                            <Button variant="secondary" size="sm" icon={<DownloadIcon />} onClick={downloadThemeTokens}>下载 Token</Button>
+                        </Tooltip>
                     </div>
                 ) : null}
                 <div className={styles.themeConfigControlBody}>

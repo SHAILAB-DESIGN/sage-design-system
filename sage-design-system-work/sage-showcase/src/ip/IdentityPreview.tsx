@@ -1,4 +1,5 @@
 import { useState, type CSSProperties } from 'react';
+import { Button } from '@inkstone/ui';
 import { Segmented } from 'antd';
 import content from './content.json';
 import { ipAsset } from './assets';
@@ -54,13 +55,13 @@ export default function IdentityPreview() {
                 return <div key={title} className={zoomable ? styles.identityDetail : undefined} data-current={detail?.title === title}
                     onPointerEnter={event => { if (zoomable && event.pointerType === 'mouse') setPreview(title); }}
                     onPointerLeave={() => setPreview(undefined)}>
-                    <dt>{zoomable ? <button type="button" aria-controls="ip-identity-art" aria-pressed={pinned === title}
+                    <dt>{zoomable ? <Button variant="ghost" aria-controls="ip-identity-art" aria-pressed={pinned === title}
                         onFocus={event => { if (event.currentTarget.matches(':focus-visible')) setPreview(title); }}
                         onBlur={() => setPreview(undefined)}
                         onClick={() => { setPinned(value => value === title ? undefined : title); setPreview(undefined); }}
                         onKeyDown={event => { if (event.key === 'Escape') { setPinned(undefined); setPreview(undefined); } }}>
                         {title}<span aria-hidden="true">⊕</span>
-                    </button> : title}</dt>
+                    </Button> : title}</dt>
                     <dd>{text}</dd>
                 </div>;
             })}

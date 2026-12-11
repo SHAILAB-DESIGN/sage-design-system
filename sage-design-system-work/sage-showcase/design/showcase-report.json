@@ -1,122 +1,25 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T03:18:00.950Z",
+  "generatedAt": "2026-12-11T06:23:09.018Z",
   "command": "python ../sage-design-system/scripts/check_project_compliance.py . --strict --exclude packages --exclude artifacts --json",
-  "passed": false,
+  "passed": true,
   "details": {
     "summary": {
-      "root": "/Users/ctyy/Documents/New project/书生端砚品牌规范/sage-design-system-work/sage-showcase",
+      "root": "D:\\端砚Inkstone\\1_Design_System_Workstation\\sage-design-system-work\\sage-showcase",
       "mode": "compliance",
-      "filesScanned": 27,
+      "filesScanned": 29,
       "uiDependency": true,
-      "uiImports": 12,
+      "uiImports": 13,
       "iconDependency": true,
       "iconImports": 11,
-      "cssVariablesDefined": 202,
-      "cssVariableReferences": 1625,
-      "errors": 1,
-      "warnings": 11,
-      "complianceCertified": false,
-      "result": "FAIL",
+      "cssVariablesDefined": 222,
+      "cssVariableReferences": 1613,
+      "errors": 0,
+      "warnings": 0,
+      "complianceCertified": true,
+      "result": "PASS",
       "strict": true
     },
-    "findings": [
-      {
-        "severity": "error",
-        "code": "native-control",
-        "path": "src/ip/IdentityPreview.tsx",
-        "line": 57,
-        "message": "原生控件不得替代已有 SearchInput、Button、Select 等真实组件",
-        "evidence": "<dt>{zoomable ? <button type=\"button\" aria-controls=\"ip-identity-art\" aria-pressed={pinned === title}"
-      },
-      {
-        "severity": "warning",
-        "code": "small-font-review",
-        "path": "src/ip/ip.module.css",
-        "line": 78,
-        "message": "12–13px Token 仅限必要辅助信息；确认未用于正文、主要操作或标题副标题",
-        "evidence": ".page .tocLabel { color:var(--muted-foreground); font-size:var(--font-size-sm); margin-bottom:var(--spacing-12); }"
-      },
-      {
-        "severity": "warning",
-        "code": "small-font-review",
-        "path": "src/ip/ip.module.css",
-        "line": 81,
-        "message": "12–13px Token 仅限必要辅助信息；确认未用于正文、主要操作或标题副标题",
-        "evidence": ".chapterLinks a { display:block; position:relative; margin-left:-1px; padding:var(--spacing-8) 0 var(--spacing-8) var(--spacing-16); border-left:2px solid transparent; color:var(--"
-      },
-      {
-        "severity": "warning",
-        "code": "raw-dimension",
-        "path": "src/ip/ip.module.css",
-        "line": 81,
-        "message": "业务样式中的 px/rem 应复核并改用已批准 Token 或组件布局",
-        "evidence": ".chapterLinks a { display:block; position:relative; margin-left:-1px; padding:var(--spacing-8) 0 var(--spacing-8) var(--spacing-16); border-left:2px solid transparent; color:var(--"
-      },
-      {
-        "severity": "warning",
-        "code": "small-font-review",
-        "path": "src/ip/ip.module.css",
-        "line": 90,
-        "message": "12–13px Token 仅限必要辅助信息；确认未用于正文、主要操作或标题副标题",
-        "evidence": ".mobileToc summary { display:flex; align-items:center; gap:var(--spacing-12); cursor:pointer; font-size:var(--font-size-sm); list-style:none; }"
-      },
-      {
-        "severity": "warning",
-        "code": "small-font-review",
-        "path": "src/ip/ip.module.css",
-        "line": 108,
-        "message": "12–13px Token 仅限必要辅助信息；确认未用于正文、主要操作或标题副标题",
-        "evidence": ".skillEntryCopy span { color:var(--muted-foreground); font-size:var(--font-size-sm); }"
-      },
-      {
-        "severity": "warning",
-        "code": "small-font-review",
-        "path": "src/ip/ip.module.css",
-        "line": 133,
-        "message": "12–13px Token 仅限必要辅助信息；确认未用于正文、主要操作或标题副标题",
-        "evidence": ".versionStatus { display:block; color:var(--muted-foreground); font-size:var(--font-size-sm); margin-top:var(--spacing-12); }"
-      },
-      {
-        "severity": "warning",
-        "code": "small-font-review",
-        "path": "src/ip/ip.module.css",
-        "line": 136,
-        "message": "12–13px Token 仅限必要辅助信息；确认未用于正文、主要操作或标题副标题",
-        "evidence": ".page .pending { background:transparent; padding:0; font-size:var(--font-size-sm); }"
-      },
-      {
-        "severity": "warning",
-        "code": "raw-dimension",
-        "path": "src/ip/ip.module.css",
-        "line": 147,
-        "message": "业务样式中的 px/rem 应复核并改用已批准 Token 或组件布局",
-        "evidence": ".coFrameScene { position:relative; isolation:isolate; overflow:hidden; height:clamp(145px, 30vw, 270px); border-radius:var(--radius-lg); background:var(--card); border:1px solid va"
-      },
-      {
-        "severity": "warning",
-        "code": "small-font-review",
-        "path": "src/ip/ip.module.css",
-        "line": 148,
-        "message": "12–13px Token 仅限必要辅助信息；确认未用于正文、主要操作或标题副标题",
-        "evidence": ".heightGuides { position:absolute; inset:10% var(--spacing-12) 10%; font-size:var(--font-size-sm); }"
-      },
-      {
-        "severity": "warning",
-        "code": "small-font-review",
-        "path": "src/ip/ip.module.css",
-        "line": 157,
-        "message": "12–13px Token 仅限必要辅助信息；确认未用于正文、主要操作或标题副标题",
-        "evidence": ".coFrameOriginal figcaption { margin-top:var(--spacing-8); font-size:var(--font-size-sm); }"
-      },
-      {
-        "severity": "warning",
-        "code": "small-font-review",
-        "path": "src/ip/ip.module.css",
-        "line": 179,
-        "message": "12–13px Token 仅限必要辅助信息；确认未用于正文、主要操作或标题副标题",
-        "evidence": ".identityCaption { position:absolute; left:var(--spacing-8); bottom:var(--spacing-8); padding:var(--spacing-4) var(--spacing-8); background:var(--card); border-radius:var(--radius-"
-      }
-    ]
+    "findings": []
   }
 }

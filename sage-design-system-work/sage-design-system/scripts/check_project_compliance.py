@@ -7,6 +7,7 @@ It never modifies the scanned project.
 
 import argparse
 import json
+import os
 import re
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -92,17 +93,14 @@ def iter_source_files(root, excludes):
         if root.suffix.lower() in SOURCE_EXTENSIONS:
             yield root
         return
-    for path in root.rglob("*"):
-        if not path.is_file() or path.suffix.lower() not in SOURCE_EXTENSIONS:
-            continue
-        try:
-            relative = path.relative_to(root)
-        except ValueError:
-            relative = Path(path.name)
-        if any(part in excludes for part in relative.parts[:-1]):
-            continue
-        if path.stat().st_size <= 1_000_000:
-            yield path
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if d not in excludes]
+        for filename in filenames:
+            path = Path(dirpath) / filename
+            if path.suffix.lower() not in SOURCE_EXTENSIONS:
+                continue
+            if path.stat().st_size <= 1_000_000:
+                yield path
 
 
 def read_sources(root, excludes):
