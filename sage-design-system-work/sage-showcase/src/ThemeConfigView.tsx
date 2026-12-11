@@ -21,6 +21,7 @@ import {
     UploadIcon,
 } from '@inkstone/icons';
 import { ConfigProvider } from 'antd';
+import { trackEvent } from './analytics';
 import { onlinePrompt, THEME_SKILL } from './skill-links';
 import { loadSavedThemePresets, matchesSavedTheme, saveThemePreset, SAVED_PRESET_KEY_PREFIX } from './saved-theme-presets';
 import {
@@ -766,6 +767,7 @@ export default function ThemeConfigView({ theme }: { theme: Mode }): React.JSX.E
             setSavedPresets(loadSavedThemePresets());
             setPresetDialogOpen(false);
             setStatus(`已保存预设“${name}”。可在「基础配置」中选用。`);
+            trackEvent('theme_preset_saved');
         } catch {
             setPresetError('浏览器无法保存预设，请重试。');
         }
@@ -828,6 +830,7 @@ export default function ThemeConfigView({ theme }: { theme: Mode }): React.JSX.E
             await navigator.clipboard.writeText(onlinePrompt(THEME_SKILL));
             setPromptCopied(true);
             setStatus('已复制提示词，可粘贴到你常用的 AI。');
+            trackEvent('skill_copy_success', { skill: THEME_SKILL, entry: 'theme-config' });
         } catch {
             setPromptCopied(false);
             setStatus('复制失败，请重试。');
@@ -844,15 +847,16 @@ export default function ThemeConfigView({ theme }: { theme: Mode }): React.JSX.E
         }
     }
 
-    function previewImportedTheme(imported: Settings): void {
+    function previewImportedTheme(imported: Settings, entry: 'paste' | 'upload'): void {
         setCandidate(imported);
         setTab('ai');
         setStatus('已载入候选主题。可切换场景预览，满意后存为预设。');
+        trackEvent('theme_import_success', { entry });
     }
 
     function previewPastedTheme(): void {
         try {
-            previewImportedTheme(readThemeJson(jsonDraft));
+            previewImportedTheme(readThemeJson(jsonDraft), 'paste');
             setJsonImportOpen(false);
             setJsonDraft('');
             setJsonImportError('');
@@ -864,7 +868,7 @@ export default function ThemeConfigView({ theme }: { theme: Mode }): React.JSX.E
     async function importTheme(file: File): Promise<void> {
         try {
             if (file.size > 1024 * 1024) throw new Error('主题文件不能超过 1 MB');
-            previewImportedTheme(readThemeJson(await file.text()));
+            previewImportedTheme(readThemeJson(await file.text()), 'upload');
         } catch (error) {
             setStatus(error instanceof Error ? `导入失败：${error.message}` : '导入失败，请检查 JSON 文件。');
         }

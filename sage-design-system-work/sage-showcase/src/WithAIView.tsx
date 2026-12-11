@@ -13,6 +13,7 @@ import {
 import { Button, Modal, Tag } from '@inkstone/ui';
 import styles from './app.module.css';
 import skillPackages from './skill-packages.json';
+import { trackEvent } from './analytics';
 import { downloadPath, onlinePrompt, THEME_SKILL, type SkillName } from './skill-links';
 
 
@@ -86,10 +87,11 @@ export default function WithAIView(): React.JSX.Element {
     const [openedSkill, setOpenedSkill] = useState<SkillName | null>(null);
     const activeSkill = SKILLS.find(skill => skill.name === openedSkill) ?? null;
 
-    async function copyPrompt(name: SkillName): Promise<void> {
+    async function copyPrompt(name: SkillName, entry: 'with-ai-card' | 'with-ai-dialog'): Promise<void> {
         try {
             await navigator.clipboard.writeText(onlinePrompt(name));
             setCopyState({ name, status: 'copied' });
+            trackEvent('skill_copy_success', { skill: name, entry });
         } catch {
             setCopyState({ name, status: 'error' });
         }
@@ -104,7 +106,7 @@ export default function WithAIView(): React.JSX.Element {
             variant="primary"
             size="sm"
             icon={isCopied(activeSkill.name) ? <CheckIcon /> : <CopyIcon />}
-            onClick={() => void copyPrompt(activeSkill.name)}
+            onClick={() => void copyPrompt(activeSkill.name, 'with-ai-dialog')}
         >
             {isCopied(activeSkill.name) ? '已复制' : '复制给 Agent'}
         </Button>
@@ -155,7 +157,7 @@ export default function WithAIView(): React.JSX.Element {
                                         ? `已复制 ${skillPackages[skill.name].label} 的提示词`
                                         : `复制 ${skillPackages[skill.name].label} 的提示词`
                                 }
-                                onClick={() => void copyPrompt(skill.name)}
+                                onClick={() => void copyPrompt(skill.name, 'with-ai-card')}
                             >
                                 {isCopied(skill.name) ? '已复制' : '复制给 Agent'}
                             </Button>
@@ -202,7 +204,13 @@ export default function WithAIView(): React.JSX.Element {
                                 </span>
                             ) : null}
                             <div className={styles.skillDetailFooterActions}>
-                                <Button variant="secondary" icon={<DownloadIcon />} href={downloadPath(activeSkill.name)} download>
+                                <Button
+                                    variant="secondary"
+                                    icon={<DownloadIcon />}
+                                    href={downloadPath(activeSkill.name)}
+                                    download
+                                    onClick={() => trackEvent('skill_download_click', { skill: activeSkill.name, entry: 'with-ai-dialog' })}
+                                >
                                     下载此 Skill
                                 </Button>
                             </div>

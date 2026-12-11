@@ -33,6 +33,7 @@ import PatternsView from './PatternsView';
 import ThemeConfigView from './ThemeConfigView';
 import TokensView from './TokensView';
 import WithAIView from './WithAIView';
+import { trackPageView } from './analytics';
 import { componentCommit, storybookUrl } from './showcase-data';
 import type { ViewId } from './view-shared';
 import styles from './app.module.css';
@@ -113,6 +114,7 @@ export default function App(): React.JSX.Element {
     useEffect(() => {
         if (current === 'brand' || current === 'ip') setBrandExpanded(true);
         if (current === 'tokens' || current === 'theme-config') setThemeExpanded(true);
+        trackPageView(current, VIEW_META[current].title);
     }, [current]);
 
     const navigate = useCallback((view: ViewId): void => {
