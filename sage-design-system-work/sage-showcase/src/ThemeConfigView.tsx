@@ -662,6 +662,7 @@ export default function ThemeConfigView({ theme }: { theme: Mode }): React.JSX.E
     const [group, setGroup] = useState('all');
     const [modifiedOnly, setModifiedOnly] = useState(false);
     const [status, setStatus] = useState('配置仅保存为本地实验草稿，不会覆盖项目 Token。');
+    const [promptCopied, setPromptCopied] = useState(false);
     const [candidate, setCandidate] = useState<Settings | null>(null);
     const [savedPresets, setSavedPresets] = useState(loadSavedThemePresets);
     const [selectedPresetId, setSelectedPresetId] = useState<string>();
@@ -802,8 +803,10 @@ export default function ThemeConfigView({ theme }: { theme: Mode }): React.JSX.E
     async function copyThemePrompt(): Promise<void> {
         try {
             await navigator.clipboard.writeText(onlinePrompt(THEME_SKILL));
+            setPromptCopied(true);
             setStatus('已复制提示词，可粘贴到你常用的 AI。');
         } catch {
+            setPromptCopied(false);
             setStatus('复制失败，请重试。');
         }
     }
@@ -951,7 +954,14 @@ export default function ThemeConfigView({ theme }: { theme: Mode }): React.JSX.E
                             <section className={styles.themeAiStep}>
                                 <div className={styles.themeConfigSectionHeading}>
                                     <div><h2>预览风格</h2><p>上传或粘贴生成的 JSON。</p></div>
-                                    <Button variant="primary" size="xs" icon={<CopyIcon />} onClick={() => void copyThemePrompt()}>复制给 AI</Button>
+                                    <Button
+                                        variant="primary"
+                                        size="xs"
+                                        icon={promptCopied ? <CheckIcon /> : <CopyIcon />}
+                                        onClick={() => void copyThemePrompt()}
+                                    >
+                                        {promptCopied ? '已复制' : '复制给 AI'}
+                                    </Button>
                                 </div>
                                 <div className={styles.themeAiImportActions}>
                                     <Upload
