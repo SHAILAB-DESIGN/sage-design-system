@@ -50,6 +50,7 @@ export function PillTabs<T extends string = string>({
             }}
         >
             <BaseTabs.List
+                activateOnFocus
                 aria-label={ariaLabel}
                 className={clsx(styles.list, className)}
             >

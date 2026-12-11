@@ -13,7 +13,7 @@ const errors: { file: string; label: string; style?: CSSProperties }[] = [
     { file: '3d13f', label: '随意改变人物颜色' },
     { file: '8f347', label: '随意修改人物发型' },
     { file: 'abd4d', label: '给角色加入性别化设定' },
-    { file: '3ec45', label: '页面出现多个 IP' },
+    { file: '3ec45', label: '页面出现多个 IP', style: { width: 'auto', aspectRatio: '2 / 3', objectFit: 'fill' } },
 ];
 
 export function CoFrameFigure() {

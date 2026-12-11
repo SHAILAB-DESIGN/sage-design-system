@@ -2295,12 +2295,6 @@
     height: auto;
 }
 
-.brandHeroLogo > span {
-    color: var(--primary-hover);
-    font-size: var(--font-size-md);
-    text-align: center;
-}
-
 .brandTableWrap {
     overflow-x: auto;
     border: var(--dimension-border-width) solid var(--border);
@@ -2310,7 +2304,6 @@
 
 .brandNamingTable {
     width: 100%;
-    min-width: calc(var(--spacing-48) * 14);
     border-collapse: collapse;
     font-size: var(--font-size-md);
     line-height: var(--line-height-body);
@@ -2341,6 +2334,27 @@
     border-bottom: 0;
 }
 
+.brandNamingList { display: none; }
+
+@media (max-width: 60em) {
+    .brandTableWrap { display: none; }
+    .brandNamingList {
+        display: grid;
+        border: var(--dimension-border-width) solid var(--border);
+        border-radius: var(--radius-xl);
+        background: var(--card);
+        font-size: var(--font-size-md);
+        line-height: var(--line-height-body);
+    }
+    .brandNamingItem { padding: var(--spacing-16) var(--spacing-20); }
+    .brandNamingItem + .brandNamingItem { border-top: var(--dimension-border-width) solid var(--separator); }
+    .brandNamingItem h3 { margin: 0; font-size: inherit; font-weight: var(--font-weight-medium); }
+    .brandNamingItem dl { display: flex; flex-wrap: wrap; gap: var(--spacing-8) var(--spacing-20); margin: var(--spacing-8) 0; }
+    .brandNamingItem dl > div { display: flex; flex-wrap: wrap; gap: var(--spacing-4) var(--spacing-8); }
+    .brandNamingItem dd, .brandNamingItem p { margin: 0; }
+    .brandNamingItem dt, .brandNamingItem p { color: var(--muted-foreground); }
+}
+
 .brandLogoRules {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
@@ -2354,7 +2368,7 @@
     padding: var(--spacing-32);
     border: var(--dimension-border-width) solid var(--border);
     border-radius: var(--radius-xl);
-    background: var(--brand-surface);
+    background: var(--card);
 }
 
 .brandSafeAreaFrame {
@@ -2368,7 +2382,7 @@
 }
 
 .brandSafeArea > span {
-    color: var(--primary-hover);
+    color: var(--foreground);
     font-size: var(--font-size-md);
     text-align: center;
 }
@@ -4486,4 +4500,103 @@
     .skillTileFooter {
         grid-column: 1 / -1;
     }
+}
+
+.brandExtensionPanel {
+    padding: var(--spacing-24);
+    border: var(--dimension-border-width) solid var(--border);
+    border-radius: var(--radius-xl);
+    background: var(--card);
+}
+.brandExtensionPanel p, .brandGenerator > p {
+    color: var(--muted-foreground);
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-body);
+}
+.brandExtensionPanel p:last-child, .brandGenerator > p:last-child { margin-bottom: 0; }
+.brandUsageGuide { margin-bottom: var(--spacing-16); }
+.brandUsageRules {
+    display: grid;
+    gap: var(--spacing-4);
+}
+.brandUsageRules p { margin: 0; }
+.brandSubExample { display: flex; align-items: center; width: min(100%, 400px); margin-top: var(--spacing-12); padding: var(--spacing-12); border-radius: var(--radius-lg); background: #fff; }
+.brandSubExample > img { display: block; width: 100%; height: auto; }
+.brandCobrandExample { width: min(100%, 400px); margin-top: var(--spacing-12); }
+.brandSubExample + p,
+.brandCobrandExample + p { margin-top: var(--spacing-16); }
+.brandGeneratorHead { display: flex; justify-content: space-between; align-items: center; gap: var(--spacing-16); color: var(--muted-foreground); font-size: var(--font-size-md); }
+.brandGeneratorHead > :last-child { min-width: calc(var(--spacing-40) * 4); }
+/* These surfaces represent the asset's intended background, independent of the UI theme. */
+.brandCobrandExample, .brandGeneratorPreview {
+    --brand-proof-surface: #f4f7fb;
+    --brand-proof-ink: #1a2332;
+    --brand-proof-outline: #a7b2c3;
+    color: var(--brand-proof-ink);
+    background: var(--brand-proof-surface);
+    border-radius: var(--radius-lg);
+}
+.brandCobrandExample[data-version='reverse'], .brandGeneratorPreview[data-version='reverse'] {
+    --brand-proof-surface: #1a2332;
+    --brand-proof-ink: #fff;
+    --brand-proof-outline: #8a93a3;
+}
+.brandGeneratorPreview { display: grid; place-items: center; min-height: calc(var(--spacing-48) * 4); margin: var(--spacing-16) 0; padding: var(--spacing-24); }
+.brandComposition { position: relative; width: 100%; }
+.brandGeneratorPreview .brandComposition { max-width: calc(var(--spacing-48) * 15); }
+.brandComposition img { display: block; max-width: none; }
+.brandCompositionDivider { background: currentColor; }
+.brandCompositionPartner { overflow: hidden; }
+.brandCompositionPlaceholder {
+    display: grid;
+    place-items: center;
+    border: var(--dimension-border-width) dashed var(--brand-proof-outline);
+    font-size: var(--font-size-sm);
+    text-align: center;
+}
+.brandGeneratorControls { display: flex; align-items: center; flex-wrap: wrap; gap: var(--spacing-16); }
+.brandGeneratorSlider { min-width: calc(var(--spacing-40) * 4); flex: 1; max-width: calc(var(--spacing-48) * 5); font-size: var(--font-size-md); }
+.brandGeneratorSliderLabel { display: flex; justify-content: space-between; gap: var(--spacing-8); }
+.brandGeneratorActions { display: flex; flex-wrap: wrap; gap: var(--spacing-8); margin-left: auto; }
+@media (max-width: 640px) {
+    .brandGeneratorHead { align-items: flex-start; flex-direction: column; }
+    .brandGeneratorControls { align-items: stretch; flex-direction: column; }
+    .brandGeneratorSlider { max-width: none; }
+    .brandGeneratorActions { margin-left: 0; }
+}
+
+.brandDocument > section:is(
+    [aria-labelledby="brand-logo-title"],
+    [aria-labelledby="brand-subbrand-title"],
+    [aria-labelledby="brand-download-title"]
+) {
+    margin-top: var(--spacing-32);
+    padding-top: var(--spacing-40);
+    border-top: var(--dimension-border-width) solid var(--border);
+}
+
+.brandDocument section {
+    scroll-margin-top: var(--spacing-32);
+}
+
+.brandChapterGroups { display: grid; gap: var(--spacing-12); }
+.brandChapterGroups .brandChapterGroupLabel {
+    margin: 0 0 var(--spacing-4);
+    color: var(--foreground);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+}
+.brandGenerator {
+    margin-top: var(--spacing-24);
+    padding-top: var(--spacing-24);
+    border-top: var(--dimension-border-width) solid var(--border);
+}
+.brandGenerator > h3 { margin: 0 0 var(--spacing-16); font-size: var(--font-size-lg); }
+.brandGeneratorUpload {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-8);
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
