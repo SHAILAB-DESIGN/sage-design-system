@@ -41,6 +41,7 @@
     width: var(--spacing-40);
     height: var(--spacing-40);
     object-fit: contain;
+    image-rendering: pixelated;
 }
 
 .brand > div {

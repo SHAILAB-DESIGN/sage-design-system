@@ -151,7 +151,7 @@ export default function App(): React.JSX.Element {
                         >
                             <img
                                 className={styles.brandMark}
-                                src={`${import.meta.env.BASE_URL}${theme === 'dark' ? 'inkstone-scholar-mark-reverse.svg' : 'inkstone-scholar-mark.svg'}`}
+                                src={`${import.meta.env.BASE_URL}ip-assets/scholar-pixel-head.png`}
                                 alt=""
                             />
                             <div><strong>Sage Inkstone</strong><span>Design System</span></div>

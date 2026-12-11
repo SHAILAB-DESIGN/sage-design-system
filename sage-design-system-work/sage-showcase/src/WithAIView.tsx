@@ -4,6 +4,7 @@ import {
     CheckIcon,
     CopyIcon,
     DownloadIcon,
+    FileTextIcon,
     ImageIcon,
     PresentationIcon,
     SparklesIcon,
@@ -79,6 +80,13 @@ const SKILLS: SkillChoice[] = [
         icon: BlocksIcon,
         hue: 'var(--chart-6)',
         tags: ['前端脚手架', 'React', '项目初始化'],
+    },
+    {
+        name: 'sage-product-copywriting',
+        description: '面向产品界面与组件实现的中文文案规范，包含 14 类常见交互场景速查（操作反馈、错误提示、风险警告、删除确认、空状态、权限与占位提示等）及数字、时间、标点、中英文混排与约定语料字典；适用于页面开发时自动检查新增/修改文案，或单独撰写与审校界面文案。',
+        icon: FileTextIcon,
+        hue: 'var(--chart-5)',
+        tags: ['界面文案', '文案审校', '交互提示'],
     },
 ];
 

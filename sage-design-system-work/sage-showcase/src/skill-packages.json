@@ -48,5 +48,12 @@
         "entry": "react-cli/SKILL.md",
         "summary": "创建 React、TypeScript 和 Vite 项目，按需配置路由、登录与部署。",
         "promptInstruction": "先确认项目名称和所需功能，再用 xlab-web 模板创建 React、TypeScript 和 Vite 项目"
+    },
+    "sage-product-copywriting": {
+        "label": "产品界面文案规范",
+        "archive": "sage-product-copywriting.zip",
+        "entry": "sage-product-copywriting/SKILL.md",
+        "summary": "在页面与组件实现、改版或文案审校中应用产品中文文案规范，覆盖提示、错误、空状态与按钮表达。",
+        "promptInstruction": "按团队产品界面文案规范，检查并优化当前页面或组件中新增及修改的用户可见中文文案"
     }
 }
