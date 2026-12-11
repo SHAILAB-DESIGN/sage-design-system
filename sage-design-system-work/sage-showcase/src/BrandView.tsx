@@ -20,7 +20,6 @@ const ALL_ASSETS = {
 const NAMING_RULES = [
     { scene: '母品牌', chinese: '书生', english: 'Sage', usage: '仅指代母品牌与模型体系' },
     { scene: '产品名全称', chinese: '书生·端砚', english: 'Sage Inkstone', usage: '发布、合作、媒体等正式传播' },
-    { scene: '产品内名称', chinese: '端砚', english: 'Inkstone', usage: '产品界面与智能体回复中的自称' },
     { scene: '子 Agent', chinese: 'XX专家', english: 'XX Expert', usage: '按业务标准名称组合，不自行改写' },
 ];
 
