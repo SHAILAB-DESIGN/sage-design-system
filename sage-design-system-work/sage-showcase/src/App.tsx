@@ -151,7 +151,7 @@ export default function App(): React.JSX.Element {
                         >
                             <img
                                 className={styles.brandMark}
-                                src={`${import.meta.env.BASE_URL}ip-assets/scholar-pixel-head.png`}
+                                src={`${import.meta.env.BASE_URL}ip-assets/scholar-pixel-head.png?v=2`}
                                 alt=""
                             />
                             <div><strong>Sage Inkstone</strong><span>Design System</span></div>
