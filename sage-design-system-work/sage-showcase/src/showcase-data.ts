@@ -51,8 +51,38 @@ export interface VerificationReport {
     } | null;
 }
 
-export const manifest = manifestJson as unknown as Manifest;
-export const storybookUrl = manifest.source.baseUrl;
+const rawManifest = manifestJson as unknown as Manifest;
+const configuredStorybookBase = import.meta.env.VITE_STORYBOOK_BASE_URL?.trim();
+export const storybookUrl = configuredStorybookBase
+    ? `${configuredStorybookBase.replace(/\/+$/, '')}/`
+    : rawManifest.source.baseUrl;
+export const fallbackStorybookUrl = import.meta.env.PROD
+    ? `${import.meta.env.BASE_URL}storybook/`
+    : null;
+
+function rewriteStorybookUrl(url: string, base: string): string {
+    return url.startsWith(rawManifest.source.baseUrl)
+        ? `${base}${url.slice(rawManifest.source.baseUrl.length)}`
+        : url;
+}
+
+export function toFallbackStorybookUrl(url: string): string | null {
+    if (!fallbackStorybookUrl || !url.startsWith(storybookUrl)) return null;
+    return `${fallbackStorybookUrl}${url.slice(storybookUrl.length)}`;
+}
+
+export const manifest: Manifest = {
+    ...rawManifest,
+    source: { ...rawManifest.source, baseUrl: storybookUrl },
+    components: rawManifest.components.map(component => ({
+        ...component,
+        docsUrl: rewriteStorybookUrl(component.docsUrl, storybookUrl),
+        stories: component.stories.map(story => ({
+            ...story,
+            url: rewriteStorybookUrl(story.url, storybookUrl),
+        })),
+    })),
+};
 export const storyCount = manifest.components.reduce((total, component) => total + component.storyCount, 0);
 export const categories = [...new Set(manifest.components.map(component => component.category))];
 export const roles = roleMapJson.roles as Record<string, ThemeRole>;

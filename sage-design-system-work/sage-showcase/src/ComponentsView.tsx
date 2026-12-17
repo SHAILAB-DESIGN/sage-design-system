@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
     ArrowLeftIcon,
     ArrowUpRightIcon,
     ExternalLinkIcon,
+    RotateCcwIcon,
 } from '@inkstone/icons';
 import {
     Button,
@@ -20,6 +21,7 @@ import {
 import {
     categories,
     manifest,
+    toFallbackStorybookUrl,
     type ManifestComponent,
     type ManifestStory,
 } from './showcase-data';
@@ -33,6 +35,9 @@ function initialStory(): string {
     return new URLSearchParams(window.location.search).get('story') ?? '';
 }
 
+const PRIMARY_FALLBACK_TIMEOUT_MS = 5000;
+const STORY_LOAD_TIMEOUT_MS = 8000;
+
 function StoryFrame({
     url,
     title,
@@ -42,38 +47,93 @@ function StoryFrame({
     title: string;
     compact?: boolean;
 }): React.JSX.Element {
+    const fallbackUrl = toFallbackStorybookUrl(url);
     const [loaded, setLoaded] = useState(false);
     const [shouldLoad, setShouldLoad] = useState(!compact);
-    const containerRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => setLoaded(false), [url]);
+    const [usingFallback, setUsingFallback] = useState(false);
+    const [timedOut, setTimedOut] = useState(false);
+    const [attempt, setAttempt] = useState(0);
+    const activeUrl = usingFallback && fallbackUrl ? fallbackUrl : url;
 
     useEffect(() => {
-        if (!compact || !containerRef.current) return;
-        const observer = new IntersectionObserver(entries => {
-            if (!entries.some(entry => entry.isIntersecting)) return;
-            setShouldLoad(true);
-            observer.disconnect();
-        }, { rootMargin: '20%' });
-        observer.observe(containerRef.current);
-        return () => observer.disconnect();
-    }, [compact]);
+        setLoaded(false);
+        setUsingFallback(false);
+        setTimedOut(false);
+        setShouldLoad(!compact);
+        setAttempt(0);
+    }, [compact, url]);
+
+    useEffect(() => {
+        if (!shouldLoad || loaded) return;
+        if (!usingFallback && fallbackUrl) {
+            const timer = window.setTimeout(() => setUsingFallback(true), PRIMARY_FALLBACK_TIMEOUT_MS);
+            return () => window.clearTimeout(timer);
+        }
+        const timer = window.setTimeout(() => setTimedOut(true), STORY_LOAD_TIMEOUT_MS);
+        return () => window.clearTimeout(timer);
+    }, [attempt, fallbackUrl, loaded, shouldLoad, url, usingFallback]);
+
+    function retry(): void {
+        setLoaded(false);
+        setUsingFallback(false);
+        setTimedOut(false);
+        setAttempt(count => count + 1);
+    }
 
     return (
-        <div ref={containerRef} className={compact ? styles.storyThumbnail : styles.storyCanvas}>
+        <div className={compact ? styles.storyThumbnail : styles.storyCanvas}>
             {!loaded ? (
                 <div className={styles.storyLoading}>
-                    {shouldLoad ? <LoadingIcon /> : null}
-                    <span>{shouldLoad ? '正在加载公开 Story' : '进入视口后加载预览'}</span>
+                    {!shouldLoad ? (
+                        <div className={styles.storyFallback}>
+                            <span>按需加载公开 Story，避免列表并发阻塞</span>
+                            <div className={styles.storyFallbackActions}>
+                                <Button variant="secondary" size="sm" onClick={() => setShouldLoad(true)}>
+                                    加载预览
+                                </Button>
+                            </div>
+                        </div>
+                    ) : timedOut ? (
+                        <div className={styles.storyFallback}>
+                            <span>
+                                {compact
+                                    ? '预览加载超时，可能受代理或网络限制。'
+                                    : '公开 Storybook 加载较慢或受网络限制。若开启了全局海外代理，请将 openxlab.org.cn 设为直连，或在新窗口打开。'}
+                            </span>
+                            <div className={styles.storyFallbackActions}>
+                                <Button variant="ghost" size="sm" icon={<RotateCcwIcon />} onClick={retry}>
+                                    重试
+                                </Button>
+                                <Button variant="secondary" size="sm" href={activeUrl} target="_blank" rel="noreferrer" icon={<ExternalLinkIcon />}>
+                                    新窗口打开
+                                </Button>
+                            </div>
+                        </div>
+                    ) : (
+                        <>
+                            <LoadingIcon />
+                            <span>{usingFallback ? '正在切换至同源备份预览' : '正在加载公开 Story'}</span>
+                        </>
+                    )}
                 </div>
             ) : null}
             {shouldLoad ? (
                 <iframe
-                    key={url}
-                    src={url}
+                    key={`${activeUrl}-${attempt}`}
+                    src={activeUrl}
                     title={title}
                     loading="lazy"
-                    onLoad={() => setLoaded(true)}
+                    onLoad={() => {
+                        setLoaded(true);
+                        setTimedOut(false);
+                    }}
+                    onError={() => {
+                        if (!usingFallback && fallbackUrl) {
+                            setUsingFallback(true);
+                        } else {
+                            setTimedOut(true);
+                        }
+                    }}
                     tabIndex={compact ? -1 : 0}
                 />
             ) : null}

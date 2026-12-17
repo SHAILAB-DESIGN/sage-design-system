@@ -1606,9 +1606,26 @@
     align-items: center;
     justify-content: center;
     gap: var(--spacing-8);
+    padding: var(--spacing-16);
     background: var(--muted);
     color: var(--muted-foreground);
     font-size: var(--font-size-md);
+}
+
+.storyFallback {
+    display: grid;
+    justify-items: center;
+    gap: var(--spacing-12);
+    max-width: 34ch;
+    text-align: center;
+    line-height: var(--line-height-body);
+}
+
+.storyFallbackActions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-8);
 }
 
 .componentDetail {

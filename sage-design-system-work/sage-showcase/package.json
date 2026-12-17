@@ -10,7 +10,8 @@
     "tokens:app": "node scripts/build-app-tokens.mjs",
     "report:design": "node scripts/run-design-report.mjs",
     "typecheck": "tsc --noEmit",
-    "build": "pnpm data:sync && pnpm tokens:app && pnpm report:design && pnpm typecheck && vite build",
+    "build:storybook": "storybook build -o dist/storybook",
+    "build": "pnpm data:sync && pnpm tokens:app && pnpm report:design && pnpm typecheck && vite build && pnpm build:storybook",
     "check:design": "python ../sage-design-system/scripts/check_project_compliance.py . --strict --exclude packages --exclude artifacts"
   },
   "dependencies": {
@@ -21,10 +22,13 @@
     "react-dom": "catalog:"
   },
   "devDependencies": {
+    "@storybook/addon-docs": "^11.0.7",
+    "@storybook/react-vite": "^11.0.7",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
     "fflate": "0.8.2",
+    "storybook": "^11.0.7",
     "typescript": "^5.9.3",
     "vite": "^6.4.3"
   }
