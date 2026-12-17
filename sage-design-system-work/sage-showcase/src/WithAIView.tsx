@@ -6,6 +6,7 @@ import {
     DownloadIcon,
     FileTextIcon,
     ImageIcon,
+    PanelsTopLeftIcon,
     PresentationIcon,
     SparklesIcon,
     WandSparklesIcon,
@@ -45,6 +46,13 @@ const SKILLS: SkillChoice[] = [
         icon: SparklesIcon,
         hue: 'var(--chart-3)',
         tags: ['前端开发', 'develop 快照', 'Token 规范'],
+    },
+    {
+        name: 'sage-research-app',
+        description: '使用 Sage 组件搭建端砚科研应用，统一品牌、会话导航、执行过程和右侧工作空间。可按研究任务定制材料、专业视图和交付物，完整包提供可运行的项目模板及化学、生物、航天示例。',
+        icon: PanelsTopLeftIcon,
+        hue: 'var(--chart-1)',
+        tags: ['科研应用', '对话交互', '工作空间'],
     },
     {
         name: 'shusheng-image-spec',

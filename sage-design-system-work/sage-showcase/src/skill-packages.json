@@ -13,6 +13,13 @@
         "summary": "以 develop 分支最新组件库为事实源，用真实组件与语义 Token 落地页面。",
         "promptInstruction": "以端砚客户端 develop 分支的组件库为依据，先核对真实组件的导入路径和 Props，再实现我描述的界面"
     },
+    "sage-research-app": {
+        "label": "科研应用设计",
+        "archive": "sage-research-app.zip",
+        "entry": "sage-research-app/SKILL.md",
+        "summary": "统一端砚的导航、对话流和工作空间，按研究任务定制专业工具与产物。",
+        "promptInstruction": "下载并解压文中链接的完整 Skill 包，使用 Sage 组件和端砚统一布局，按我描述的研究任务设计并实现科研应用，适配输入材料、执行过程、工作空间和产物"
+    },
     "shusheng-image-spec": {
         "label": "书生 IP 生图规范",
         "archive": "shusheng-image-spec.zip",
