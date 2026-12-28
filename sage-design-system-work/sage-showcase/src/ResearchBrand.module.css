@@ -142,7 +142,7 @@
     object-fit: contain;
 }
 
-.agent > span, .credits span:not(.number), .rules li p {
+.agent > span, .credits span {
     color: var(--markdown-muted-foreground);
 }
 
@@ -180,31 +180,6 @@
     font-size: var(--font-size-xs);
     font-weight: var(--font-weight-semibold);
     border-radius: var(--radius-full);
-}
-
-.rules {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-evenly;
-    margin: 0;
-    padding: 0;
-    gap: var(--spacing-24);
-    list-style: none;
-}
-
-.rules li {
-    display: flex;
-    gap: var(--spacing-12);
-}
-
-.rules h3 {
-    margin: 0;
-    font-size: var(--font-size-md);
-    font-weight: var(--font-weight-semibold);
-}
-
-.rules li p {
-    margin: var(--spacing-4) 0 0;
 }
 
 @container (max-width: 42rem) {
@@ -414,21 +389,42 @@
 /* The numbered regions in the wireframe correspond to the three rules below. */
 .principles {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    gap: var(--spacing-20) var(--spacing-32);
+    gap: var(--spacing-20);
     margin: 0;
-    padding: var(--spacing-24);
+}
+
+.principles figcaption {
+    display: grid;
+    gap: var(--spacing-8);
+    padding: var(--spacing-20) var(--spacing-24);
     background: var(--muted);
-    border-radius: var(--radius-xl);
+    border-radius: var(--radius-lg);
 }
 
-.principles .rules {
-    height: 100%;
-    justify-content: space-between;
-    padding-block: var(--spacing-8);
+.principles figcaption p {
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    gap: var(--spacing-16);
+    line-height: var(--line-height-reading);
+    color: var(--markdown-muted-foreground);
 }
 
-.blueprint, .diagram, .composer {
+.principles figcaption p:first-child {
+    color: var(--foreground);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+}
+
+.principles figcaption strong {
+    flex: none;
+    font-size: var(--font-size-lg);
+    color: var(--foreground);
+}
+
+.principles figcaption p:first-child strong { color: var(--status-info-foreground); }
+
+.diagram, .composer {
     color: var(--foreground);
     border: var(--dimension-border-width) solid var(--border-strong);
     border-radius: var(--radius-lg);
@@ -436,19 +432,13 @@
     overflow: hidden;
 }
 
-.blueprint {
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-}
-
 .workspace {
-    display: grid;
-    grid-template-rows: 1fr auto;
-    gap: var(--spacing-12);
-    padding: var(--spacing-20) 10%;
+    padding-top: var(--spacing-24);
+    background: var(--background);
+    border-block: var(--dimension-border-width) solid var(--separator);
 }
 
-.visualArea, .unitBar, .units, .units span, .composer > div, .flexible, .narrow {
+.visualArea, .units, .units span, .composer, .narrow {
     display: flex;
     align-items: center;
     gap: var(--spacing-8);
@@ -456,27 +446,29 @@
 
 .visualArea {
     justify-content: center;
-    min-height: calc(var(--spacing-32) * 2);
+    margin-inline: var(--spacing-24);
+    min-height: calc(var(--spacing-48) * 2);
     background: var(--status-info-surface);
     border: var(--dimension-border-width) dashed var(--status-info-border);
     border-radius: var(--radius-md);
     color: var(--status-info-foreground);
+    font-size: var(--font-size-lg);
 }
 
 .composer {
-    padding: var(--spacing-12) var(--spacing-16);
+    box-sizing: border-box;
+    width: min(48cqi, calc(var(--spacing-48) * 10));
+    gap: var(--spacing-16);
+    padding: var(--spacing-20);
+}
+
+.composer > span + span {
+    padding-left: var(--spacing-16);
     color: var(--markdown-muted-foreground);
+    border-left: var(--dimension-border-width) solid var(--separator);
 }
 
-.composer > div:first-child { color: var(--foreground); }
-.composer > div + div { margin-top: var(--spacing-16); }
-
-.composer > div > svg { margin-left: auto; }
-
-.unitBar {
-    padding: var(--spacing-16);
-    border-top: var(--dimension-border-width) solid var(--separator);
-}
+.composer > svg { margin-left: auto; }
 
 .units {
     flex: 1;
@@ -487,18 +479,20 @@
 
 .units span { gap: var(--spacing-4); }
 
-.flexible {
-    grid-column: 1 / -1;
-    align-items: baseline;
-    gap: var(--spacing-12);
-    margin: 0;
-    color: var(--markdown-muted-foreground);
-    line-height: var(--line-height-reading);
+.target .units {
+    flex: none;
+    gap: var(--spacing-24);
+    font-size: var(--font-size-lg);
 }
 
-.flexible strong {
-    flex-shrink: 0;
-    color: var(--foreground);
+@container (min-width: 42rem) {
+    .principles .annotation { flex-basis: 32%; }
+    .principles .annotatedRow:not(:first-child) > .target::before { flex-basis: 0; }
+}
+
+@container (max-width: 42rem) {
+    .composer { width: 100%; }
+    .visualArea { margin-inline: var(--spacing-16); }
 }
 
 .standards {
@@ -640,18 +634,22 @@
 }
 
 @container (max-width: 46rem) {
-    .standards > section, .principles { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-20); }
-    .principles .rules { gap: var(--spacing-16); padding-block: 0; }
+    .standards > section { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-20); }
 }
 
 @container (max-width: 34rem) {
-    .principles { padding: var(--spacing-16); gap: var(--spacing-16); }
-    .flexible { display: grid; gap: var(--spacing-4); }
+    .principles figcaption { padding: var(--spacing-16); gap: var(--spacing-12); }
+    .principles figcaption p { display: grid; gap: var(--spacing-4); }
+    .principles figcaption p:first-child { font-size: var(--font-size-md); }
+    .workspace { padding-top: var(--spacing-16); }
+    .visualArea { font-size: var(--font-size-md); }
+    .target .units { gap: var(--spacing-12); font-size: var(--font-size-md); }
+    .composer { flex-wrap: wrap; padding: var(--spacing-12); gap: var(--spacing-8); }
+    .composer > span + span { padding: 0; border: none; }
+    .composer .agentName { flex-basis: 100%; }
     .standards { padding-inline: var(--spacing-16); }
     .standards dl { gap: var(--spacing-12); }
     .standards dl > div { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-4); }
-    .workspace { padding: var(--spacing-12); }
-    .unitBar, .composer { padding: var(--spacing-12); }
 }
 
 @container (max-width: 16rem) {

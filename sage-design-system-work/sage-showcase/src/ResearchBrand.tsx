@@ -64,10 +64,9 @@ function NumberMark({ value }: { value: number }) {
     return <span className={styles.number} aria-hidden="true">{value}</span>;
 }
 
-function Identity({ label, annotated = false, variant = 'auto' }: { label: string; annotated?: boolean; variant?: 'auto' | 'full' | 'compact' }) {
+function Identity({ label, variant = 'auto' }: { label: string; variant?: 'auto' | 'full' | 'compact' }) {
     return (
         <div className={styles.identity}>
-            {annotated && <NumberMark value={1} />}
             <picture className={variant === 'compact' ? styles.compactMark : undefined}>
                 {variant !== 'full' && <source media={variant === 'compact' ? 'all' : '(max-width: 386px)'} srcSet={`${base}SageInkstone_Icon_Primary_RGB.svg`} />}
                 <img src={`${base}SageInkstone_CN_Primary_RGB.svg`} alt="书生·端砚" width="526" height="215" />
@@ -133,34 +132,31 @@ function Principles() {
         <section aria-labelledby="research-principles-title">
             <SectionHeading id="research-principles-title" title="品牌原则" action={<CopyTemplate />} />
             <figure className={styles.principles}>
-                <div className={styles.blueprint} data-theme="light" aria-hidden="true">
-                    <Identity annotated label="能力名称" />
-                    <div className={styles.workspace}>
-                        <div className={styles.visualArea}><ImageIcon />主视觉与任务区</div>
-                        <div className={styles.composer}>
-                            <div><NumberMark value={2} /><AgentLabel /></div>
-                            <div>输入研究任务<ArrowUpIcon /></div>
-                        </div>
-                    </div>
-                    <div className={styles.unitBar}><NumberMark value={3} /><UnitLabels /></div>
-                </div>
                 <figcaption>
-                    <ol className={styles.rules}>
-                        <li><NumberMark value={1} /><div>
-                            <h3>左上角 · 平台与应用能力</h3>
-                            <p>书生·端砚标识表明平台归属，右侧的能力名称说明应用用途。</p>
-                        </div></li>
-                        <li><NumberMark value={2} /><div>
-                            <h3>任务入口与回复 · Agent 身份</h3>
-                            <p>在输入框附近展示当前 Agent，回复时沿用它的名称和图标。</p>
-                        </div></li>
-                        <li><NumberMark value={3} /><div>
-                            <h3>首页底部 · 参与单位</h3>
-                            <p>这里列出参与整个应用的单位。仅参与某个 Agent 的团队在该助手介绍中署名。</p>
-                        </div></li>
-                    </ol>
+                    <p><strong>统一规范</strong>端砚标识后只写应用能力，入口和回复标明 Agent，页尾列出参与单位。</p>
+                    <p><strong>可自定义</strong>各团队可按学科需要设计首页主视觉、任务布局、研究流程、专业工具和结果视图。</p>
                 </figcaption>
-                <p className={styles.flexible}><strong>可自定义</strong>虚线区域示意可调整的首页主视觉与任务布局。研究流程、专业工具和结果视图也可按学科需要设计。</p>
+                <div className={styles.preview} data-theme="light" role="group" aria-label="科研应用首页布局示意">
+                    <AnnotatedRow number={1} title="左上角 · 平台与应用能力"
+                        note="保留书生·端砚标识，右侧用短语说明用途，不并列第二个品牌。">
+                        <Identity label="能力名称" />
+                    </AnnotatedRow>
+                    <div className={styles.workspace}>
+                        <div className={styles.visualArea}><ImageIcon aria-hidden="true" />主视觉与任务区 · 可自定义</div>
+                        <AnnotatedRow number={2} title="入口与回复 · Agent 身份"
+                            note="在输入框附近展示当前助手，回复时沿用它的名称和图标。">
+                            <div className={styles.composer}>
+                                <AgentLabel />
+                                <span>输入研究任务</span>
+                                <ArrowUpIcon aria-hidden="true" />
+                            </div>
+                        </AnnotatedRow>
+                    </div>
+                    <AnnotatedRow number={3} title="首页底部 · 参与单位"
+                        note="参与整个应用的单位在此署名。仅参与某个助手的团队在该助手介绍中署名。">
+                        <UnitLabels />
+                    </AnnotatedRow>
+                </div>
             </figure>
         </section>
     );
