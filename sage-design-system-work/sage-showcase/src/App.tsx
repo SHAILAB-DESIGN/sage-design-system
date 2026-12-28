@@ -42,7 +42,7 @@ import styles from './app.module.css';
 const BRAND_NAVIGATION = [
     { value: 'brand', label: '品牌标识规范' },
     { value: 'ip', label: 'IP 使用规范' },
-    { value: 'research', label: '科研应用' },
+    { value: 'research', label: '科研应用品牌规范' },
 ] as const;
 
 const THEME_NAVIGATION = [
