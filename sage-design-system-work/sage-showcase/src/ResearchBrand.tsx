@@ -127,58 +127,129 @@ function ModePicker({ mode, onMode, compact }: ModeChoice) {
     );
 }
 
+function Principles() {
+    return (
+        <section aria-labelledby="research-principles-title">
+            <SectionHeading id="research-principles-title" title="品牌原则" action={<CopyTemplate />} />
+            <div className={styles.principles}>
+                <div>
+                    <h3>统一品牌关系</h3>
+                    <p>端砚标识表明平台归属，应用名称说明用途，Agent 名称告诉用户谁在回答。参与单位按贡献范围署名。</p>
+                </div>
+                <div>
+                    <h3>保留应用特色</h3>
+                    <p>团队可自行设计首页主视觉、页面布局和研究流程。专业工具和结果视图按学科需要安排。</p>
+                </div>
+            </div>
+        </section>
+    );
+}
+
+const standards = [
+    {
+        id: 'name', title: '左上角命名',
+        rule: '端砚标识后只写应用能力，不并列第二个品牌。',
+        details: [
+            ['名称', '补全「我来端砚做____」，用能概括主要任务的短语命名。切换模式时，应用名称保持不变。'],
+            ['排版', '使用官方横版标识，右侧单独放文字标签。空间不足时换用图形标，保留完整的能力名称。'],
+        ],
+    },
+    {
+        id: 'agent', title: 'Agent 展示',
+        rule: '同一助手在任务入口和回复中使用相同的名称与图标。',
+        details: [
+            ['任务入口', '只有一个助手时，在输入框附近写出名称和一句用途说明。有多个助手时，先让用户选任务，再显示对应助手。'],
+            ['回复与结果', '回复开头标明助手。模型名放在对应步骤或结果旁，已有数据注明来源。'],
+        ],
+    },
+    {
+        id: 'credits', title: '单位署名',
+        rule: '参与整个应用的单位在首页署名，参与单个助手的团队在助手介绍中署名。',
+        details: [
+            ['首页底部', '核对参与单位的全称、角色和顺序。标识保留原色和比例，分别链接至官网。'],
+            ['助手介绍', '写明团队全称、参与的助手和具体贡献。只有各方确认后，才使用「联合发布」。'],
+        ],
+    },
+];
+
+function Standards() {
+    return (
+        <section aria-labelledby="research-standards-title">
+            <SectionHeading id="research-standards-title" title="应用规范" />
+            <div className={styles.standards}>
+                {standards.map(({ id, title, rule, details }, index) => (
+                    <section key={id} aria-labelledby={`research-${id}-title`}>
+                        <h3 id={`research-${id}-title`}><NumberMark value={index + 1} />{title}</h3>
+                        <div>
+                            <strong>{rule}</strong>
+                            <dl>
+                                {details.map(([term, text]) => (
+                                    <div key={term}><dt>{term}</dt><dd>{text}</dd></div>
+                                ))}
+                            </dl>
+                        </div>
+                    </section>
+                ))}
+            </div>
+        </section>
+    );
+}
+
 function Overview(choice: ModeChoice) {
     const [example, setExample] = useState('aero');
     const math = example === 'math';
     const agent = math ? modes[choice.mode] : aeroAgent;
     const capability = math ? '数学研究' : '空天方程求解';
     return (
-        <section aria-label="科研应用品牌示例" className={`${layout.brandExtensionPanel} ${styles.panel}`}>
-            <div className={styles.toolbar} id="research-overview-title">
-                <PillTabs aria-label="科研应用示例" value={example} onValueChange={setExample} items={examples} />
-                <CopyTemplate />
-            </div>
-            <div className={styles.guide}>
-                <div className={styles.preview} data-theme="light" role="group" aria-label={`${capability}首页示例`}>
-                    <Identity label={capability} annotated />
-                    <div className={styles.hero}>
-                        {!math && <img className={styles.aircraft} src={`${base}research/ink-crm.svg`} alt="" />}
-                        <strong>{math ? '与 AI 一起探索数学' : '空天工程复杂方程智能求解'}</strong>
-                        {math && <ModePicker {...choice} />}
-                        <div className={styles.agent} aria-live="polite">
-                            <AgentName agent={agent} annotated />
-                            <span>{agent.task}</span>
-                        </div>
-                    </div>
-                    <Credits math={math} annotated />
+        <section aria-label="科研应用品牌示例">
+            <SectionHeading id="research-overview-title" title="应用示例"
+                description="切换航天和数学首页，对照编号查看应用名称、助手身份和单位署名在界面中的位置。" />
+            <div className={`${layout.brandExtensionPanel} ${styles.panel}`}>
+                <div className={styles.toolbar}>
+                    <PillTabs aria-label="科研应用示例" value={example} onValueChange={setExample} items={examples} />
                 </div>
-                <ol className={styles.rules}>
-                    <li><NumberMark value={1} /><div>
-                        <h3>在这里能做什么？</h3>
-                        <p>{math ? '「数学研究」涵盖研读、计算和证明。切换研究模式，左上角的名称不变。'
-                            : '端砚标识后写「空天方程求解」。即使没听过智算天璇，用户也能看懂用途。'}</p>
-                    </div></li>
-                    <li><NumberMark value={2} /><div>
-                        <h3>哪个助手来回答？</h3>
-                        <p>{math ? `选中「${modes[choice.mode].label}」，入口和回复都显示「${agent.name}」。试试切换模式。`
-                            : '任务入口显示「OmniArch 气动助手」，再用一句话举例说明它能做什么。'}</p>
-                    </div></li>
-                    <li><NumberMark value={3} /><div>
-                        <h3>哪些单位参与了应用？</h3>
-                        <p>{math ? '首页标明发布单位。只参与 VeryMath 的团队，在 VeryMath 的介绍里署名。'
-                            : '上海人工智能实验室和北京航空航天大学在首页底部并列署名。点击标识可访问各自官网。'}</p>
-                    </div></li>
-                </ol>
+                <div className={styles.guide}>
+                    <div className={styles.preview} data-theme="light" role="group" aria-label={`${capability}首页示例`}>
+                        <Identity label={capability} annotated />
+                        <div className={styles.hero}>
+                            {!math && <img className={styles.aircraft} src={`${base}research/ink-crm.svg`} alt="" />}
+                            <strong>{math ? '与 AI 一起探索数学' : '空天工程复杂方程智能求解'}</strong>
+                            {math && <ModePicker {...choice} />}
+                            <div className={styles.agent} aria-live="polite">
+                                <AgentName agent={agent} annotated />
+                                <span>{agent.task}</span>
+                            </div>
+                        </div>
+                        <Credits math={math} annotated />
+                    </div>
+                    <ol className={styles.rules}>
+                        <li><NumberMark value={1} /><div>
+                            <h3>在这里能做什么？</h3>
+                            <p>{math ? '「数学研究」涵盖研读、计算和证明。切换研究模式，左上角的名称不变。'
+                                : '端砚标识后写「空天方程求解」。即使没听过智算天璇，用户也能看懂用途。'}</p>
+                        </div></li>
+                        <li><NumberMark value={2} /><div>
+                            <h3>哪个助手来回答？</h3>
+                            <p>{math ? `选中「${modes[choice.mode].label}」，入口和回复都显示「${agent.name}」。试试切换模式。`
+                                : '任务入口显示「OmniArch 气动助手」，再用一句话举例说明它能做什么。'}</p>
+                        </div></li>
+                        <li><NumberMark value={3} /><div>
+                            <h3>哪些单位参与了应用？</h3>
+                            <p>{math ? '首页标明发布单位。只参与 VeryMath 的团队，在 VeryMath 的介绍里署名。'
+                                : '上海人工智能实验室和北京航空航天大学在首页底部并列署名。点击标识可访问各自官网。'}</p>
+                        </div></li>
+                    </ol>
+                </div>
             </div>
         </section>
     );
 }
 
-function Naming() {
+function NamingExamples() {
     return (
-        <section aria-labelledby="research-name-title">
-            <SectionHeading id="research-name-title" title="01　左上角用端砚标识加能力名称"
-                description="试着补全「我来端砚做____」。把答案写成短标签，放在端砚标识右侧，避免并列第二个品牌。" />
+        <section aria-labelledby="research-labels-title">
+            <SectionHeading id="research-labels-title" title="命名对照"
+                description="两组示意图只替换标识右侧的文字，看看哪种写法能让初次使用的人看懂应用用途。" />
             <div className={styles.pair}>
                 <figure className={styles.figure}>
                     <div className={styles.lockups} data-theme="light">
@@ -199,7 +270,6 @@ function Naming() {
                     </figcaption>
                 </figure>
             </div>
-            <p className={styles.note}><strong>排版时</strong>　横版标识与文字标签分开排版。空间不足时，换用端砚图形标，保留完整的能力名称。</p>
         </section>
     );
 }
@@ -210,8 +280,8 @@ function TaskExample({ math, choice }: { math: boolean; choice: ModeChoice }) {
         <figure className={styles.figure}>
             <figcaption>
                 <h3>{math ? '数学 · 多个助手，先选任务' : '航天 · 单个助手，直接展示'}</h3>
-                <p>{math ? '选择一个研究模式，观察下方的助手名称、说明和回复如何一起变化。'
-                    : '在输入框附近告诉用户助手能做什么。只有一个助手时，省去选择步骤。'}</p>
+                <p>{math ? '选择「协同证明」时，CoForest 负责回复。切换到「综合科研」后，由 VeryMath 回答。'
+                    : '输入区上方显示 OmniArch 气动助手和用途说明，用户可以直接提问。'}</p>
             </figcaption>
             <div className={styles.conversation} data-theme="light">
                 <div className={styles.entry}>
@@ -230,11 +300,11 @@ function TaskExample({ math, choice }: { math: boolean; choice: ModeChoice }) {
     );
 }
 
-function Agents(choice: ModeChoice) {
+function ConversationExamples(choice: ModeChoice) {
     return (
-        <section aria-labelledby="research-agent-title">
-            <SectionHeading id="research-agent-title" title="02　入口与回复使用同一个 Agent 名称"
-                description="入口告诉用户助手能做什么。回复开头沿用相同的名称和图标，让用户认得出是谁在回答。" />
+        <section aria-labelledby="research-chat-title">
+            <SectionHeading id="research-chat-title" title="对话示例"
+                description="航天应用直接展示气动助手。数学应用可以切换任务，观察入口和回复中的助手如何同步变化。" />
             <div className={styles.pair}>
                 <TaskExample math={false} choice={choice} />
                 <TaskExample math choice={choice} />
@@ -244,11 +314,11 @@ function Agents(choice: ModeChoice) {
     );
 }
 
-function Attribution() {
+function CreditExamples() {
     return (
-        <section aria-labelledby="research-credits-title">
-            <SectionHeading id="research-credits-title" title="03　按参与范围安排单位署名"
-                description="参与整个应用的单位在首页底部署名。只参与某个助手的团队，在对应的助手介绍里署名。" />
+        <section aria-labelledby="research-byline-title">
+            <SectionHeading id="research-byline-title" title="署名示例"
+                description="航天首页并列展示两家单位。数学首页列出发布单位，VeryMath 的介绍单独说明团队贡献。" />
             <div className={styles.pair}>
                 <figure className={styles.figure}>
                     <figcaption>
@@ -266,7 +336,7 @@ function Attribution() {
                 <figure className={styles.figure}>
                     <figcaption>
                         <h3>数学 · 应用与助手分别署名</h3>
-                        <p>首页说明谁发布了整个应用。介绍 VeryMath 时，再写出参与这个助手的团队。</p>
+                        <p>上海人工智能实验室是应用发布单位。参与 VeryMath 的团队在助手介绍中署名。</p>
                     </figcaption>
                     <div className={styles.footerDemo} data-theme="light">
                         <div className={styles.about}>
@@ -277,7 +347,6 @@ function Attribution() {
                     </div>
                 </figure>
             </div>
-            <p className={styles.note}><strong>署名前</strong>　核对单位全称、角色、顺序和官网链接。只有双方确认联合发布时，才标注「联合发布」。</p>
         </section>
     );
 }
@@ -316,11 +385,13 @@ export default function ResearchBrand() {
         <div className={documentStyles.documentLayout}>
             <BrandChapterNav page="research" />
             <article className={`${layout.viewStack} ${styles.document}`}>
-                <Overview {...choice} />
-                <Naming />
-                <Agents {...choice} />
-                <Attribution />
+                <Principles />
+                <Standards />
                 <Review />
+                <Overview {...choice} />
+                <NamingExamples />
+                <ConversationExamples {...choice} />
+                <CreditExamples />
             </article>
         </div>
     );

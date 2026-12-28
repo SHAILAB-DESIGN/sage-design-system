@@ -348,3 +348,80 @@
     .entry { padding-inline: var(--spacing-4); }
     .document > section + section { padding-top: var(--spacing-24); }
 }
+
+.principles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-32);
+    padding: var(--spacing-24);
+    background: var(--muted);
+    border-radius: var(--radius-xl);
+}
+
+.principles h3, .standards h3 {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+}
+
+.principles p, .standards dd {
+    margin: 0;
+    color: var(--markdown-muted-foreground);
+    line-height: var(--line-height-reading);
+}
+
+.principles p { margin-top: var(--spacing-8); }
+
+.standards {
+    border: var(--dimension-border-width) solid var(--border);
+    border-radius: var(--radius-xl);
+    background: var(--card);
+    padding-inline: var(--spacing-24);
+}
+
+.standards > section {
+    scroll-margin-top: var(--spacing-32);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
+    align-items: start;
+    gap: var(--spacing-24);
+    padding-block: var(--spacing-24);
+}
+
+.standards > section + section {
+    border-top: var(--dimension-border-width) solid var(--border);
+}
+
+.standards h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-8);
+}
+
+.standards dl {
+    display: grid;
+    gap: var(--spacing-8);
+    margin: var(--spacing-12) 0 0;
+}
+
+.standards dl > div {
+    display: grid;
+    grid-template-columns: 5em minmax(0, 1fr);
+    gap: var(--spacing-16);
+}
+
+.standards dt {
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-reading);
+}
+
+@container (max-width: 45rem) {
+    .standards > section { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-12); }
+}
+
+@container (max-width: 34rem) {
+    .principles { grid-template-columns: 1fr; padding: var(--spacing-16); gap: var(--spacing-16); }
+    .standards { padding-inline: var(--spacing-16); }
+    .standards dl { gap: var(--spacing-12); }
+    .standards dl > div { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-4); }
+}
