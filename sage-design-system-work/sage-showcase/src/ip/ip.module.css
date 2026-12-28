@@ -81,6 +81,18 @@
 .chapterLinks a { display:block; position:relative; padding:var(--spacing-8) 0 var(--spacing-8) var(--spacing-16); border-left:2px solid transparent; color:var(--muted-foreground); font-size:var(--font-size-md); line-height:var(--line-height-body); text-decoration:none; }
 .chapterLinks a:hover { color:var(--foreground); }
 .chapterLinks a[aria-current="location"] { color:var(--foreground); border-left-color:var(--foreground); font-weight:600; }
+[data-page="research"] .chapterLinks a[aria-current="location"] { border-left-color:transparent; }
+[data-page="research"] .chapterLinks a[aria-current="location"]::before {
+    content:"";
+    position:absolute;
+    left:calc(-1 * var(--spacing-2));
+    top:50%;
+    transform:translateY(-50%);
+    width:var(--spacing-2);
+    height:1em;
+    background:currentColor;
+}
+
 .mobileToc { display:none; }
 @media (max-width:1100px) {
     .documentLayout { grid-template-columns:minmax(0,1fr); grid-template-areas:"contents" "document"; gap:var(--spacing-24); }

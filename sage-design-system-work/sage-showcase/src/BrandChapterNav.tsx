@@ -96,7 +96,7 @@ export default function BrandChapterNav({ page = 'brand' }: { page?: Page }) {
         setActive(chapter);
     }
 
-    const links = <nav aria-label={page === 'brand' ? '品牌规范章节' : '科研应用章节'} className={layout.brandChapterGroups}>
+    const links = <nav data-page={page} aria-label={page === 'brand' ? '品牌规范章节' : '科研应用章节'} className={layout.brandChapterGroups}>
         {groups.map(({ label, items }) => <div key={label}>
             <p className={layout.brandChapterGroupLabel}>{label}</p>
             <ul className={styles.chapterLinks} aria-label={label}>
