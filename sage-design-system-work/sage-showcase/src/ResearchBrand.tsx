@@ -1,5 +1,5 @@
 import { type ReactNode, useEffect, useState } from 'react';
-import { ArrowUpIcon, BotIcon, Building2Icon, CheckIcon, CopyIcon, ImageIcon, LandmarkIcon, XIcon } from '@inkstone/icons';
+import { ArrowUpIcon, BotIcon, Building2Icon, CheckIcon, CopyIcon, ImageIcon, LandmarkIcon, PaperclipIcon, SlidersHorizontalIcon, BoxIcon, ChevronDownIcon, PlusIcon, PanelLeftIcon } from '@inkstone/icons';
 import { PillTabs, Segmented, StatusButton, UIProviders } from '@inkstone/ui';
 import BrandChapterNav from './BrandChapterNav';
 import { SectionHeading } from './view-shared';
@@ -12,30 +12,44 @@ const examples = [
     { value: 'aero', label: '航天应用' },
     { value: 'math', label: '数学应用' },
 ];
-const aeroAgent = {
-    name: 'OmniArch 气动助手',
-    task: '比较不同攻角下的升力变化',
-    question: '攻角变化时，升力怎么变？',
-    reply: '先固定翼型和来流速度，再比较不同攻角下的升力系数。',
-};
+const omni = { name: 'OmniArch', task: '面向空天工程的复杂方程智能求解', logo: 'omniarch-mark.png' };
 const modes = [
     {
-        label: '综合科研', name: 'VeryMath', logo: 'verymath', task: '研读论文、提取定义并开展计算',
-        question: '读这篇论文，先看哪些内容？',
-        reply: '我会从主定理出发，列出它用到的定义和引理，再梳理证明思路。',
+        label: '综合科研', name: '非常数学', logo: 'verymath-logo.png', task: '上传论文、数据或描述科研与计算任务',
+        cases: [
+            ['反例构造', '三块 ADMM 最小周期 66 收敛性反例构造'],
+            ['Lean 形式化', '可求和误差下的能量收敛定理 Lean 4 证明'],
+            ['符号计算', '四次多项式分裂域的中间域格与伽罗瓦对应'],
+        ],
     },
     {
-        label: '协同证明', name: 'CoForest', logo: 'coforest', task: '拆解复杂命题，逐步推进证明',
-        question: '怎样证明闭区间上的连续函数有界？',
-        reply: '先用连续性说明每一点附近都有界，再用紧致性选出有限个邻域。我们从第一步开始。',
+        label: '协同证明', name: '书生·数衍', logo: 'coforest-logo.png', task: '拆解复杂命题，人机协同推进证明',
+        cases: [
+            ['可行性证明', '有限盒中的投影：判定可行性'],
+            ['不等式与刚性', '八点数组：计算与等号结构'],
+            ['反例构造', '符号矩阵：完整核验一个反例'],
+        ],
     },
     {
-        label: '全自动证明', name: '书生·灵验', logo: 'sageturing', task: '根据命题和已有论证尝试自动证明',
-        question: '两个凸函数的和仍是凸函数吗？',
-        reply: '是的。在共同的凸定义域上，对同一对点和权重分别写出两个凸性不等式，再将它们相加即可。',
+        label: '全自动证明', name: '书生·灵验', logo: 'sageturing-logo.png', task: '提交命题与已有论证',
+        cases: [
+            ['微分几何', '双曲空间极小子流形的 Ricci 曲率'],
+            ['微分几何', '爱因斯坦张量的散度与二维恒零性'],
+            ['通信复杂度', '通信协议中的星形禁忌构型'],
+        ],
     },
 ];
-type Agent = typeof aeroAgent & { logo?: string };
+const studies = [
+    ['AirfRANS 翼型绕流', 'aero-wing.jpg'],
+    ['CRM 三维机体', 'crm-preview.png'],
+    ['高雷诺数壁湍流', 'aero-wall.png'],
+];
+// Static frames from the math app's three mode illustrations.
+const modeArt = [
+    "    ·   ·   ·   ·   ·   ·   ·   ·   ·\n       ·   ·   ·   ∘◦○○○◦◦∘·   ·   ·   ·\n      ··∘◦◦◦◦∘· ∘◦○●○○○○○●●○◦∘·   ·   ·\n ·∘∘∘∘◦◦◦∘∘∘◦○●○●○◦∘◦○●○◦∘∘◦○●●○◦◦∘∘◦◦◦∘∘∘·\n    ·∘∘◦○○○○○○○◦◦○●●○◦∘ ·   ·∘◦◦○○○○◦◦∘∘·\n       ··∘∘∘∘· ·   ·   ·   ·   · ·∘·   ·\n      ·   ·   ·   ·   ·   ·   ·   ·   ·",
+    "   ·     ·     ·  ╭─────◇───────┬──────∘\n       ╭────◉─────┤             ╰──────✕\n   ·   │ ·  ┆  ·  ╰─────◇──────────────∘\n  ◇────┼────◈┄┄┄┄┄┄┄┄┄┄┄◇┄┄┄┄┄┄┄┄┄┄∘\n   ·   │ ·  ┆  ·  ╭─────◇──────────────∘\n       ╰────◉─────┤             ╭──────✕\n   ·     ·     ·  ╰─────◇───────┴──────∘",
+    "                  ◇◇ ◇◇◇◇◇◇◦◇◇◇◇◇\n          ◇◇◇◇◇◇◦∘◇∘ ∘◇∘·∘◇∘∘◇◇◇◇◇◇◇◦\n       ◦◇◦◦◇∘∘:◇·  ◦   ◦  ∘◦∘∘◦◦◦◦◦:∘\n      ∘◦∘◦∘:◦:∘·∘·◇◇∘◇◇·◇◦···· ····::\n       :·: · · ··∘◦◇◇◇◇◇∘∘::·\n\n"
+];
 const lab = { name: '上海人工智能实验室', logo: 'shlab-logo.webp', url: 'https://www.shlab.org.cn/' };
 const beihang = { name: '北京航空航天大学', logo: 'beihang-logo.png', url: 'https://www.buaa.edu.cn/' };
 
@@ -76,12 +90,11 @@ function Identity({ label, variant = 'auto' }: { label: string; variant?: 'auto'
     );
 }
 
-function Credits({ math }: { math: boolean }) {
+function Credits() {
     return (
         <div className={styles.credits} data-theme="light">
             <div>
-                {math && <span>发布单位</span>}
-                {(math ? [lab] : [lab, beihang]).map(item => (
+                {[lab, beihang].map(item => (
                     <a key={item.url} href={item.url} target="_blank" rel="noreferrer">
                         <img src={`${base}research/${item.logo}`} alt={item.name} />
                     </a>
@@ -91,11 +104,23 @@ function Credits({ math }: { math: boolean }) {
     );
 }
 
-function AgentName({ agent }: { agent: Agent }) {
+function ProductLabel({ math }: { math: boolean }) {
     return (
-        <div className={styles.agentName}>
-            {agent.logo ? <img src={`${base}research/${agent.logo}-logo.png`} alt="" /> : <BotIcon aria-hidden="true" />}
-            <strong>{agent.name}</strong>
+        <div className={styles.productLabel}>
+            <img src={`${base}research/inkstone-logo-horizontal.svg`} alt="书生·端砚" />
+            <strong>{math ? '数学' : '空天方程'}</strong>
+        </div>
+    );
+}
+
+function Capability({ item }: { item: typeof omni }) {
+    return (
+        <div className={styles.capability} aria-live="polite">
+            <span className={styles.agentName}>
+                <img src={`${base}research/${item.logo}`} alt="" />
+                <strong>{item.name}</strong>
+            </span>
+            <span>· {item.task}</span>
         </div>
     );
 }
@@ -259,67 +284,70 @@ function NamingExamples() {
     return (
         <section aria-labelledby="research-labels-title">
             <SectionHeading id="research-labels-title" title="命名对照"
-                description="两组示意图只替换标识右侧的文字，看看哪种写法能让初次使用的人看懂应用用途。" />
+                description="两款应用都把端砚标识放在侧栏左上角。看标识右侧的短标签，再看首页如何补充具体用途。" />
             <div className={styles.pair}>
                 <figure className={styles.figure}>
-                    <div className={styles.lockups} data-theme="light">
-                        <Identity label="空天方程求解" /><Identity label="数学研究" />
-                    </div>
+                    <div className={styles.lockups} data-theme="light"><ProductLabel math={false} /></div>
                     <figcaption>
-                        <h3 className={styles.good}><CheckIcon />推荐用任务名称</h3>
-                        <p>「空天方程求解」点明了研究对象和动作。「数学研究」则概括了研读论文、计算和证明这几类任务。</p>
+                        <h3>空天方程 · 点明研究对象</h3>
+                        <p>左上角写「空天方程」。首页标题从翼型升力切入，标题下再介绍方程求解基础模型 OmniArch。</p>
                     </figcaption>
                 </figure>
                 <figure className={styles.figure}>
-                    <div className={styles.lockups} data-theme="light">
-                        <Identity label="智算天璇" /><Identity label="CoForest" />
-                    </div>
+                    <div className={styles.lockups} data-theme="light"><ProductLabel math /></div>
                     <figcaption>
-                        <h3 className={styles.avoid}><XIcon />避免用模型名或助手名</h3>
-                        <p>「智算天璇」是求解模型，放在模型介绍或结果旁。「CoForest」负责协同证明，放在任务入口和回复里。</p>
+                        <h3>数学 · 用任务补充学科名称</h3>
+                        <p>左上角保留「数学」，具体任务由「综合科研」「协同证明」「全自动证明」三个入口说明。切换模式时，左上角不变。</p>
                     </figcaption>
                 </figure>
             </div>
+            <p className={styles.note}><strong>新应用如何取名？</strong> 优先写出用户能完成的任务。若沿用学科简称，应在首屏明确可选任务。模型名和助手名各自放在对应的使用位置。</p>
         </section>
     );
 }
 
-function TaskExample({ math, choice }: { math: boolean; choice: ModeChoice }) {
-    const agent = math ? modes[choice.mode] : aeroAgent;
+function PromptBox({ math }: { math: boolean }) {
     return (
-        <figure className={styles.figure}>
-            <figcaption>
-                <h3>{math ? '数学 · 多个助手，先选任务' : '航天 · 单个助手，直接展示'}</h3>
-                <p>{math ? '选择「协同证明」时，CoForest 负责回复。切换到「综合科研」后，由 VeryMath 回答。'
-                    : '输入区上方显示 OmniArch 气动助手和用途说明，用户可以直接提问。'}</p>
-            </figcaption>
-            <div className={styles.conversation} data-theme="light">
-                <div className={styles.entry}>
-                    {math ? <ModePicker {...choice} />
-                        : <img src={`${base}research/ink-wing.svg`} className={styles.wing} alt="翼型与气流示意" />}
-                    <AgentName agent={agent} />
-                    <span>{agent.task}</span>
-                </div>
-                <div className={styles.chat} aria-live="polite">
-                    <div className={styles.question}>{agent.question}</div>
-                    <AgentName agent={agent} />
-                    <p>{agent.reply}</p>
-                </div>
+        <div className={styles.prompt}>
+            <span>{math ? '描述一个数学问题、猜想，或者直接粘贴一段论文片段……' : '输入工况或提问，例如「用 #001 算攻角 5 度、雷诺数 300 万」'}</span>
+            <div>
+                {math ? <PaperclipIcon aria-hidden="true" /> : <span><SlidersHorizontalIcon aria-hidden="true" />工况调节</span>}
+                <span>{math ? <BoxIcon aria-hidden="true" /> : null}{math ? '默认' : 'Sage-S2.1-Flash'}<ChevronDownIcon aria-hidden="true" /></span>
+                <ArrowUpIcon aria-hidden="true" />
             </div>
-        </figure>
+        </div>
     );
 }
 
-function ConversationExamples(choice: ModeChoice) {
+function EntryExamples(choice: ModeChoice) {
     return (
         <section aria-labelledby="research-chat-title">
-            <SectionHeading id="research-chat-title" title="对话示例"
-                description="航天应用直接展示气动助手。数学应用可以切换任务，观察入口和回复中的助手如何同步变化。" />
+            <SectionHeading id="research-chat-title" title="任务入口示例"
+                description="输入框上方展示的名称有不同含义。空天方程介绍专用模型，数学展示当前模式对应的助手。" />
             <div className={styles.pair}>
-                <TaskExample math={false} choice={choice} />
-                <TaskExample math choice={choice} />
+                <figure className={styles.figure}>
+                    <figcaption>
+                        <h3>空天方程 · 专用模型</h3>
+                        <p>OmniArch 是方程求解基础模型。输入框右下角的 Sage-S2.1-Flash 是模型选择器当前显示的选项。</p>
+                    </figcaption>
+                    <div className={styles.entry} data-theme="light">
+                        <strong>从压力分布，读懂翼型升力</strong>
+                        <Capability item={omni} />
+                        <PromptBox math={false} />
+                    </div>
+                </figure>
+                <figure className={styles.figure}>
+                    <figcaption>
+                        <h3>数学 · 按任务选择助手</h3>
+                        <p>切换研究模式，观察下方的助手名称、图标和任务说明。输入框内的「默认」指底座模型选项。</p>
+                    </figcaption>
+                    <div className={styles.entry} data-theme="light">
+                        <ModePicker {...choice} />
+                        <Capability item={modes[choice.mode]} />
+                        <PromptBox math />
+                    </div>
+                </figure>
             </div>
-            <p className={styles.note}><strong>模型名写在哪里？</strong>　调用模型后，可在结果旁写「求解模型 · OmniArch 智算天璇」。读取已有仿真数据时，标明原数据来源。</p>
         </section>
     );
 }
@@ -330,16 +358,10 @@ function CreditExample() {
             <SectionHeading id="research-byline-title" title="署名示例" />
             <figure className={`${styles.figure} ${styles.byline}`}>
                 <figcaption>
-                    <h3>航天 · 两家单位在首页并列</h3>
-                    <p>首页底部依次放上海人工智能实验室和北京航空航天大学的标识，保留原色和比例，按视觉大小对齐。</p>
+                    <h3>空天方程 · 合作机构</h3>
+                    <p>首页底部依次展示上海人工智能实验室和北京航空航天大学。两个标识保留原色和比例，分别链接至官网。</p>
                 </figcaption>
-                <div className={styles.footerDemo} data-theme="light">
-                    <div className={styles.about}>
-                        <strong>关于项目</strong>
-                        <p>本应用面向空天工程中的复杂方程求解，支持比较不同工况下的气动表现。</p>
-                    </div>
-                    <Credits math={false} />
-                </div>
+                <div className={styles.footerDemo} data-theme="light"><Credits /></div>
             </figure>
         </section>
     );
@@ -359,40 +381,60 @@ function AnnotatedRow({ number, title, note, children }: {
     );
 }
 
+function CaseNote({ number, children }: { number: number; children: ReactNode }) {
+    return <div className={styles.caseNote}><NumberMark value={number} /><span>{children}</span></div>;
+}
+
 function Overview(choice: ModeChoice) {
     const [example, setExample] = useState('aero');
     const math = example === 'math';
-    const agent = math ? modes[choice.mode] : aeroAgent;
-    const capability = math ? '数学研究' : '空天方程求解';
+    const mode = modes[choice.mode];
     return (
         <section aria-label="科研应用品牌示例">
             <SectionHeading id="research-overview-title" title="应用示例"
-                description="切换航天和数学首页，查看平台标识、助手身份和单位署名在界面中的位置。" />
+                description="按两款应用的首页重绘。切换应用或数学模式，对照蓝色标注查看应用名称、模型或助手、单位署名。" />
             <div className={styles.toolbar}>
                 <PillTabs aria-label="科研应用示例" value={example} onValueChange={setExample} items={examples} />
             </div>
-            <div className={styles.preview} data-theme="light" role="group" aria-label={`${capability}首页示例`}>
-                <AnnotatedRow number={1} title="平台与应用能力"
-                    note={math ? '切换研究模式时，「数学研究」保持不变。' : '端砚标识后写「空天方程求解」，点明应用用途。'}>
-                    <Identity label={capability} />
-                </AnnotatedRow>
-                <div className={styles.hero}>
-                    {!math && <img className={styles.aircraft} src={`${base}research/ink-crm.svg`} alt="飞机与气流示意" />}
-                    <strong>{math ? '与 AI 一起探索数学' : '空天工程复杂方程智能求解'}</strong>
-                    {math && <ModePicker {...choice} />}
-                    <AnnotatedRow number={2} title="Agent 身份"
-                        note={math ? `当前由 ${agent.name} 负责「${modes[choice.mode].label}」。` : '直接展示气动助手，用一句话说明它能做什么。'}>
-                        <div className={styles.agent} aria-live="polite">
-                            <AgentName agent={agent} />
-                            <span>{agent.task}</span>
+            <div className={styles.preview} data-theme="light" role="group" aria-label={math ? '数学首页示例' : '空天方程首页示例'}>
+                <div className={styles.caseLayout}>
+                    <div className={styles.caseSidebar}>
+                        <div><ProductLabel math={math} /><PanelLeftIcon aria-hidden="true" /></div>
+                        <CaseNote number={1}>{math ? '切换助手时，左上角仍显示「数学」。' : '左上角写「空天方程」，模型名称放在主内容区。'}</CaseNote>
+                        <div className={styles.sidebarSketch} aria-hidden="true">
+                            <span><PlusIcon />新建对话</span>最近对话
+                            <div className={styles.lines} /><div className={styles.lines} />
                         </div>
-                    </AnnotatedRow>
+                    </div>
+                    <div className={styles.home}>
+                        {math ? <pre className={styles.mathArt} aria-hidden="true">{modeArt[choice.mode]}</pre>
+                            : <img className={styles.wing} src={`${base}research/ink-wing.svg`} alt="翼型与气流示意" />}
+                        <strong>{math ? '从一个问题开始今天的推演' : '从压力分布，读懂翼型升力'}</strong>
+                        {math && <ModePicker {...choice} />}
+                        <Capability item={math ? mode : omni} />
+                        <CaseNote number={2}>{math ? `${mode.label}模式由「${mode.name}」提供支持。` : 'OmniArch 是方程求解基础模型，名称后说明用途。'}</CaseNote>
+                        <PromptBox math={math} />
+                        {math ? (
+                            <ul className={styles.mathCases}>
+                                {mode.cases.map(([category, title]) => <li key={title}><span>{category}</span>{title}</li>)}
+                            </ul>
+                        ) : (
+                            <>
+                                <div className={styles.studies}>
+                                    <strong>跨雷诺数气动预测</strong>
+                                    <div>{studies.map(([name, file]) => <div key={name}>
+                                        <img src={`${base}research/${file}`} alt="" loading="lazy" />
+                                        <span>{name}</span>
+                                    </div>)}</div>
+                                </div>
+                                <Credits />
+                                <CaseNote number={3}>两家合作机构在首页底部并列署名。</CaseNote>
+                            </>
+                        )}
+                    </div>
                 </div>
-                <AnnotatedRow number={3} title="单位署名"
-                    note={math ? '首页底部标明发布单位上海人工智能实验室。' : '两家单位的标识并列展示，分别链接到各自官网。'}>
-                    <Credits math={math} />
-                </AnnotatedRow>
             </div>
+            {math && <div className={styles.absentCredit}><CaseNote number={3}>数学首页未单列参与单位。模式下方的名称和图标用于识别助手。</CaseNote></div>}
         </section>
     );
 }
@@ -414,7 +456,7 @@ export default function ResearchBrand() {
                 <Principles />
                 <Standards />
                 <NamingExamples />
-                <ConversationExamples {...choice} />
+                <EntryExamples {...choice} />
                 <CreditExample />
                 <Overview {...choice} />
             </article>
