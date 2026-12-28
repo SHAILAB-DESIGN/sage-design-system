@@ -29,6 +29,7 @@ import ComponentsView from './ComponentsView';
 import ComplianceView from './ComplianceView';
 import IpUsageView from './IpUsageView';
 import Overview from './Overview';
+import ResearchBrand from './ResearchBrand';
 import PatternsView from './PatternsView';
 import ThemeConfigView from './ThemeConfigView';
 import TokensView from './TokensView';
@@ -41,6 +42,7 @@ import styles from './app.module.css';
 const BRAND_NAVIGATION = [
     { value: 'brand', label: '品牌标识规范' },
     { value: 'ip', label: 'IP 使用规范' },
+    { value: 'research', label: '科研应用' },
 ] as const;
 
 const THEME_NAVIGATION = [
@@ -66,6 +68,7 @@ const VIEW_META: Record<ViewId, { title: string; description: string }> = {
     overview: { title: '设计系统概览', description: '让 Agent 使用真实端砚组件，构建可追踪、可复验的页面。' },
     brand: { title: '品牌标识规范', description: '统一命名、标识、字体与色彩，并直接获取官方原始品牌资产。' },
     ip: { title: 'IP 品牌规范', description: '认识书生形象，查阅产品与运营应用规则，获取对应素材。' },
+    research: { title: '科研应用', description: '端砚标识后写应用能做的事，不并列第二个品牌。各应用可保留自己的主视觉和布局。' },
     components: { title: '组件与真实调用', description: '全部组件平等提供公开 Story 预览、状态切换与使用文档。' },
     tokens: { title: 'Token 映射', description: '只读查阅高级 Token 的颜色分组、字号与间距，并在真实组件页面中核对效果。' },
     'theme-config': { title: '主题配置', description: '使用主题预设、语义角色和场景预览创建本地实验主题。' },
@@ -76,7 +79,12 @@ const VIEW_META: Record<ViewId, { title: string; description: string }> = {
 
 function initialView(): ViewId {
     const hash = window.location.hash.slice(1) as ViewId;
+    if (hash === 'brand' && new URLSearchParams(window.location.search).get('brand-section') === 'research') return 'research';
     return PAGE_NAVIGATION.some(item => item.value === hash) ? hash : 'overview';
+}
+
+function isBrandView(view: ViewId): boolean {
+    return BRAND_NAVIGATION.some(item => item.value === view);
 }
 
 function initialTheme(): 'light' | 'dark' {
@@ -86,7 +94,7 @@ function initialTheme(): 'light' | 'dark' {
 export default function App(): React.JSX.Element {
     const [theme, setTheme] = useState<'light' | 'dark'>(initialTheme);
     const [current, setCurrent] = useState<ViewId>(initialView);
-    const [brandExpanded, setBrandExpanded] = useState(current === 'brand' || current === 'ip');
+    const [brandExpanded, setBrandExpanded] = useState(isBrandView(current));
     const [themeExpanded, setThemeExpanded] = useState(current === 'tokens' || current === 'theme-config');
     const [componentDetail, setComponentDetail] = useState(() => Boolean(new URLSearchParams(window.location.search).get('component')));
 
@@ -112,7 +120,14 @@ export default function App(): React.JSX.Element {
     }, []);
 
     useEffect(() => {
-        if (current === 'brand' || current === 'ip') setBrandExpanded(true);
+        if (isBrandView(current)) setBrandExpanded(true);
+        // Preserve links shared while the research guide was a chapter in the brand manual.
+        if (current === 'research' && location.hash === '#brand') {
+            const url = new URL(location.href);
+            url.searchParams.delete('brand-section');
+            url.hash = 'research';
+            history.replaceState(history.state, '', url);
+        }
         if (current === 'tokens' || current === 'theme-config') setThemeExpanded(true);
         trackPageView(current, VIEW_META[current].title);
     }, [current]);
@@ -126,6 +141,7 @@ export default function App(): React.JSX.Element {
             url.searchParams.delete('component');
             url.searchParams.delete('story');
         }
+        if (view !== 'brand') url.searchParams.delete('brand-section');
         if (view !== 'ip') {
             url.searchParams.delete('ip-section');
         }
@@ -300,6 +316,7 @@ export default function App(): React.JSX.Element {
                         {current === 'overview' ? <Overview onNavigate={navigate} /> : null}
                         {current === 'brand' ? <BrandView /> : null}
                         {current === 'ip' ? <IpUsageView /> : null}
+                        {current === 'research' ? <ResearchBrand /> : null}
                         {current === 'components' ? <ComponentsView onDetailChange={setComponentDetail} /> : null}
                         {current === 'tokens' ? <TokensView theme={theme} /> : null}
                         {current === 'theme-config' ? <ThemeConfigView theme={theme} /> : null}

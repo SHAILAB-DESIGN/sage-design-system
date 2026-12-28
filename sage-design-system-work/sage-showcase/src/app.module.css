@@ -15,6 +15,7 @@
     gap: var(--spacing-24);
     height: 100vh;
     height: 100dvh;
+    overflow-y: auto;
     padding: var(--spacing-24) var(--spacing-16);
     border-right: var(--dimension-border-width) solid var(--border);
     background: var(--sidebar);

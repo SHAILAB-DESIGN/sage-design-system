@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import styles from './app.module.css';
 
-export type ViewId = 'overview' | 'brand' | 'ip' | 'components' | 'tokens' | 'theme-config' | 'with-ai' | 'patterns' | 'compliance';
+export type ViewId = 'overview' | 'brand' | 'ip' | 'research' | 'components' | 'tokens' | 'theme-config' | 'with-ai' | 'patterns' | 'compliance';
 
 export function SectionHeading({
     id,
