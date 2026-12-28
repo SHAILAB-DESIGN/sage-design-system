@@ -169,15 +169,15 @@ function Principles() {
                 <figcaption>
                     <ol className={styles.principleList}>
                         <li>
-                            <h3><NumberMark value={1} />应用以核心能力命名</h3>
+                            <h3><NumberMark value={1} />应用品牌</h3>
                             <p>书生·端砚标识后只写应用能力，不并列其他品牌。</p>
                         </li>
                         <li>
-                            <h3><NumberMark value={2} />明确当前 Agent 身份</h3>
+                            <h3><NumberMark value={2} />Agent 身份</h3>
                             <p>让用户知道谁在执行任务、谁生成了结果。</p>
                         </li>
                         <li>
-                            <h3><NumberMark value={3} />单位按参与范围署名</h3>
+                            <h3><NumberMark value={3} />合作单位</h3>
                             <p>应用参与单位与单个 Agent 的开发团队分别署名。</p>
                         </li>
                     </ol>
