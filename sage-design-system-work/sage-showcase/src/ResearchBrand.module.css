@@ -34,7 +34,7 @@
 .identity strong {
     border: var(--dimension-border-width) solid var(--input);
     border-radius: var(--radius-md) var(--radius-md) var(--radius-md) var(--spacing-2);
-    color: var(--foreground);
+    color: var(--brand-mark);
     padding-inline: var(--spacing-4);
     line-height: var(--control-height-small);
     font-size: var(--font-size-sm);
