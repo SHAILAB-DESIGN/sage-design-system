@@ -470,6 +470,11 @@
     z-index: 2;
 }
 
+/* Keep the modal scroll lock from adding the body margins to the viewport width. */
+:global(body):has(.skillDetail) {
+    max-inline-size: stretch;
+}
+
 .skillDetail {
     display: grid;
     gap: var(--spacing-20);

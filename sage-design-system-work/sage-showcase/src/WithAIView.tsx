@@ -5,6 +5,7 @@ import {
     CopyIcon,
     DownloadIcon,
     FileTextIcon,
+    FingerprintIcon,
     ImageIcon,
     PanelsTopLeftIcon,
     PresentationIcon,
@@ -32,6 +33,8 @@ type SkillChoice = {
     tags: string[];
 };
 
+const RESEARCH_BRAND = 'sage-research-brand';
+
 const SKILLS: SkillChoice[] = [
     {
         name: 'sage-design-system',
@@ -53,6 +56,13 @@ const SKILLS: SkillChoice[] = [
         icon: PanelsTopLeftIcon,
         hue: 'var(--chart-1)',
         tags: ['科研应用', '对话交互', '工作空间'],
+    },
+    {
+        name: RESEARCH_BRAND,
+        description: '为新建或已有的科研应用统一左上角命名，在任务执行和结果中标明负责的 Agent，区分首页合作单位与单个 Agent 的开发团队。适用于表单、工作流和对话等场景，完整包附中英文横标与图形标的彩色和反白 SVG。',
+        icon: FingerprintIcon,
+        hue: 'var(--chart-3)',
+        tags: ['应用品牌', 'Agent 身份', '合作单位'],
     },
     {
         name: 'shusheng-image-spec',
@@ -98,12 +108,12 @@ const SKILLS: SkillChoice[] = [
     },
 ];
 
-export default function WithAIView(): React.JSX.Element {
+function useSkillDialog(dialogEntry: 'with-ai-dialog' | 'research-header') {
     const [copyState, setCopyState] = useState<{ name: SkillName; status: 'copied' | 'error' } | null>(null);
     const [openedSkill, setOpenedSkill] = useState<SkillName | null>(null);
     const activeSkill = SKILLS.find(skill => skill.name === openedSkill) ?? null;
 
-    async function copyPrompt(name: SkillName, entry: 'with-ai-card' | 'with-ai-dialog'): Promise<void> {
+    async function copyPrompt(name: SkillName, entry: 'with-ai-card' | typeof dialogEntry): Promise<void> {
         try {
             await navigator.clipboard.writeText(onlinePrompt(name));
             setCopyState({ name, status: 'copied' });
@@ -122,7 +132,7 @@ export default function WithAIView(): React.JSX.Element {
             variant="primary"
             size="sm"
             icon={isCopied(activeSkill.name) ? <CheckIcon /> : <CopyIcon />}
-            onClick={() => void copyPrompt(activeSkill.name, 'with-ai-dialog')}
+            onClick={() => void copyPrompt(activeSkill.name, dialogEntry)}
         >
             {isCopied(activeSkill.name) ? '已复制' : '复制给 Agent'}
         </Button>
@@ -131,6 +141,74 @@ export default function WithAIView(): React.JSX.Element {
         ? '复制失败，请重试，或打开详情手动复制提示词。'
         : null;
 
+    const dialog = (
+        <Modal
+            open={Boolean(activeSkill)}
+            onCancel={() => setOpenedSkill(null)}
+            title={activeSkill ? skillPackages[activeSkill.name].label : undefined}
+            chrome="sectioned"
+            width={880}
+            styles={{ body: { maxHeight: '66vh', overflowY: 'auto' } }}
+        >
+            {activeSkill ? (
+                <div className={styles.skillDetail}>
+                    <div className={styles.skillDetailHead}>
+                        <code>{activeSkill.name}</code>
+                        <p>{activeSkill.description}</p>
+                        <ul className={styles.skillTagRow} aria-label={`${skillPackages[activeSkill.name].label} 的能力标签`}>
+                            {activeSkill.tags.map(tag => (
+                                <li key={tag}>
+                                    <Tag size="sm">{tag}</Tag>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                    <section className={styles.skillPrompt} aria-label="提示词">
+                        <div className={styles.skillPromptHeader}>
+                            <span>提示词</span>
+                            {activeCopyButton}
+                        </div>
+                        <pre><code>{onlinePrompt(activeSkill.name)}</code></pre>
+                    </section>
+                    <div className={styles.skillDetailFooter}>
+                        {copyState?.name === activeSkill.name && copyState.status === 'error' ? (
+                            <span className={styles.skillDetailHint} role="status">
+                                复制失败，请重试，或手动选择提示词。
+                            </span>
+                        ) : null}
+                        <div className={styles.skillDetailFooterActions}>
+                            <Button
+                                variant="secondary"
+                                icon={<DownloadIcon />}
+                                href={downloadPath(activeSkill.name)}
+                                download
+                                onClick={() => trackEvent('skill_download_click', { skill: activeSkill.name, entry: dialogEntry })}
+                            >
+                                下载此 Skill
+                            </Button>
+                        </div>
+                    </div>
+                </div>
+            ) : null}
+        </Modal>
+    );
+    return { dialog, setOpenedSkill, copyPrompt, isCopied, copyError };
+}
+
+export function ResearchBrandSkillButton() {
+    const { dialog, setOpenedSkill } = useSkillDialog('research-header');
+    return (
+        <>
+            <Button variant="secondary" icon={<SparklesIcon />} onClick={() => setOpenedSkill(RESEARCH_BRAND)}>
+                品牌规范 Skill
+            </Button>
+            {dialog}
+        </>
+    );
+}
+
+export default function WithAIView(): React.JSX.Element {
+    const { dialog, setOpenedSkill, copyPrompt, isCopied, copyError } = useSkillDialog('with-ai-dialog');
     return (
         <div className={styles.withAiLinks}>
             <div className={styles.skillTileList} aria-label="可用 Skill 列表">
@@ -185,55 +263,7 @@ export default function WithAIView(): React.JSX.Element {
                 {copyError}
             </span>
 
-            <Modal
-                open={Boolean(activeSkill)}
-                onCancel={() => setOpenedSkill(null)}
-                title={activeSkill ? skillPackages[activeSkill.name].label : undefined}
-                chrome="sectioned"
-                width={880}
-                styles={{ body: { maxHeight: '66vh', overflowY: 'auto' } }}
-            >
-                {activeSkill ? (
-                    <div className={styles.skillDetail}>
-                        <div className={styles.skillDetailHead}>
-                            <code>{activeSkill.name}</code>
-                            <p>{activeSkill.description}</p>
-                            <ul className={styles.skillTagRow} aria-label={`${skillPackages[activeSkill.name].label} 的能力标签`}>
-                                {activeSkill.tags.map(tag => (
-                                    <li key={tag}>
-                                        <Tag size="sm">{tag}</Tag>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                        <section className={styles.skillPrompt} aria-label="提示词">
-                            <div className={styles.skillPromptHeader}>
-                                <span>提示词</span>
-                                {activeCopyButton}
-                            </div>
-                            <pre><code>{onlinePrompt(activeSkill.name)}</code></pre>
-                        </section>
-                        <div className={styles.skillDetailFooter}>
-                            {copyState?.name === activeSkill.name && copyState.status === 'error' ? (
-                                <span className={styles.skillDetailHint} role="status">
-                                    复制失败，请重试，或手动选择提示词。
-                                </span>
-                            ) : null}
-                            <div className={styles.skillDetailFooterActions}>
-                                <Button
-                                    variant="secondary"
-                                    icon={<DownloadIcon />}
-                                    href={downloadPath(activeSkill.name)}
-                                    download
-                                    onClick={() => trackEvent('skill_download_click', { skill: activeSkill.name, entry: 'with-ai-dialog' })}
-                                >
-                                    下载此 Skill
-                                </Button>
-                            </div>
-                        </div>
-                    </div>
-                ) : null}
-            </Modal>
+            {dialog}
         </div>
     );
 }

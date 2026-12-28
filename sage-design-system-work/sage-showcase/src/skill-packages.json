@@ -20,6 +20,22 @@
         "summary": "统一端砚的导航、对话流和工作空间，按研究任务定制专业工具与产物。",
         "promptInstruction": "下载并解压文中链接的完整 Skill 包，使用 Sage 组件和端砚统一布局，按我描述的研究任务设计并实现科研应用，适配输入材料、执行过程、工作空间和产物"
     },
+    "sage-research-brand": {
+        "label": "科研应用品牌规范",
+        "archive": "sage-research-brand.zip",
+        "entry": "sage-research-brand/SKILL.md",
+        "source": "skills/sage-research-brand/SKILL.md",
+        "assets": [
+            "SageInkstone_CN_Primary_RGB.svg",
+            "SageInkstone_CN_Reverse_RGB.svg",
+            "SageInkstone_EN_Primary_RGB.svg",
+            "SageInkstone_EN_Reverse_RGB.svg",
+            "SageInkstone_Icon_Primary_RGB.svg",
+            "SageInkstone_Icon_Reverse_RGB.svg"
+        ],
+        "summary": "统一应用品牌、Agent 身份和合作单位署名，保留各学科的界面与交互。",
+        "promptInstruction": "按科研应用品牌规范检查并调整当前项目的左上角命名、任务与结果中的 Agent 身份和首页合作单位署名。保留原有业务流程与学科风格，无需新增聊天入口。需要官方标识时下载文中的完整包，使用 assets 目录中的 SVG。完成后说明修改、验证结果及待确认信息"
+    },
     "shusheng-image-spec": {
         "label": "书生 IP 生图规范",
         "archive": "shusheng-image-spec.zip",

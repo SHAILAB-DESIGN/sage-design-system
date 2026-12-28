@@ -15,11 +15,15 @@ const index = [
     '',
 ];
 
-for (const [name, { label, archive, entry, source: sourcePath, summary }] of Object.entries(skills)) {
+for (const [name, { label, archive, entry, source: sourcePath, assets = [], summary }] of Object.entries(skills)) {
     const archiveUrl = new URL(`downloads/${archive}`, publicDirectory);
     if (sourcePath) {
         const sourceBytes = await readFile(new URL(`../${sourcePath}`, import.meta.url));
-        await writeFile(archiveUrl, zipSync({ [entry]: sourceBytes }, { mtime: new Date(2020, 0, 1) }));
+        const files = { [entry]: sourceBytes };
+        for (const asset of assets) {
+            files[`${name}/assets/${asset}`] = await readFile(new URL(`brand-assets/${asset}`, publicDirectory));
+        }
+        await writeFile(archiveUrl, zipSync(files, { mtime: new Date(2020, 0, 1) }));
     }
     const bytes = await readFile(archiveUrl);
     const unpacked = unzipSync(bytes, { filter: file => file.name === entry });

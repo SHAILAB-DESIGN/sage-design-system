@@ -33,7 +33,7 @@ import ResearchBrand from './ResearchBrand';
 import PatternsView from './PatternsView';
 import ThemeConfigView from './ThemeConfigView';
 import TokensView from './TokensView';
-import WithAIView from './WithAIView';
+import WithAIView, { ResearchBrandSkillButton } from './WithAIView';
 import { trackPageView } from './analytics';
 import { componentCommit, storybookUrl } from './showcase-data';
 import type { ViewId } from './view-shared';
@@ -310,6 +310,7 @@ export default function App(): React.JSX.Element {
                                 <h1>{VIEW_META[current].title}</h1>
                                 <p>{VIEW_META[current].description}</p>
                             </div>
+                            {current === 'research' ? <ResearchBrandSkillButton /> : null}
                         </header>
                     )}
 
