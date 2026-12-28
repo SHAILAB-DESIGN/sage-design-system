@@ -76,11 +76,6 @@
     background: var(--status-info-border);
 }
 
-.annotatedRow:not(:first-child) > .target::before {
-    content: '';
-    flex: 1 1 26cqi;
-}
-
 .target > * { flex: none; }
 .target .identity {
     border: none;
@@ -155,10 +150,9 @@
         padding: var(--spacing-16);
         gap: var(--spacing-12);
     }
-    .target { width: 100%; justify-content: center; }
+    .target { width: 100%; }
     .target > * { flex-shrink: 1; }
-    .preview > .annotatedRow:first-child .target { justify-content: flex-start; }
-    .target::after, .annotatedRow:not(:first-child) > .target::before { display: none; }
+    .target::after { display: none; }
     .annotation {
         flex: auto;
         align-items: flex-start;
@@ -745,12 +739,13 @@
 
 .target .units {
     flex: none;
+    justify-content: flex-start;
+    padding-inline-start: var(--spacing-20);
     font-size: var(--font-size-lg);
 }
 
 @container (min-width: 42rem) {
     .principles .annotation { flex-basis: 32%; }
-    .principles .annotatedRow:not(:first-child) > .target::before { flex-basis: 0; }
 }
 
 @container (max-width: 42rem) {
@@ -902,7 +897,7 @@
 }
 
 @container (max-width: 34rem) {
-    .target .units { font-size: var(--font-size-md); }
+    .target .units { padding-inline-start: var(--spacing-12); font-size: var(--font-size-md); }
     .taskStep { justify-content: space-between; flex-wrap: wrap; padding: var(--spacing-12); gap: var(--spacing-8); }
     .taskStep > span + span { padding: 0; border: none; }
     .standards { padding-inline: var(--spacing-16); }
