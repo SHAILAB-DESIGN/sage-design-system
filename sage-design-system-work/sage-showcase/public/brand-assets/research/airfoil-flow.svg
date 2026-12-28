@@ -1,0 +1,49 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 280 88" color="#506f9c">
+  <!-- AirfoilFlow, angle 0, speed 60. Decorative streamlines only. -->
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .tracer { animation: drift 2.2s linear infinite; }
+      @keyframes drift { from { stroke-dashoffset: 94; } to { stroke-dashoffset: 0; } }
+    }
+    :target .tracer { animation: none; }
+  </style>
+  <defs>
+    <linearGradient id="fade">
+      <stop stop-color="currentColor" stop-opacity="0"/>
+      <stop offset=".26" stop-color="currentColor"/>
+      <stop offset=".74" stop-color="currentColor"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </linearGradient>
+    <path id="lane0" d="M0 20 C48 20 68 8 114 8 S182 20 202 20 S248 20 280 20" pathLength="280"/>
+    <path id="lane1" d="M0 28 C48 28 68 16 114 16 S182 28 202 28 S248 28 280 28" pathLength="280"/>
+    <path id="lane2" d="M0 36 C48 36 68 24 114 24 S182 36 202 36 S248 36 280 36" pathLength="280"/>
+    <path id="lane3" d="M0 44 C48 44 68 48 114 48 S182 44 202 44 S248 44 280 44" pathLength="280"/>
+    <path id="lane4" d="M0 52 C48 52 68 56 114 56 S182 52 202 52 S248 52 280 52" pathLength="280"/>
+    <path id="lane5" d="M0 60 C48 60 68 64 114 64 S182 60 202 60 S248 60 280 60" pathLength="280"/>
+    <path id="lane6" d="M0 68 C48 68 68 72 114 72 S182 68 202 68 S248 68 280 68" pathLength="280"/>
+  </defs>
+  <g fill="none" stroke="url(#fade)" stroke-linecap="round">
+    <use href="#lane0" stroke-width=".65" opacity=".22"/>
+    <use href="#lane0" stroke-width="1.65" stroke-dasharray=".01 6.99" opacity=".48"/>
+    <use href="#lane0" class="tracer" stroke-width="3.2" stroke-dasharray=".01 93.99" stroke-dashoffset="0" style="animation-delay:0.00s"/>
+    <use href="#lane1" stroke-width=".65" opacity=".22"/>
+    <use href="#lane1" stroke-width="1.65" stroke-dasharray=".01 6.99" opacity=".48"/>
+    <use href="#lane1" class="tracer" stroke-width="3.2" stroke-dasharray=".01 93.99" stroke-dashoffset="23" style="animation-delay:-0.51s"/>
+    <use href="#lane2" stroke-width=".65" opacity=".22"/>
+    <use href="#lane2" stroke-width="1.65" stroke-dasharray=".01 6.99" opacity=".48"/>
+    <use href="#lane2" class="tracer" stroke-width="3.2" stroke-dasharray=".01 93.99" stroke-dashoffset="46" style="animation-delay:-1.02s"/>
+    <use href="#lane3" stroke-width=".65" opacity=".22"/>
+    <use href="#lane3" stroke-width="1.65" stroke-dasharray=".01 6.99" opacity=".48"/>
+    <use href="#lane3" class="tracer" stroke-width="3.2" stroke-dasharray=".01 93.99" stroke-dashoffset="69" style="animation-delay:-1.53s"/>
+    <use href="#lane4" stroke-width=".65" opacity=".22"/>
+    <use href="#lane4" stroke-width="1.65" stroke-dasharray=".01 6.99" opacity=".48"/>
+    <use href="#lane4" class="tracer" stroke-width="3.2" stroke-dasharray=".01 93.99" stroke-dashoffset="92" style="animation-delay:-2.04s"/>
+    <use href="#lane5" stroke-width=".65" opacity=".22"/>
+    <use href="#lane5" stroke-width="1.65" stroke-dasharray=".01 6.99" opacity=".48"/>
+    <use href="#lane5" class="tracer" stroke-width="3.2" stroke-dasharray=".01 93.99" stroke-dashoffset="115" style="animation-delay:-2.55s"/>
+    <use href="#lane6" stroke-width=".65" opacity=".22"/>
+    <use href="#lane6" stroke-width="1.65" stroke-dasharray=".01 6.99" opacity=".48"/>
+    <use href="#lane6" class="tracer" stroke-width="3.2" stroke-dasharray=".01 93.99" stroke-dashoffset="138" style="animation-delay:-3.06s"/>
+  </g>
+  <path d="M84 40 C84 26 128 30 196 40 C144 39 84 47 84 40Z" stroke="currentColor" stroke-width="1.3" fill="currentColor" fill-opacity=".12" stroke-linejoin="round"/>
+</svg>

@@ -1,5 +1,9 @@
 import { type ReactNode, useEffect, useState } from 'react';
-import { ArrowUpIcon, BotIcon, Building2Icon, CheckIcon, CopyIcon, ImageIcon, LandmarkIcon, PaperclipIcon, SlidersHorizontalIcon, BoxIcon, ChevronDownIcon, PlusIcon, PanelLeftIcon } from '@inkstone/icons';
+import {
+    ArrowUpIcon, ArrowUpRightIcon, BotIcon, BoxIcon, Building2Icon, CheckIcon, ChevronDownIcon,
+    CircleHelpIcon, CopyIcon, HistoryIcon, ImageIcon, InfoIcon, LandmarkIcon, MessageSquareIcon,
+    MoonIcon, PanelLeftIcon, PaperclipIcon, PlusIcon, SlidersHorizontalIcon,
+} from '@inkstone/icons';
 import { PillTabs, Segmented, StatusButton, UIProviders } from '@inkstone/ui';
 import BrandChapterNav from './BrandChapterNav';
 import { SectionHeading } from './view-shared';
@@ -39,10 +43,16 @@ const modes = [
         ],
     },
 ];
+const suggestions = [
+    { question: '把攻角调到5°，看速度场', topic: '攻角 5° 下的速度场' },
+    { question: '如何解读这张压力系数图？', topic: '压力系数图解读' },
+    { question: '查看 CRM-082 的表面压力', topic: 'CRM-082 表面压力' },
+];
+// Captions from the reference homepage, not live solver data.
 const studies = [
-    ['AirfRANS 翼型绕流', 'aero-wing.jpg'],
-    ['CRM 三维机体', 'crm-preview.png'],
-    ['高雷诺数壁湍流', 'aero-wall.png'],
+    ['AirfRANS 翼型绕流', 'aero-wing.jpg', '496 组工况 · 8 个原始网格'],
+    ['CRM 三维机体', 'crm-preview.png', '5 组工况 · 压力与摩擦'],
+    ['高雷诺数壁湍流', 'aero-wall.png', '平均误差较传统 RANS 低 57%'],
 ];
 // Static frames from the math app's three mode illustrations.
 const modeArt = [
@@ -120,7 +130,7 @@ function Capability({ item }: { item: typeof omni }) {
                 <img src={`${base}research/${item.logo}`} alt="" />
                 <strong>{item.name}</strong>
             </span>
-            <span>· {item.task}</span>
+            <span>{item.task}</span>
         </div>
     );
 }
@@ -319,13 +329,17 @@ function NamingExamples() {
     );
 }
 
-function PromptBox({ math }: { math: boolean }) {
+function PromptBox({ math, full = false }: { math: boolean; full?: boolean }) {
     return (
         <div className={styles.prompt}>
             <span>{math ? '描述一个数学问题、猜想，或者直接粘贴一段论文片段……' : '输入工况或提问，例如「用 #001 算攻角 5 度、雷诺数 300 万」'}</span>
             <div>
                 {math ? <PaperclipIcon aria-hidden="true" /> : <span><SlidersHorizontalIcon aria-hidden="true" />工况调节</span>}
-                <span>{math ? <BoxIcon aria-hidden="true" /> : null}{math ? '默认' : 'Sage-S2.1-Flash'}<ChevronDownIcon aria-hidden="true" /></span>
+                <span>
+                    {math && <BoxIcon aria-hidden="true" />}
+                    {full && !math && <img src={`${base}research/intern.svg`} width="16" height="16" alt="" />}
+                    <span>{math ? '默认' : 'Sage-S2.1-Flash'}</span><ChevronDownIcon aria-hidden="true" />
+                </span>
                 <ArrowUpIcon aria-hidden="true" />
             </div>
         </div>
@@ -394,8 +408,39 @@ function AnnotatedRow({ number, title, note, children }: {
     );
 }
 
-function CaseNote({ number, children }: { number: number; children: ReactNode }) {
-    return <div className={styles.caseNote}><NumberMark value={number} /><span>{children}</span></div>;
+function AeroHome() {
+    return (
+        <div className={styles.aeroMain}>
+            <div className={styles.aeroHome}>
+                <div className={styles.greeting}>
+                    <picture>
+                        <source media="(prefers-reduced-motion: reduce)" srcSet={`${base}research/airfoil-flow.svg?motion=off#still`} />
+                        <img className={styles.wing} src={`${base}research/airfoil-flow.svg`} width="280" height="88" alt="翼型与气流示意" />
+                    </picture>
+                    <strong>从压力分布，读懂翼型升力</strong>
+                    <Capability item={omni} />
+                </div>
+                <div className={styles.start}>
+                    <PromptBox math={false} full />
+                    <div className={styles.suggestions} role="group" aria-label="推荐问题">
+                        {suggestions.map(({ question }) => (
+                            <span key={question}>{question}<ArrowUpRightIcon size={14} aria-hidden="true" /></span>
+                        ))}
+                    </div>
+                </div>
+                <div className={styles.studies}>
+                    <strong>跨雷诺数气动预测<InfoIcon aria-hidden="true" /></strong>
+                    <div>{studies.map(([name, file, description]) => (
+                        <div key={name}>
+                            <img src={`${base}research/${file}`} alt="" loading="lazy" />
+                            <div><strong>{name}</strong><span>{description}</span></div>
+                        </div>
+                    ))}</div>
+                </div>
+            </div>
+            <Credits />
+        </div>
+    );
 }
 
 function Overview(choice: ModeChoice) {
@@ -404,50 +449,41 @@ function Overview(choice: ModeChoice) {
     const mode = modes[choice.mode];
     return (
         <section aria-label="科研应用品牌示例">
-            <SectionHeading id="research-overview-title" title="应用示例"
-                description="按两款应用的首页重绘。切换应用或数学模式，对照蓝色标注查看应用名称、模型或助手、单位署名。" />
+            <SectionHeading id="research-overview-title" title="应用示例" />
             <div className={styles.toolbar}>
                 <PillTabs aria-label="科研应用示例" value={example} onValueChange={setExample} items={examples} />
             </div>
             <div className={styles.preview} data-theme="light" role="group" aria-label={math ? '数学首页示例' : '空天方程首页示例'}>
-                <div className={styles.caseLayout}>
+                <div className={math ? styles.caseLayout : `${styles.caseLayout} ${styles.aeroLayout}`}>
                     <div className={styles.caseSidebar}>
                         <div><ProductLabel math={math} /><PanelLeftIcon aria-hidden="true" /></div>
-                        <CaseNote number={1}>{math ? '切换助手时，左上角仍显示「数学」。' : '左上角写「空天方程」，模型名称放在主内容区。'}</CaseNote>
                         <div className={styles.sidebarSketch} aria-hidden="true">
                             <span><PlusIcon />新建对话</span>最近对话
-                            <div className={styles.lines} /><div className={styles.lines} />
+                            {math ? <><div className={styles.lines} /><div className={styles.lines} /></> : (
+                                <div className={styles.history}>
+                                    {suggestions.map(({ topic }) => <div key={topic}><MessageSquareIcon />{topic}</div>)}
+                                    <div><HistoryIcon />全部对话</div>
+                                </div>
+                            )}
                         </div>
+                        {!math && <div className={styles.localTools} aria-hidden="true">
+                            <span>砚</span>本地模式<CircleHelpIcon /><MoonIcon />
+                        </div>}
                     </div>
-                    <div className={styles.home}>
-                        {math ? <pre className={styles.mathArt} aria-hidden="true">{modeArt[choice.mode]}</pre>
-                            : <img className={styles.wing} src={`${base}research/ink-wing.svg`} alt="翼型与气流示意" />}
-                        <strong>{math ? '从一个问题开始今天的推演' : '从压力分布，读懂翼型升力'}</strong>
-                        {math && <ModePicker {...choice} />}
-                        <Capability item={math ? mode : omni} />
-                        <CaseNote number={2}>{math ? `${mode.label}模式由「${mode.name}」提供支持。` : 'OmniArch 是方程求解基础模型，名称后说明用途。'}</CaseNote>
-                        <PromptBox math={math} />
-                        {math ? (
+                    {math ? (
+                        <div className={styles.home}>
+                            <pre className={styles.mathArt} aria-hidden="true">{modeArt[choice.mode]}</pre>
+                            <strong>从一个问题开始今天的推演</strong>
+                            <ModePicker {...choice} />
+                            <Capability item={mode} />
+                            <PromptBox math />
                             <ul className={styles.mathCases}>
                                 {mode.cases.map(([category, title]) => <li key={title}><span>{category}</span>{title}</li>)}
                             </ul>
-                        ) : (
-                            <>
-                                <div className={styles.studies}>
-                                    <strong>跨雷诺数气动预测</strong>
-                                    <div>{studies.map(([name, file]) => <div key={name}>
-                                        <img src={`${base}research/${file}`} alt="" loading="lazy" />
-                                        <span>{name}</span>
-                                    </div>)}</div>
-                                </div>
-                                <Credits />
-                                <CaseNote number={3}>两家合作机构在首页底部并列署名。</CaseNote>
-                            </>
-                        )}
-                    </div>
+                        </div>
+                    ) : <AeroHome />}
                 </div>
             </div>
-            {math && <div className={styles.absentCredit}><CaseNote number={3}>数学首页未单列参与单位。模式下方的名称和图标用于识别助手。</CaseNote></div>}
         </section>
     );
 }
