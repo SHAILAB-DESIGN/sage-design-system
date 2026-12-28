@@ -3,35 +3,48 @@ import type { MouseEvent } from 'react';
 import styles from './ip/ip.module.css';
 import layout from './app.module.css';
 
-const chapterGroups = [
+const brandGroups = [
     { label: '品牌基础', items: [['hero', '品牌概览'], ['naming', '命名体系']] },
     { label: '视觉规范', items: [['logo', '标识与安全范围'], ['type', '字体与排版'], ['color', '核心颜色'], ['misuse', '禁止用法']] },
     { label: '子品牌与联名', items: [['subbrand', '子品牌标识'], ['cobrand', '品牌联名规范'], ['generator', '联名标识生成']] },
     { label: '资源下载', items: [['download', '官方标识资源']] },
 ] as const;
 
-type ChapterEntry = (typeof chapterGroups)[number]['items'][number];
+const researchGroups = [
+    { label: '应用示例', items: [['overview', '首页总览']] },
+    { label: '三处品牌信息', items: [['name', '左上角命名'], ['agent', 'Agent 展示'], ['credits', '单位署名']] },
+    { label: '交付', items: [['check', '上线前检查']] },
+] as const;
+
+type Page = 'brand' | 'research';
+type ChapterEntry = (typeof brandGroups | typeof researchGroups)[number]['items'][number];
 type Chapter = ChapterEntry[0];
-const chapters = chapterGroups.flatMap<ChapterEntry>(group => group.items);
-const firstChapter = 'hero';
-
-function requestedChapter(): Chapter | undefined {
-    const id = new URLSearchParams(location.search).get('brand-section');
-    return chapters.find(([chapter]) => chapter === id)?.[0];
+function chapterConfig(page: Page) {
+    const groups = page === 'brand' ? brandGroups : researchGroups;
+    const chapters = groups.flatMap<ChapterEntry>(group => group.items);
+    return { groups, chapters, firstChapter: chapters[0][0] };
 }
 
-function chapterUrl(chapter: Chapter): string {
+const pages = { brand: chapterConfig('brand'), research: chapterConfig('research') };
+
+function requestedChapter(page: Page): Chapter | undefined {
+    const id = new URLSearchParams(location.search).get(`${page}-section`);
+    return pages[page].chapters.find(([chapter]) => chapter === id)?.[0];
+}
+
+function chapterUrl(page: Page, chapter: Chapter): string {
     const params = new URLSearchParams(location.search);
-    params.set('brand-section', chapter);
-    return `?${params}#brand`;
+    params.set(`${page}-section`, chapter);
+    return `?${params}#${page}`;
 }
 
-function headingFor(chapter: Chapter) {
-    return document.getElementById(`brand-${chapter}-title`);
+function headingFor(page: Page, chapter: Chapter) {
+    return document.getElementById(`${page}-${chapter}-title`);
 }
 
-export default function BrandChapterNav() {
-    const [active, setActive] = useState<Chapter>(() => requestedChapter() ?? firstChapter);
+export default function BrandChapterNav({ page = 'brand' }: { page?: Page }) {
+    const { groups, chapters, firstChapter } = pages[page];
+    const [active, setActive] = useState<Chapter>(() => requestedChapter(page) ?? firstChapter);
     const mobileToc = useRef<HTMLDetailsElement>(null);
 
     useEffect(() => {
@@ -42,19 +55,22 @@ export default function BrandChapterNav() {
                 frame = 0;
                 let current: Chapter = firstChapter;
                 for (const [id] of chapters) {
-                    const section = headingFor(id)?.closest('section');
+                    const section = headingFor(page, id)?.closest('section');
                     if (section && section.getBoundingClientRect().top <= 140) current = id;
+                }
+                if (page === 'research' && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 1) {
+                    current = chapters[chapters.length - 1][0];
                 }
                 setActive(current);
             });
         }
         function restore() {
-            if (location.hash !== '#brand') return;
-            const chapter = requestedChapter();
-            headingFor(chapter ?? firstChapter)?.closest('section')?.scrollIntoView();
+            if (location.hash !== `#${page}`) return;
+            const chapter = requestedChapter(page);
+            headingFor(page, chapter ?? firstChapter)?.closest('section')?.scrollIntoView();
             setActive(chapter ?? firstChapter);
         }
-        if (requestedChapter()) restore();
+        if (requestedChapter(page)) restore();
         else sync();
         window.addEventListener('scroll', sync, { passive: true });
         window.addEventListener('popstate', restore);
@@ -63,14 +79,14 @@ export default function BrandChapterNav() {
             window.removeEventListener('popstate', restore);
             cancelAnimationFrame(frame);
         };
-    }, []);
+    }, [page, chapters, firstChapter]);
 
     function follow(event: MouseEvent<HTMLAnchorElement>, chapter: Chapter) {
         if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        const heading = headingFor(chapter);
+        const heading = headingFor(page, chapter);
         if (!heading) return;
         event.preventDefault();
-        if (requestedChapter() !== chapter) history.pushState(null, '', chapterUrl(chapter));
+        if (requestedChapter(page) !== chapter) history.pushState(null, '', chapterUrl(page, chapter));
         if (mobileToc.current) mobileToc.current.open = false;
         heading.tabIndex = -1;
         heading.focus({ preventScroll: true });
@@ -78,12 +94,12 @@ export default function BrandChapterNav() {
         setActive(chapter);
     }
 
-    const links = <nav aria-label="品牌规范章节" className={layout.brandChapterGroups}>
-        {chapterGroups.map(({ label, items }) => <div key={label}>
+    const links = <nav aria-label={page === 'brand' ? '品牌规范章节' : '科研应用章节'} className={layout.brandChapterGroups}>
+        {groups.map(({ label, items }) => <div key={label}>
             <p className={layout.brandChapterGroupLabel}>{label}</p>
             <ul className={styles.chapterLinks} aria-label={label}>
                 {items.map(([id, title]) => <li key={id}>
-                    <a href={chapterUrl(id)} aria-current={active === id ? 'location' : undefined} onClick={event => follow(event, id)}>{title}</a>
+                    <a href={chapterUrl(page, id)} aria-current={active === id ? 'location' : undefined} onClick={event => follow(event, id)}>{title}</a>
                 </li>)}
             </ul>
         </div>)}

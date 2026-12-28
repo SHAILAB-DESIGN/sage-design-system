@@ -68,7 +68,7 @@ const VIEW_META: Record<ViewId, { title: string; description: string }> = {
     overview: { title: '设计系统概览', description: '让 Agent 使用真实端砚组件，构建可追踪、可复验的页面。' },
     brand: { title: '品牌标识规范', description: '统一命名、标识、字体与色彩，并直接获取官方原始品牌资产。' },
     ip: { title: 'IP 品牌规范', description: '认识书生形象，查阅产品与运营应用规则，获取对应素材。' },
-    research: { title: '科研应用', description: '端砚标识后写应用能做的事，不并列第二个品牌。各应用可保留自己的主视觉和布局。' },
+    research: { title: '科研应用', description: '左上角写应用能做什么，任务入口说明谁来帮忙，首页底部署名参与单位。各应用可自行设计主视觉与布局。' },
     components: { title: '组件与真实调用', description: '全部组件平等提供公开 Story 预览、状态切换与使用文档。' },
     tokens: { title: 'Token 映射', description: '只读查阅高级 Token 的颜色分组、字号与间距，并在真实组件页面中核对效果。' },
     'theme-config': { title: '主题配置', description: '使用主题预设、语义角色和场景预览创建本地实验主题。' },
@@ -142,6 +142,7 @@ export default function App(): React.JSX.Element {
             url.searchParams.delete('story');
         }
         if (view !== 'brand') url.searchParams.delete('brand-section');
+        if (view !== 'research') url.searchParams.delete('research-section');
         if (view !== 'ip') {
             url.searchParams.delete('ip-section');
         }
