@@ -349,28 +349,95 @@
     .document > section + section { padding-top: var(--spacing-24); }
 }
 
+/* The numbered regions in the wireframe correspond to the three rules below. */
 .principles {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--spacing-32);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: var(--spacing-20) var(--spacing-32);
+    margin: 0;
     padding: var(--spacing-24);
     background: var(--muted);
     border-radius: var(--radius-xl);
 }
 
-.principles h3, .standards h3 {
-    margin: 0;
-    font-size: var(--font-size-lg);
-    font-weight: var(--font-weight-semibold);
+.principles .rules {
+    height: 100%;
+    justify-content: space-between;
+    padding-block: var(--spacing-8);
 }
 
-.principles p, .standards dd {
+.blueprint, .diagram, .composer {
+    color: var(--foreground);
+    border: var(--dimension-border-width) solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--card);
+    overflow: hidden;
+}
+
+.blueprint {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+}
+
+.workspace {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: var(--spacing-12);
+    padding: var(--spacing-20) 10%;
+}
+
+.visualArea, .unitBar, .units, .units span, .composer > div, .flexible, .narrow {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-8);
+}
+
+.visualArea {
+    justify-content: center;
+    min-height: calc(var(--spacing-32) * 2);
+    background: var(--status-info-surface);
+    border: var(--dimension-border-width) dashed var(--status-info-border);
+    border-radius: var(--radius-md);
+    color: var(--status-info-foreground);
+}
+
+.composer {
+    padding: var(--spacing-12) var(--spacing-16);
+    color: var(--markdown-muted-foreground);
+}
+
+.composer > div:first-child { color: var(--foreground); }
+.composer > div + div { margin-top: var(--spacing-16); }
+
+.composer > div > svg { margin-left: auto; }
+
+.unitBar {
+    padding: var(--spacing-16);
+    border-top: var(--dimension-border-width) solid var(--separator);
+}
+
+.units {
+    flex: 1;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-12);
+}
+
+.units span { gap: var(--spacing-4); }
+
+.flexible {
+    grid-column: 1 / -1;
+    align-items: baseline;
+    gap: var(--spacing-12);
     margin: 0;
     color: var(--markdown-muted-foreground);
     line-height: var(--line-height-reading);
 }
 
-.principles p { margin-top: var(--spacing-8); }
+.flexible strong {
+    flex-shrink: 0;
+    color: var(--foreground);
+}
 
 .standards {
     border: var(--dimension-border-width) solid var(--border);
@@ -382,9 +449,9 @@
 .standards > section {
     scroll-margin-top: var(--spacing-32);
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
-    align-items: start;
-    gap: var(--spacing-24);
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--spacing-32);
     padding-block: var(--spacing-24);
 }
 
@@ -396,32 +463,136 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-8);
+    margin: 0 0 var(--spacing-12);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
 }
 
 .standards dl {
     display: grid;
     gap: var(--spacing-8);
     margin: var(--spacing-12) 0 0;
+    line-height: var(--line-height-reading);
 }
 
 .standards dl > div {
     display: grid;
     grid-template-columns: 5em minmax(0, 1fr);
+    gap: var(--spacing-12);
+}
+
+.standards dt { font-weight: var(--font-weight-medium); }
+.standards dd { margin: 0; color: var(--markdown-muted-foreground); }
+
+.diagram {
+    display: grid;
+    align-content: center;
+    justify-items: center;
     gap: var(--spacing-16);
+    margin: 0;
+    padding: var(--spacing-20) var(--spacing-12);
+    background: var(--muted);
+    border-color: var(--border);
+    container-type: inline-size;
 }
 
-.standards dt {
-    font-weight: var(--font-weight-medium);
-    line-height: var(--line-height-reading);
+.nameGuide {
+    --mark-width: calc(var(--spacing-40) * 4);
+    display: grid;
+    justify-items: center;
+    width: 100%;
 }
 
-@container (max-width: 45rem) {
-    .standards > section { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-12); }
+.nameGuide .identity {
+    padding: 0;
+    border: none;
+}
+
+.nameGuide .identity img { width: var(--mark-width); }
+.nameGuide .compactMark img { width: calc(var(--spacing-32) * 2); }
+
+.leaders {
+    display: grid;
+    grid-template-columns: var(--mark-width) auto;
+    text-align: center;
+    color: var(--status-info-foreground);
+}
+
+.leaders span:last-child { padding-inline: var(--spacing-6); }
+
+.leaders span::after {
+    content: '';
+    display: block;
+    margin: var(--spacing-4) auto 0;
+    height: var(--spacing-16);
+    width: var(--dimension-border-width);
+    background: currentColor;
+}
+
+.narrow {
+    justify-content: center;
+    width: 90%;
+    border-top: var(--dimension-border-width) solid var(--border-strong);
+    color: var(--markdown-muted-foreground);
+}
+
+.detailRow {
+    display: grid;
+    align-items: center;
+    grid-template-columns: max-content 1fr;
+    gap: var(--spacing-16);
+    width: min(100%, calc(var(--spacing-48) * 6));
+    color: var(--status-info-foreground);
+}
+
+.detailRow > div {
+    display: grid;
+    gap: var(--spacing-4);
+    color: var(--markdown-muted-foreground);
+    padding: var(--spacing-12);
+    border-radius: var(--radius-md);
+    background: var(--card);
+}
+
+.detailRow .agentName, .detailRow .units { color: var(--foreground); }
+.detailRow .entryDetail { border: var(--dimension-border-width) solid var(--border-strong); }
+.detailRow .replyDetail { background: transparent; }
+.detailRow .footerDetail { border-top: var(--dimension-border-width) solid var(--border-strong); border-radius: 0; }
+.detailRow .units { gap: var(--spacing-8); }
+
+.lines {
+    height: var(--spacing-6);
+    border-radius: var(--radius-full);
+    background: var(--border-strong);
+    margin-block: var(--spacing-4) var(--spacing-12);
+}
+
+.lines::after {
+    content: '';
+    display: block;
+    width: 66%;
+    height: 100%;
+    border-radius: inherit;
+    background: inherit;
+    transform: translateY(var(--spacing-12));
+}
+
+@container (max-width: 46rem) {
+    .standards > section, .principles { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-20); }
+    .principles .rules { gap: var(--spacing-16); padding-block: 0; }
 }
 
 @container (max-width: 34rem) {
-    .principles { grid-template-columns: 1fr; padding: var(--spacing-16); gap: var(--spacing-16); }
+    .principles { padding: var(--spacing-16); gap: var(--spacing-16); }
+    .flexible { display: grid; gap: var(--spacing-4); }
     .standards { padding-inline: var(--spacing-16); }
     .standards dl { gap: var(--spacing-12); }
     .standards dl > div { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-4); }
+    .workspace { padding: var(--spacing-12); }
+    .unitBar, .composer { padding: var(--spacing-12); }
+}
+
+@container (max-width: 16rem) {
+    .nameGuide { --mark-width: calc(var(--spacing-32) * 4); }
+    .detailRow { grid-template-columns: 1fr; gap: var(--spacing-4); }
 }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BotIcon, CheckIcon, CopyIcon, XIcon } from '@inkstone/icons';
+import { ArrowUpIcon, BotIcon, Building2Icon, CheckIcon, CopyIcon, ImageIcon, LandmarkIcon, XIcon } from '@inkstone/icons';
 import { Checkbox, PillTabs, Segmented, StatusButton, UIProviders } from '@inkstone/ui';
 import BrandChapterNav from './BrandChapterNav';
 import { SectionHeading } from './view-shared';
@@ -74,12 +74,12 @@ function NumberMark({ value }: { value: number }) {
     return <span className={styles.number} aria-hidden="true">{value}</span>;
 }
 
-function Identity({ label, annotated = false }: { label: string; annotated?: boolean }) {
+function Identity({ label, annotated = false, variant = 'auto' }: { label: string; annotated?: boolean; variant?: 'auto' | 'full' | 'compact' }) {
     return (
         <div className={styles.identity}>
             {annotated && <NumberMark value={1} />}
-            <picture>
-                <source media="(max-width: 386px)" srcSet={`${base}SageInkstone_Icon_Primary_RGB.svg`} />
+            <picture className={variant === 'compact' ? styles.compactMark : undefined}>
+                {variant !== 'full' && <source media={variant === 'compact' ? 'all' : '(max-width: 386px)'} srcSet={`${base}SageInkstone_Icon_Primary_RGB.svg`} />}
                 <img src={`${base}SageInkstone_CN_Primary_RGB.svg`} alt="书生·端砚" width="526" height="215" />
             </picture>
             <strong>{label}</strong>
@@ -127,27 +127,102 @@ function ModePicker({ mode, onMode, compact }: ModeChoice) {
     );
 }
 
+function AgentLabel() {
+    return <span className={styles.agentName}><BotIcon aria-hidden="true" /><strong>Agent 名称</strong></span>;
+}
+
+function UnitLabels() {
+    return (
+        <div className={styles.units}>
+            <span><LandmarkIcon aria-hidden="true" />单位名称</span>
+            <span><Building2Icon aria-hidden="true" />单位名称</span>
+        </div>
+    );
+}
+
 function Principles() {
     return (
         <section aria-labelledby="research-principles-title">
             <SectionHeading id="research-principles-title" title="品牌原则" action={<CopyTemplate />} />
-            <div className={styles.principles}>
-                <div>
-                    <h3>统一品牌关系</h3>
-                    <p>端砚标识表明平台归属，应用名称说明用途，Agent 名称告诉用户谁在回答。参与单位按贡献范围署名。</p>
+            <figure className={styles.principles}>
+                <div className={styles.blueprint} data-theme="light" aria-hidden="true">
+                    <Identity annotated label="能力名称" />
+                    <div className={styles.workspace}>
+                        <div className={styles.visualArea}><ImageIcon />主视觉与任务区</div>
+                        <div className={styles.composer}>
+                            <div><NumberMark value={2} /><AgentLabel /></div>
+                            <div>输入研究任务<ArrowUpIcon /></div>
+                        </div>
+                    </div>
+                    <div className={styles.unitBar}><NumberMark value={3} /><UnitLabels /></div>
                 </div>
-                <div>
-                    <h3>保留应用特色</h3>
-                    <p>团队可自行设计首页主视觉、页面布局和研究流程。专业工具和结果视图按学科需要安排。</p>
-                </div>
-            </div>
+                <figcaption>
+                    <ol className={styles.rules}>
+                        <li><NumberMark value={1} /><div>
+                            <h3>左上角 · 平台与应用能力</h3>
+                            <p>书生·端砚标识表明平台归属，右侧的能力名称说明应用用途。</p>
+                        </div></li>
+                        <li><NumberMark value={2} /><div>
+                            <h3>任务入口与回复 · Agent 身份</h3>
+                            <p>在输入框附近展示当前 Agent，回复时沿用它的名称和图标。</p>
+                        </div></li>
+                        <li><NumberMark value={3} /><div>
+                            <h3>首页底部 · 参与单位</h3>
+                            <p>这里列出参与整个应用的单位。仅参与某个 Agent 的团队在该助手介绍中署名。</p>
+                        </div></li>
+                    </ol>
+                </figcaption>
+                <p className={styles.flexible}><strong>可自定义</strong>虚线区域示意可调整的首页主视觉与任务布局。研究流程、专业工具和结果视图也可按学科需要设计。</p>
+            </figure>
         </section>
+    );
+}
+
+function NameDiagram() {
+    return (
+        <figure className={styles.diagram} data-theme="light" aria-label="左上角标识组合。常规宽度使用横标，窄屏只替换为图形标，能力名称始终完整显示。">
+            <div className={styles.nameGuide} aria-hidden="true">
+                <div className={styles.leaders}><span>平台标识</span><span>应用能力</span></div>
+                <Identity variant="full" label="能力名称" />
+                <div className={styles.narrow}><span>窄屏</span><Identity variant="compact" label="能力名称" /></div>
+            </div>
+        </figure>
+    );
+}
+
+function AgentDiagram() {
+    return (
+        <figure className={styles.diagram} data-theme="light" aria-label="同一助手从任务入口到回复，图标和名称保持一致。">
+            <div className={styles.detailRow}>
+                <span>任务入口</span>
+                <div className={styles.entryDetail}><AgentLabel /><span>一句话说明能做什么</span></div>
+            </div>
+            <div className={styles.detailRow}>
+                <span>回复开头</span>
+                <div className={styles.replyDetail}><AgentLabel /><div className={styles.lines} aria-hidden="true" /></div>
+            </div>
+        </figure>
+    );
+}
+
+function CreditDiagram() {
+    return (
+        <figure className={styles.diagram} data-theme="light" aria-label="按参与范围区分首页署名与助手署名">
+            <div className={styles.detailRow}>
+                <span>首页底部</span>
+                <div className={styles.footerDetail}><UnitLabels /></div>
+            </div>
+            <div className={styles.detailRow}>
+                <span>助手介绍</span>
+                <div className={styles.profileDetail}><AgentLabel /><span>团队全称 · 具体贡献</span></div>
+            </div>
+        </figure>
     );
 }
 
 const standards = [
     {
-        id: 'name', title: '左上角命名',
+        id: 'name', Diagram: NameDiagram, title: '左上角命名',
         rule: '端砚标识后只写应用能力，不并列第二个品牌。',
         details: [
             ['名称', '补全「我来端砚做____」，用能概括主要任务的短语命名。切换模式时，应用名称保持不变。'],
@@ -155,7 +230,7 @@ const standards = [
         ],
     },
     {
-        id: 'agent', title: 'Agent 展示',
+        id: 'agent', Diagram: AgentDiagram, title: 'Agent 展示',
         rule: '同一助手在任务入口和回复中使用相同的名称与图标。',
         details: [
             ['任务入口', '只有一个助手时，在输入框附近写出名称和一句用途说明。有多个助手时，先让用户选任务，再显示对应助手。'],
@@ -163,11 +238,11 @@ const standards = [
         ],
     },
     {
-        id: 'credits', title: '单位署名',
-        rule: '参与整个应用的单位在首页署名，参与单个助手的团队在助手介绍中署名。',
+        id: 'credits', Diagram: CreditDiagram, title: '单位署名',
+        rule: '按参与范围署名，区分应用的参与单位和助手的开发团队。',
         details: [
-            ['首页底部', '核对参与单位的全称、角色和顺序。标识保留原色和比例，分别链接至官网。'],
-            ['助手介绍', '写明团队全称、参与的助手和具体贡献。只有各方确认后，才使用「联合发布」。'],
+            ['首页底部', '核对参与单位的全称、角色和顺序。标识保留原色和比例，分别链接至官网。使用「联合发布」前，须经各方确认。'],
+            ['助手介绍', '仅参与某个助手的团队，在该助手介绍中写明团队全称和具体贡献。'],
         ],
     },
 ];
@@ -177,10 +252,10 @@ function Standards() {
         <section aria-labelledby="research-standards-title">
             <SectionHeading id="research-standards-title" title="应用规范" />
             <div className={styles.standards}>
-                {standards.map(({ id, title, rule, details }, index) => (
+                {standards.map(({ id, Diagram, title, rule, details }, index) => (
                     <section key={id} aria-labelledby={`research-${id}-title`}>
-                        <h3 id={`research-${id}-title`}><NumberMark value={index + 1} />{title}</h3>
                         <div>
+                            <h3 id={`research-${id}-title`}><NumberMark value={index + 1} />{title}</h3>
                             <strong>{rule}</strong>
                             <dl>
                                 {details.map(([term, text]) => (
@@ -188,6 +263,7 @@ function Standards() {
                                 ))}
                             </dl>
                         </div>
+                        <Diagram />
                     </section>
                 ))}
             </div>
