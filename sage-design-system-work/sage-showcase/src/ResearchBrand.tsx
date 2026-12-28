@@ -1,10 +1,11 @@
 import { type ReactNode, useEffect, useState } from 'react';
 import {
-    ArrowRightIcon, ArrowUpIcon, ArrowUpRightIcon, BotIcon, BoxIcon, Building2Icon, CheckIcon, ChevronDownIcon,
-    CircleHelpIcon, CopyIcon, HistoryIcon, InfoIcon, LandmarkIcon, MessageSquareIcon,
+    ArrowRightIcon, ArrowUpIcon, ArrowUpRightIcon, BotIcon, BoxIcon, Building2Icon, ChevronDownIcon,
+    CircleHelpIcon, HistoryIcon, InfoIcon, LandmarkIcon, MessageSquareIcon,
     MoonIcon, PanelLeftIcon, PaperclipIcon, PlusIcon, SlidersHorizontalIcon,
 } from '@inkstone/icons';
-import { PillTabs, Segmented, StatusButton, UIProviders } from '@inkstone/ui';
+import { PillTabs, Segmented, UIProviders } from '@inkstone/ui';
+import { ResearchBrandSkillButton } from './WithAIView';
 import BrandChapterNav from './BrandChapterNav';
 import { SectionHeading } from './view-shared';
 import documentStyles from './ip/ip.module.css';
@@ -62,28 +63,6 @@ const modeArt = [
 ];
 const lab = { name: '上海人工智能实验室', logo: 'shlab-logo.webp', url: 'https://www.shlab.org.cn/' };
 const beihang = { name: '北京航空航天大学', logo: 'beihang-logo.png', url: 'https://www.buaa.edu.cn/' };
-
-const template = `科研应用品牌信息
-1. 左上角
-我来端砚做____。横标后的应用能力名称（不超过 5 个字）为「_____」。
-2. Agent 身份（按任务或步骤填写）
-任务或步骤____，负责的 Agent 名称____，图标____，职责____。
-执行时在____展示当前 Agent，完成后在____标明结果由谁生成。
-如有模型，名称为____，在____步骤或结果中标注。
-3. 首页底部（按约定顺序逐一填写）
-单位全称____，参与角色____，标识文件____，官网链接____。
-只参与某个 Agent 的团队及贡献____，写在____的介绍中。`;
-
-function CopyTemplate() {
-    return (
-        <StatusButton
-            variant="secondary" size="sm" icon={<CopyIcon />} succeededIcon={<CheckIcon />}
-            label="复制填写模板" pendingLabel="正在复制" succeededLabel="已复制模板"
-            failedLabel="复制失败，重试" disableWhilePending resetAfterMs={2400}
-            onAction={() => navigator.clipboard.writeText(template)}
-        />
-    );
-}
 
 function NumberMark({ value }: { value: number }) {
     return <span className={styles.number} aria-hidden="true">{value}</span>;
@@ -164,7 +143,7 @@ function UnitLabels() {
 function Principles() {
     return (
         <section aria-labelledby="research-principles-title">
-            <SectionHeading id="research-principles-title" title="品牌原则" action={<CopyTemplate />} />
+            <SectionHeading id="research-principles-title" title="品牌原则" action={<ResearchBrandSkillButton />} />
             <figure className={styles.principles}>
                 <figcaption>
                     <ol className={styles.principleList}>

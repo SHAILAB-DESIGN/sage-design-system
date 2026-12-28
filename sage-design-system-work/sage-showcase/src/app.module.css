@@ -207,6 +207,12 @@
     margin-bottom: var(--spacing-24);
 }
 
+[aria-labelledby="research-principles-title"] > .sectionHeading {
+    align-items: center;
+    flex-flow: row wrap;
+    gap: var(--spacing-12);
+}
+
 .sectionHeading h2 {
     margin: 0;
     font-size: var(--font-size-xl);
