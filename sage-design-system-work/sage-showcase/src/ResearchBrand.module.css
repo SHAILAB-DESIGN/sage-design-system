@@ -616,14 +616,16 @@
     background: var(--card);
 }
 
-.footerDemo .credits { border: none; min-height: calc(var(--spacing-40) * 2); }
-.footerDemo .credits > div { gap: var(--spacing-24); }
-
-@container (max-width: 22rem) {
-    .footerDemo .credits > div { gap: var(--spacing-12); }
-    .footerDemo .credits img { height: min(7.5cqi, var(--spacing-24)); }
-    .footerDemo .credits a:first-of-type img { height: min(4.7cqi, var(--spacing-16)); }
+.footerDemo .credits {
+    --lab-height: min(5.1cqi, var(--spacing-24));
+    border: none;
+    min-height: calc(var(--spacing-48) * 2);
+    padding-inline: var(--spacing-8);
 }
+
+.footerDemo .credits > div { gap: min(4.5cqi, var(--spacing-24)); }
+.footerDemo .credits img { height: calc(var(--lab-height) * 1.5); }
+.footerDemo .credits a:first-of-type img { height: var(--lab-height); }
 
 @container (min-width: 42rem) {
     .byline { display: grid; grid-template-columns: 2fr 3fr; }
