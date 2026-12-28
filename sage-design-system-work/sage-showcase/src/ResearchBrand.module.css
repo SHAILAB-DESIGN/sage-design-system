@@ -261,22 +261,14 @@
 
 .agentExample + .agentExample { border-top: var(--dimension-border-width) solid var(--border); }
 .agentExample > svg { color: var(--muted-foreground); }
-.agentExample h3 { margin-bottom: var(--spacing-12); }
+.agentExample > div > h3 { margin-bottom: var(--spacing-12); }
 
-.analysisResult, .agentProfile {
+.agentProfile {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--spacing-12);
 }
 
-.analysisResult img {
-    width: calc(var(--spacing-32) * 2);
-    height: var(--spacing-32);
-    object-fit: cover;
-    border-radius: var(--radius-md);
-}
-
-.agentProfile { align-items: flex-start; }
 .agentProfile > :first-child {
     flex: none;
     width: var(--spacing-24);

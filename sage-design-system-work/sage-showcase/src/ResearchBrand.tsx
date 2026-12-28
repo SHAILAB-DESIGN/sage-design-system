@@ -318,13 +318,7 @@ function AgentExamples(choice: ModeChoice) {
             <SectionHeading id="research-agent-examples-title" title="Agent 身份示例" />
             <div className={styles.figure}>
                 <div className={styles.agentExample}>
-                    <div>
-                        <h3>空天方程 · 查看结果</h3>
-                        <div className={styles.analysisResult}>
-                            <img src={`${base}research/aero-wing.jpg`} alt="" />
-                            翼型绕流分析 · V1
-                        </div>
-                    </div>
+                    <h3>空天方程 · 查看结果</h3>
                     <ArrowRightIcon aria-hidden="true" />
                     <div className={styles.agentProfile}>
                         <BotIcon size={24} aria-hidden="true" />
