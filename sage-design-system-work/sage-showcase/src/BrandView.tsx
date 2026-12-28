@@ -8,6 +8,7 @@ import {
 import { Button, StatusButton } from '@inkstone/ui';
 import { SectionHeading } from './view-shared';
 import styles from './app.module.css';
+import ResearchBrand from './ResearchBrand';
 import BrandExtensions from './BrandExtensions';
 import BrandChapterNav from './BrandChapterNav';
 import documentStyles from './ip/ip.module.css';
@@ -170,6 +171,8 @@ export default function BrandView(): React.JSX.Element {
                         ))}
                     </div>
                 </section>
+
+                <ResearchBrand />
 
                 <section aria-labelledby="brand-logo-title">
                     <SectionHeading

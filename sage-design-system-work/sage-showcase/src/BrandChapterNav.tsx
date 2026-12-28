@@ -4,7 +4,7 @@ import styles from './ip/ip.module.css';
 import layout from './app.module.css';
 
 const chapterGroups = [
-    { label: '品牌基础', items: [['hero', '品牌概览'], ['naming', '命名体系']] },
+    { label: '品牌基础', items: [['hero', '品牌概览'], ['naming', '命名体系'], ['research', '科研应用']] },
     { label: '视觉规范', items: [['logo', '标识与安全范围'], ['type', '字体与排版'], ['color', '核心颜色'], ['misuse', '禁止用法']] },
     { label: '子品牌与联名', items: [['subbrand', '子品牌标识'], ['cobrand', '品牌联名规范'], ['generator', '联名标识生成']] },
     { label: '资源下载', items: [['download', '官方标识资源']] },

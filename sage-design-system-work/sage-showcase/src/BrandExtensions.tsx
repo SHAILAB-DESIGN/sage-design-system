@@ -198,6 +198,7 @@ export default function BrandExtensions() {
             <SectionHeading id="brand-subbrand-title" title="子品牌标识" description="用于书生·端砚推出的专属版本，例如化学版、数学版。" />
             <Callout className={styles.brandUsageGuide} title="同一产品页面只用一套品牌标识">
                 <div className={styles.brandUsageRules}>
+                    <p><strong>科研应用</strong>在端砚标识后单独标注能力名称，如「数学研究」。</p>
                     <p><strong>专属版本</strong>（如化学版、数学版）使用对应的子品牌标识。</p>
                     <p><strong>双方共同署名的合作页面</strong>使用联名标识，页面上不再另放子品牌标识。</p>
                     <p><strong>端砚通用页面</strong>使用主品牌标识。</p>
