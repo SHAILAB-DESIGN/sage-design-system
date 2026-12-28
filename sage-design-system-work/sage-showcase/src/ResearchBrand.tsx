@@ -181,7 +181,6 @@ function Principles() {
                             <p>应用参与单位与单个 Agent 的开发团队分别署名。</p>
                         </li>
                     </ol>
-                    <p className={styles.customScope}>首页视觉、任务布局、研究流程、专业工具和结果视图可按学科需要设计。</p>
                 </figcaption>
                 <div className={styles.preview} data-theme="light" role="group" aria-label="科研应用首页布局示意">
                     <AnnotatedRow number={1} title="左上角 · 平台与应用能力">

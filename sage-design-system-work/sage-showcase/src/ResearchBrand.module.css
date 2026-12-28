@@ -686,7 +686,7 @@
     color: var(--foreground);
 }
 
-.principleList p, .customScope {
+.principleList p {
     margin: var(--spacing-12) 0 0;
     line-height: var(--line-height-reading);
     color: var(--markdown-muted-foreground);
