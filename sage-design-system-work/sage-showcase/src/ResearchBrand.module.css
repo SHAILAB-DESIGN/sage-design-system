@@ -484,36 +484,47 @@
     margin: 0;
 }
 
-.principles figcaption {
+.principleList {
     display: grid;
-    gap: var(--spacing-8);
-    padding: var(--spacing-20) var(--spacing-24);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-16);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.principleList li {
+    padding: var(--spacing-20);
     background: var(--muted);
     border-radius: var(--radius-lg);
 }
 
-.principles figcaption p {
-    margin: 0;
+.principleList h3 {
     display: flex;
-    align-items: baseline;
-    gap: var(--spacing-16);
-    line-height: var(--line-height-reading);
-    color: var(--markdown-muted-foreground);
-}
-
-.principles figcaption p:first-child {
-    color: var(--foreground);
+    align-items: center;
+    gap: var(--spacing-8);
+    margin: 0;
     font-size: var(--font-size-lg);
     font-weight: var(--font-weight-semibold);
-}
-
-.principles figcaption strong {
-    flex: none;
-    font-size: var(--font-size-lg);
     color: var(--foreground);
 }
 
-.principles figcaption p:first-child strong { color: var(--status-info-foreground); }
+.principleList p, .customScope {
+    margin: var(--spacing-12) 0 0;
+    line-height: var(--line-height-reading);
+    color: var(--markdown-muted-foreground);
+    text-wrap: pretty;
+}
+
+@container (max-width: 48rem) {
+    .principleList { gap: var(--spacing-12); }
+    .principleList li { padding: var(--spacing-16); }
+}
+
+@container (max-width: 42rem) {
+    .principleList { grid-template-columns: 1fr; }
+    .principleList p { margin-top: var(--spacing-6); }
+}
 
 .diagram, .composer {
     color: var(--foreground);
@@ -729,9 +740,6 @@
 }
 
 @container (max-width: 34rem) {
-    .principles figcaption { padding: var(--spacing-16); gap: var(--spacing-12); }
-    .principles figcaption p { display: grid; gap: var(--spacing-4); }
-    .principles figcaption p:first-child { font-size: var(--font-size-md); }
     .workspace { padding-top: var(--spacing-16); }
     .visualArea { font-size: var(--font-size-md); }
     .target .units { gap: var(--spacing-12); font-size: var(--font-size-md); }

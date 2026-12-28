@@ -11,7 +11,7 @@ const brandGroups = [
 ] as const;
 
 const researchGroups = [
-    { label: '品牌原则', items: [['principles', '统一与自定义']] },
+    { label: '品牌原则', items: [['principles', '三项核心原则']] },
     { label: '应用规范', items: [['name', '左上角命名'], ['agent', 'Agent 展示'], ['credits', '单位署名']] },
     { label: '应用示例', items: [['labels', '命名对照'], ['chat', '任务入口示例'], ['byline', '署名示例'], ['overview', '首页总览']] },
 ] as const;

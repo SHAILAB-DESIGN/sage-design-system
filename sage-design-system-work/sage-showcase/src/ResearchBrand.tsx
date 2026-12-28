@@ -158,18 +158,31 @@ function Principles() {
             <SectionHeading id="research-principles-title" title="品牌原则" action={<CopyTemplate />} />
             <figure className={styles.principles}>
                 <figcaption>
-                    <p><strong>统一规范</strong>端砚标识后只写应用能力，入口和回复标明 Agent，页尾列出参与单位。</p>
-                    <p><strong>可自定义</strong>各团队可按学科需要设计首页主视觉、任务布局、研究流程、专业工具和结果视图。</p>
+                    <ol className={styles.principleList}>
+                        <li>
+                            <h3><NumberMark value={1} />应用以核心能力命名</h3>
+                            <p>书生·端砚标识右侧仅列应用能力名称，不并列其他品牌。</p>
+                        </li>
+                        <li>
+                            <h3><NumberMark value={2} />Agent 标识保持一致</h3>
+                            <p>同一 Agent 在任务入口与回复中应使用相同的名称和图标。</p>
+                        </li>
+                        <li>
+                            <h3><NumberMark value={3} />单位按参与范围署名</h3>
+                            <p>参与单位在首页底部署名。仅参与单个助手的团队在助手介绍中署名。</p>
+                        </li>
+                    </ol>
+                    <p className={styles.customScope}>各应用可根据学科特点，自主设计首页主视觉、任务布局、研究流程、专业工具和结果视图。</p>
                 </figcaption>
                 <div className={styles.preview} data-theme="light" role="group" aria-label="科研应用首页布局示意">
                     <AnnotatedRow number={1} title="左上角 · 平台与应用能力"
-                        note="保留书生·端砚标识，右侧用短语说明用途，不并列第二个品牌。">
+                        note="能力名称紧邻平台标识。切换任务模式时，应用名称保持不变。">
                         <Identity label="能力名称" />
                     </AnnotatedRow>
                     <div className={styles.workspace}>
                         <div className={styles.visualArea}><ImageIcon aria-hidden="true" />主视觉与任务区 · 可自定义</div>
                         <AnnotatedRow number={2} title="入口与回复 · Agent 身份"
-                            note="在输入框附近展示当前助手，回复时沿用它的名称和图标。">
+                            note="在输入框附近展示当前助手，在回复开头标明同一助手。">
                             <div className={styles.composer}>
                                 <AgentLabel />
                                 <span>输入研究任务</span>
@@ -178,7 +191,7 @@ function Principles() {
                         </AnnotatedRow>
                     </div>
                     <AnnotatedRow number={3} title="首页底部 · 参与单位"
-                        note="参与整个应用的单位在此署名。仅参与某个助手的团队在该助手介绍中署名。">
+                        note="单位标识按约定顺序排列，保留原色和比例，分别链接至官网。">
                         <UnitLabels />
                     </AnnotatedRow>
                 </div>

@@ -68,7 +68,7 @@ const VIEW_META: Record<ViewId, { title: string; description: string }> = {
     overview: { title: '设计系统概览', description: '让 Agent 使用真实端砚组件，构建可追踪、可复验的页面。' },
     brand: { title: '品牌标识规范', description: '统一命名、标识、字体与色彩，并直接获取官方原始品牌资产。' },
     ip: { title: 'IP 品牌规范', description: '认识书生形象，查阅产品与运营应用规则，获取对应素材。' },
-    research: { title: '科研应用', description: '适用于以书生·端砚为主品牌的科研应用。各应用共用一套品牌表达方式，保留各自的学科特色。' },
+    research: { title: '科研应用', description: '各科研应用以书生·端砚为主品牌，统一应用命名、Agent 标识和单位署名。' },
     components: { title: '组件与真实调用', description: '全部组件平等提供公开 Story 预览、状态切换与使用文档。' },
     tokens: { title: 'Token 映射', description: '只读查阅高级 Token 的颜色分组、字号与间距，并在真实组件页面中核对效果。' },
     'theme-config': { title: '主题配置', description: '使用主题预设、语义角色和场景预览创建本地实验主题。' },
