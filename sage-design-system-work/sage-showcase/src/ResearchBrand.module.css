@@ -42,6 +42,7 @@
 }
 
 .annotatedRow {
+    min-height: calc(var(--spacing-48) * 2);
     display: flex;
     width: 100%;
     align-items: center;
@@ -57,13 +58,6 @@
     gap: var(--spacing-8);
     text-align: left;
     color: var(--status-info-foreground);
-}
-
-.annotation p {
-    margin: var(--spacing-4) 0 0;
-    line-height: var(--line-height-body);
-    color: var(--markdown-muted-foreground);
-    text-wrap: pretty;
 }
 
 .target {
@@ -206,12 +200,6 @@
     padding-top: var(--spacing-40);
 }
 
-.pair {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--spacing-20);
-}
-
 .figure {
     margin: 0;
     background: var(--card);
@@ -242,7 +230,7 @@
     font-weight: var(--font-weight-semibold);
 }
 
-.figure p, .note {
+.figure p {
     margin: var(--spacing-8) 0 0;
     color: var(--markdown-muted-foreground);
     line-height: var(--line-height-reading);
@@ -262,24 +250,6 @@
     border-radius: var(--radius-md) var(--radius-md) var(--radius-md) var(--spacing-2);
     white-space: nowrap;
 }
-
-.lockups {
-    display: grid;
-    place-items: center;
-    padding: var(--spacing-24) var(--spacing-8);
-    border-bottom: var(--dimension-border-width) solid var(--border);
-    color: var(--foreground);
-    background: var(--background);
-}
-
-.note {
-    margin-top: var(--spacing-16);
-    padding: var(--spacing-16) var(--spacing-20);
-    background: var(--muted);
-    border-radius: var(--radius-lg);
-}
-
-.note strong { color: var(--foreground); }
 
 .agentExample {
     display: grid;
@@ -685,12 +655,8 @@
     .byline .footerDemo { border-left: var(--dimension-border-width) solid var(--border); }
 }
 
-@container (max-width: 42rem) {
-    .pair { grid-template-columns: minmax(0, 1fr); }
-}
-
 @media (max-width: 480px) {
-    .figure figcaption, .note {
+    .figure figcaption {
         padding: var(--spacing-16);
     }
     .document > section + section { padding-top: var(--spacing-24); }

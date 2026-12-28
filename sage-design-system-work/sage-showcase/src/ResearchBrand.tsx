@@ -170,35 +170,32 @@ function Principles() {
                     <ol className={styles.principleList}>
                         <li>
                             <h3><NumberMark value={1} />应用以核心能力命名</h3>
-                            <p>书生·端砚标识右侧仅列应用能力名称，不并列其他品牌。</p>
+                            <p>书生·端砚标识后只写应用能力，不并列其他品牌。</p>
                         </li>
                         <li>
                             <h3><NumberMark value={2} />明确当前 Agent 身份</h3>
-                            <p>让用户在执行任务和查看结果时，都能识别负责该任务的 Agent。</p>
+                            <p>让用户知道谁在执行任务、谁生成了结果。</p>
                         </li>
                         <li>
                             <h3><NumberMark value={3} />单位按参与范围署名</h3>
-                            <p>参与单位在首页底部署名。仅参与单个助手的团队在助手介绍中署名。</p>
+                            <p>应用参与单位与单个 Agent 的开发团队分别署名。</p>
                         </li>
                     </ol>
-                    <p className={styles.customScope}>各应用可根据学科特点，自主设计首页主视觉、任务布局、研究流程、专业工具和结果视图。</p>
+                    <p className={styles.customScope}>首页视觉、任务布局、研究流程、专业工具和结果视图可按学科需要设计。</p>
                 </figcaption>
                 <div className={styles.preview} data-theme="light" role="group" aria-label="科研应用首页布局示意">
-                    <AnnotatedRow number={1} title="左上角 · 平台与应用能力"
-                        note="能力名称紧邻平台标识。切换任务模式时，应用名称保持不变。">
+                    <AnnotatedRow number={1} title="左上角 · 平台与应用能力">
                         <Identity label="能力名称" />
                     </AnnotatedRow>
                     <div className={styles.workspace}>
-                        <AnnotatedRow number={2} title="任务进行中 · Agent 身份"
-                            note="在任务步骤旁标明当前 Agent，切换时同步更新名称和图标。">
+                        <AnnotatedRow number={2} title="任务进行中 · Agent 身份">
                             <div className={styles.taskStep}>
                                 <span>分析数据</span>
                                 <AgentLabel />
                             </div>
                         </AnnotatedRow>
                     </div>
-                    <AnnotatedRow number={3} title="首页底部 · 参与单位"
-                        note="单位标识按约定顺序排列，保留原色和比例，分别链接至官网。">
+                    <AnnotatedRow number={3} title="首页底部 · 参与单位">
                         <UnitLabels />
                     </AnnotatedRow>
                 </div>
@@ -252,26 +249,24 @@ function CreditDiagram() {
 const standards = [
     {
         id: 'name', Diagram: NameDiagram, title: '左上角命名',
-        rule: '端砚标识后只写应用能力，不并列第二个品牌。',
         details: [
-            ['名称', '补全「我来端砚做____」，用能概括主要任务的短语命名。切换模式时，应用名称保持不变。'],
-            ['排版', '使用官方横版标识，右侧单独放文字标签。空间不足时换用图形标，保留完整的能力名称。'],
+            ['名称', '用简短的词组概括主要任务。若沿用学科名称，须在首屏列出可选任务。切换模式时，应用名称保持不变。'],
+            ['排版', '常规宽度使用官方横标，窄屏可换用图形标。右侧的能力名称始终完整显示。'],
         ],
     },
     {
         id: 'agent', Diagram: AgentDiagram, title: 'Agent 展示',
-        rule: '用户应能看出当前由哪个 Agent 负责、它在做什么。',
         details: [
-            ['任务执行', '在工具栏、任务卡片或流程节点旁展示 Agent 名称和图标。若由其他 Agent 接手，随步骤更新标识。'],
-            ['结果归属', '结果旁保留原 Agent 的名称和图标，不随当前选择改变。模型名称和数据来源可单独标注。'],
+            ['任务执行', '在工具栏、任务卡片或流程节点展示 Agent 的名称、图标和职责。更换 Agent 时同步更新。'],
+            ['结果归属', '已有结果保留生成时的 Agent 名称和图标。模型与数据来源单独标注。'],
         ],
     },
     {
         id: 'credits', Diagram: CreditDiagram, title: '单位署名',
-        rule: '按参与范围署名，区分应用的参与单位和助手的开发团队。',
         details: [
-            ['首页底部', '核对参与单位的全称、角色和顺序。并排的单位名称或标识用浅灰色竖线分隔。标识保留原色和比例，分别链接至官网。使用「联合发布」前，须经各方确认。'],
-            ['助手介绍', '仅参与某个助手的团队，在该助手介绍中写明团队全称和具体贡献。'],
+            ['首页底部', '按约定顺序列出应用参与单位。使用「联合发布」前，须经各方确认。'],
+            ['标识排版', '单位名称或标识之间用浅灰色竖线分隔。标识保留原色和比例，分别链接至官网。'],
+            ['助手介绍', '仅参与单个 Agent 的团队在其介绍中注明全称和贡献。'],
         ],
     },
 ];
@@ -281,11 +276,10 @@ function Standards() {
         <section aria-labelledby="research-standards-title">
             <SectionHeading id="research-standards-title" title="应用规范" />
             <div className={styles.standards}>
-                {standards.map(({ id, Diagram, title, rule, details }, index) => (
+                {standards.map(({ id, Diagram, title, details }, index) => (
                     <section key={id} aria-labelledby={`research-${id}-title`}>
                         <div>
                             <h3 id={`research-${id}-title`}><NumberMark value={index + 1} />{title}</h3>
-                            <strong>{rule}</strong>
                             <dl>
                                 {details.map(([term, text]) => (
                                     <div key={term}><dt>{term}</dt><dd>{text}</dd></div>
@@ -296,32 +290,6 @@ function Standards() {
                     </section>
                 ))}
             </div>
-        </section>
-    );
-}
-
-function NamingExamples() {
-    return (
-        <section aria-labelledby="research-labels-title">
-            <SectionHeading id="research-labels-title" title="命名对照"
-                description="两款应用都把端砚标识放在侧栏左上角。看标识右侧的短标签，再看首页如何补充具体用途。" />
-            <div className={styles.pair}>
-                <figure className={styles.figure}>
-                    <div className={styles.lockups} data-theme="light"><ProductLabel math={false} /></div>
-                    <figcaption>
-                        <h3>空天方程 · 点明研究对象</h3>
-                        <p>左上角写「空天方程」。首页标题从翼型升力切入，标题下再介绍方程求解基础模型 OmniArch。</p>
-                    </figcaption>
-                </figure>
-                <figure className={styles.figure}>
-                    <div className={styles.lockups} data-theme="light"><ProductLabel math /></div>
-                    <figcaption>
-                        <h3>数学 · 用任务补充学科名称</h3>
-                        <p>左上角保留「数学」，具体任务由「综合科研」「协同证明」「全自动证明」三个入口说明。切换模式时，左上角不变。</p>
-                    </figcaption>
-                </figure>
-            </div>
-            <p className={styles.note}><strong>新应用如何取名？</strong> 优先写出用户能完成的任务。若沿用学科简称，应在首屏明确可选任务。模型名和助手名各自放在对应的使用位置。</p>
         </section>
     );
 }
@@ -347,8 +315,7 @@ function AgentExamples(choice: ModeChoice) {
     const mode = modes[choice.mode];
     return (
         <section aria-labelledby="research-agent-examples-title">
-            <SectionHeading id="research-agent-examples-title" title="Agent 身份示例"
-                description="在任务和结果旁展示 Agent 的名称、图标和职责。切换下方的数学研究模式，查看对应的 Agent。" />
+            <SectionHeading id="research-agent-examples-title" title="Agent 身份示例" />
             <div className={styles.figure}>
                 <div className={styles.agentExample}>
                     <div>
@@ -387,7 +354,7 @@ function CreditExample() {
             <figure className={`${styles.figure} ${styles.byline}`}>
                 <figcaption>
                     <h3>空天方程 · 合作机构</h3>
-                    <p>首页底部依次展示上海人工智能实验室和北京航空航天大学。两个标识保留原色和比例，分别链接至官网。</p>
+                    <p>上海人工智能实验室、北京航空航天大学</p>
                 </figcaption>
                 <div className={styles.footerDemo} data-theme="light"><Credits /></div>
             </figure>
@@ -395,15 +362,15 @@ function CreditExample() {
     );
 }
 
-function AnnotatedRow({ number, title, note, children }: {
-    number: number; title: string; note: string; children: ReactNode;
+function AnnotatedRow({ number, title, children }: {
+    number: number; title: string; children: ReactNode;
 }) {
     return (
         <div className={styles.annotatedRow}>
             <div className={styles.target}>{children}</div>
             <div className={styles.annotation}>
                 <NumberMark value={number} />
-                <div><strong>{title}</strong><p>{note}</p></div>
+                <strong>{title}</strong>
             </div>
         </div>
     );
@@ -505,7 +472,6 @@ export default function ResearchBrand() {
             <article className={`${layout.viewStack} ${styles.document}`}>
                 <Principles />
                 <Standards />
-                <NamingExamples />
                 <AgentExamples {...choice} />
                 <CreditExample />
                 <Overview {...choice} />
