@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect, useState } from 'react';
 import {
-    ArrowUpIcon, ArrowUpRightIcon, BotIcon, BoxIcon, Building2Icon, CheckIcon, ChevronDownIcon,
+    ArrowRightIcon, ArrowUpIcon, ArrowUpRightIcon, BotIcon, BoxIcon, Building2Icon, CheckIcon, ChevronDownIcon,
     CircleHelpIcon, CopyIcon, HistoryIcon, ImageIcon, InfoIcon, LandmarkIcon, MessageSquareIcon,
     MoonIcon, PanelLeftIcon, PaperclipIcon, PlusIcon, SlidersHorizontalIcon,
 } from '@inkstone/icons';
@@ -19,7 +19,7 @@ const examples = [
 const omni = { name: 'OmniArch', task: '面向空天工程的复杂方程智能求解', logo: 'omniarch-mark.png' };
 const modes = [
     {
-        label: '综合科研', name: '非常数学', logo: 'verymath-logo.png', task: '上传论文、数据或描述科研与计算任务',
+        label: '综合科研', role: '分析论文与数据，辅助推导和计算', name: '非常数学', logo: 'verymath-logo.png', task: '上传论文、数据或描述科研与计算任务',
         cases: [
             ['反例构造', '三块 ADMM 最小周期 66 收敛性反例构造'],
             ['Lean 形式化', '可求和误差下的能量收敛定理 Lean 4 证明'],
@@ -27,7 +27,7 @@ const modes = [
         ],
     },
     {
-        label: '协同证明', name: '书生·数衍', logo: 'coforest-logo.png', task: '拆解复杂命题，人机协同推进证明',
+        label: '协同证明', role: '拆解命题，与用户协同证明', name: '书生·数衍', logo: 'coforest-logo.png', task: '拆解复杂命题，人机协同推进证明',
         cases: [
             ['可行性证明', '有限盒中的投影：判定可行性'],
             ['不等式与刚性', '八点数组：计算与等号结构'],
@@ -35,7 +35,7 @@ const modes = [
         ],
     },
     {
-        label: '全自动证明', name: '书生·灵验', logo: 'sageturing-logo.png', task: '提交命题与已有论证',
+        label: '全自动证明', role: '根据命题与已有论证自动推演证明', name: '书生·灵验', logo: 'sageturing-logo.png', task: '提交命题与已有论证',
         cases: [
             ['微分几何', '双曲空间极小子流形的 Ricci 曲率'],
             ['微分几何', '爱因斯坦张量的散度与二维恒零性'],
@@ -66,8 +66,9 @@ const beihang = { name: '北京航空航天大学', logo: 'beihang-logo.png', ur
 const template = `科研应用品牌信息
 1. 左上角
 我来端砚做____。横标后的能力名称为「____」。
-2. 任务入口与回复（每个模式填写一行）
-任务模式____，Agent 对外名称____，图标____，能帮用户____。
+2. Agent 身份（按任务或步骤填写）
+任务或步骤____，负责的 Agent 名称____，图标____，职责____。
+执行时在____展示当前 Agent，完成后在____标明结果由谁生成。
 如有模型，名称为____，在____步骤或结果中标注。
 3. 首页底部（按约定顺序逐一填写）
 单位全称____，参与角色____，标识文件____，官网链接____。
@@ -139,13 +140,11 @@ type ModeChoice = { mode: number; onMode: (index: number) => void; compact: bool
 
 function ModePicker({ mode, onMode, compact }: ModeChoice) {
     return (
-        <UIProviders themeId="light">
-            <Segmented
-                aria-label="选择数学研究模式" shape="round" size={compact ? 'sm' : 'md'}
-                value={mode} options={modes.map(({ label }, value) => ({ label, value }))}
-                onChange={onMode}
-            />
-        </UIProviders>
+        <Segmented
+            aria-label="选择数学研究模式" shape="round" size={compact ? 'sm' : 'md'}
+            value={mode} options={modes.map(({ label }, value) => ({ label, value }))}
+            onChange={onMode}
+        />
     );
 }
 
@@ -174,8 +173,8 @@ function Principles() {
                             <p>书生·端砚标识右侧仅列应用能力名称，不并列其他品牌。</p>
                         </li>
                         <li>
-                            <h3><NumberMark value={2} />Agent 标识保持一致</h3>
-                            <p>同一 Agent 在任务入口与回复中应使用相同的名称和图标。</p>
+                            <h3><NumberMark value={2} />明确当前 Agent 身份</h3>
+                            <p>让用户在执行任务和查看结果时，都能识别负责该任务的 Agent。</p>
                         </li>
                         <li>
                             <h3><NumberMark value={3} />单位按参与范围署名</h3>
@@ -190,13 +189,12 @@ function Principles() {
                         <Identity label="能力名称" />
                     </AnnotatedRow>
                     <div className={styles.workspace}>
-                        <div className={styles.visualArea}><ImageIcon aria-hidden="true" />主视觉与任务区 · 可自定义</div>
-                        <AnnotatedRow number={2} title="入口与回复 · Agent 身份"
-                            note="在输入框附近展示当前助手，在回复开头标明同一助手。">
-                            <div className={styles.composer}>
+                        <div className={styles.visualArea}><ImageIcon aria-hidden="true" />主视觉与工作区 · 可自定义</div>
+                        <AnnotatedRow number={2} title="任务进行中 · Agent 身份"
+                            note="在任务步骤旁标明当前 Agent，切换时同步更新名称和图标。">
+                            <div className={styles.taskStep}>
+                                <span>分析数据</span>
                                 <AgentLabel />
-                                <span>输入研究任务</span>
-                                <ArrowUpIcon aria-hidden="true" />
                             </div>
                         </AnnotatedRow>
                     </div>
@@ -224,14 +222,14 @@ function NameDiagram() {
 
 function AgentDiagram() {
     return (
-        <figure className={styles.diagram} data-theme="light" aria-label="同一助手从任务入口到回复，图标和名称保持一致。">
+        <figure className={styles.diagram} data-theme="light" aria-label="任务执行时标明当前 Agent，结果保留生成它的 Agent 的名称和图标。">
             <div className={styles.detailRow}>
-                <span>任务入口</span>
-                <div className={styles.entryDetail}><AgentLabel /><span>一句话说明能做什么</span></div>
+                <span>任务执行</span>
+                <div><AgentLabel /><span>正在分析数据…</span></div>
             </div>
             <div className={styles.detailRow}>
-                <span>回复开头</span>
-                <div className={styles.replyDetail}><AgentLabel /><div className={styles.lines} aria-hidden="true" /></div>
+                <span>分析结果</span>
+                <div><AgentLabel /><div className={styles.lines} aria-hidden="true" /></div>
             </div>
         </figure>
     );
@@ -263,10 +261,10 @@ const standards = [
     },
     {
         id: 'agent', Diagram: AgentDiagram, title: 'Agent 展示',
-        rule: '同一助手在任务入口和回复中使用相同的名称与图标。',
+        rule: '用户应能看出当前由哪个 Agent 负责、它在做什么。',
         details: [
-            ['任务入口', '只有一个助手时，在输入框附近写出名称和一句用途说明。有多个助手时，先让用户选任务，再显示对应助手。'],
-            ['回复与结果', '回复开头标明助手。模型名放在对应步骤或结果旁，已有数据注明来源。'],
+            ['任务执行', '在工具栏、任务卡片或流程节点旁展示 Agent 名称和图标。若由其他 Agent 接手，随步骤更新标识。'],
+            ['结果归属', '结果旁保留原 Agent 的名称和图标，不随当前选择改变。模型名称和数据来源可单独标注。'],
         ],
     },
     {
@@ -329,7 +327,7 @@ function NamingExamples() {
     );
 }
 
-function PromptBox({ math, full = false }: { math: boolean; full?: boolean }) {
+function PromptBox({ math }: { math: boolean }) {
     return (
         <div className={styles.prompt}>
             <span>{math ? '描述一个数学问题、猜想，或者直接粘贴一段论文片段……' : '输入工况或提问，例如「用 #001 算攻角 5 度、雷诺数 300 万」'}</span>
@@ -337,7 +335,7 @@ function PromptBox({ math, full = false }: { math: boolean; full?: boolean }) {
                 {math ? <PaperclipIcon aria-hidden="true" /> : <span><SlidersHorizontalIcon aria-hidden="true" />工况调节</span>}
                 <span>
                     {math && <BoxIcon aria-hidden="true" />}
-                    {full && !math && <img src={`${base}research/intern.svg`} width="16" height="16" alt="" />}
+                    {!math && <img src={`${base}research/intern.svg`} width="16" height="16" alt="" />}
                     <span>{math ? '默认' : 'Sage-S2.1-Flash'}</span><ChevronDownIcon aria-hidden="true" />
                 </span>
                 <ArrowUpIcon aria-hidden="true" />
@@ -346,34 +344,38 @@ function PromptBox({ math, full = false }: { math: boolean; full?: boolean }) {
     );
 }
 
-function EntryExamples(choice: ModeChoice) {
+function AgentExamples(choice: ModeChoice) {
+    const mode = modes[choice.mode];
     return (
-        <section aria-labelledby="research-chat-title">
-            <SectionHeading id="research-chat-title" title="任务入口示例"
-                description="输入框上方展示的名称有不同含义。空天方程介绍专用模型，数学展示当前模式对应的助手。" />
-            <div className={styles.pair}>
-                <figure className={styles.figure}>
-                    <figcaption>
-                        <h3>空天方程 · 专用模型</h3>
-                        <p>OmniArch 是方程求解基础模型。输入框右下角的 Sage-S2.1-Flash 是模型选择器当前显示的选项。</p>
-                    </figcaption>
-                    <div className={styles.entry} data-theme="light">
-                        <strong>从压力分布，读懂翼型升力</strong>
-                        <Capability item={omni} />
-                        <PromptBox math={false} />
+        <section aria-labelledby="research-agent-examples-title">
+            <SectionHeading id="research-agent-examples-title" title="Agent 身份示例"
+                description="在任务和结果旁展示 Agent 的名称、图标和职责。切换下方的数学研究模式，查看对应的 Agent。" />
+            <div className={styles.figure}>
+                <div className={styles.agentExample}>
+                    <div>
+                        <h3>空天方程 · 查看结果</h3>
+                        <div className={styles.analysisResult}>
+                            <img src={`${base}research/aero-wing.jpg`} alt="" />
+                            翼型绕流分析 · V1
+                        </div>
                     </div>
-                </figure>
-                <figure className={styles.figure}>
-                    <figcaption>
-                        <h3>数学 · 按任务选择助手</h3>
-                        <p>切换研究模式，观察下方的助手名称、图标和任务说明。输入框内的「默认」指底座模型选项。</p>
-                    </figcaption>
-                    <div className={styles.entry} data-theme="light">
+                    <ArrowRightIcon aria-hidden="true" />
+                    <div className={styles.agentProfile}>
+                        <BotIcon size={24} aria-hidden="true" />
+                        <div><strong>OmniArch 气动助手</strong><p>解读翼型压力分布与升力变化</p></div>
+                    </div>
+                </div>
+                <div className={styles.agentExample}>
+                    <div>
+                        <h3>数学 · 切换研究模式</h3>
                         <ModePicker {...choice} />
-                        <Capability item={modes[choice.mode]} />
-                        <PromptBox math />
                     </div>
-                </figure>
+                    <ArrowRightIcon aria-hidden="true" />
+                    <div className={styles.agentProfile} aria-live="polite" aria-atomic="true">
+                        <img data-theme="light" src={`${base}research/${mode.logo}`} alt="" />
+                        <div><strong>{mode.name}</strong><p>{mode.role}</p></div>
+                    </div>
+                </div>
             </div>
         </section>
     );
@@ -421,7 +423,7 @@ function AeroHome() {
                     <Capability item={omni} />
                 </div>
                 <div className={styles.start}>
-                    <PromptBox math={false} full />
+                    <PromptBox math={false} />
                     <div className={styles.suggestions} role="group" aria-label="推荐问题">
                         {suggestions.map(({ question }) => (
                             <span key={question}>{question}<ArrowUpRightIcon size={14} aria-hidden="true" /></span>
@@ -474,7 +476,7 @@ function Overview(choice: ModeChoice) {
                         <div className={styles.home}>
                             <pre className={styles.mathArt} aria-hidden="true">{modeArt[choice.mode]}</pre>
                             <strong>从一个问题开始今天的推演</strong>
-                            <ModePicker {...choice} />
+                            <UIProviders themeId="light"><ModePicker {...choice} /></UIProviders>
                             <Capability item={mode} />
                             <PromptBox math />
                             <ul className={styles.mathCases}>
@@ -505,7 +507,7 @@ export default function ResearchBrand() {
                 <Principles />
                 <Standards />
                 <NamingExamples />
-                <EntryExamples {...choice} />
+                <AgentExamples {...choice} />
                 <CreditExample />
                 <Overview {...choice} />
             </article>
