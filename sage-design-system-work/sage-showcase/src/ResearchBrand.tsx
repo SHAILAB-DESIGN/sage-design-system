@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { ArrowUpIcon, BotIcon, Building2Icon, CheckIcon, CopyIcon, ImageIcon, LandmarkIcon, XIcon } from '@inkstone/icons';
-import { Checkbox, PillTabs, Segmented, StatusButton, UIProviders } from '@inkstone/ui';
+import { PillTabs, Segmented, StatusButton, UIProviders } from '@inkstone/ui';
 import BrandChapterNav from './BrandChapterNav';
 import { SectionHeading } from './view-shared';
 import documentStyles from './ip/ip.module.css';
@@ -39,13 +39,6 @@ type Agent = typeof aeroAgent & { logo?: string };
 const lab = { name: '上海人工智能实验室', logo: 'shlab-logo.webp', url: 'https://www.shlab.org.cn/' };
 const beihang = { name: '北京航空航天大学', logo: 'beihang-logo.png', url: 'https://www.buaa.edu.cn/' };
 
-const checks = [
-    '遮住首页大标题，只看端砚标识后的文字，也能说出这个应用的用途。',
-    '如果有多个助手，切换任务时左上角的应用名称不变，助手名称和说明同步更新。',
-    '对照一次任务的入口和回复，确认同一助手的名称与图标一致，模型标注与实际调用相符。',
-    '核对首页单位的顺序和官网链接。只参与某个助手的团队，已在该助手介绍中署名。',
-];
-
 const template = `科研应用品牌信息
 1. 左上角
 我来端砚做____。横标后的能力名称为「____」。
@@ -54,10 +47,7 @@ const template = `科研应用品牌信息
 如有模型，名称为____，在____步骤或结果中标注。
 3. 首页底部（按约定顺序逐一填写）
 单位全称____，参与角色____，标识文件____，官网链接____。
-只参与某个 Agent 的团队及贡献____，写在____的介绍中。
-
-上线前检查
-${checks.map(item => `- [ ] ${item}`).join('\n')}`;
+只参与某个 Agent 的团队及贡献____，写在____的介绍中。`;
 
 function CopyTemplate() {
     return (
@@ -87,10 +77,9 @@ function Identity({ label, annotated = false, variant = 'auto' }: { label: strin
     );
 }
 
-function Credits({ math, annotated = false }: { math: boolean; annotated?: boolean }) {
+function Credits({ math }: { math: boolean }) {
     return (
         <div className={styles.credits} data-theme="light">
-            {annotated && <NumberMark value={3} />}
             <div>
                 {math && <span>发布单位</span>}
                 {(math ? [lab] : [lab, beihang]).map(item => (
@@ -103,10 +92,9 @@ function Credits({ math, annotated = false }: { math: boolean; annotated?: boole
     );
 }
 
-function AgentName({ agent, annotated = false }: { agent: Agent; annotated?: boolean }) {
+function AgentName({ agent }: { agent: Agent }) {
     return (
         <div className={styles.agentName}>
-            {annotated && <NumberMark value={2} />}
             {agent.logo ? <img src={`${base}research/${agent.logo}-logo.png`} alt="" /> : <BotIcon aria-hidden="true" />}
             <strong>{agent.name}</strong>
         </div>
@@ -271,56 +259,6 @@ function Standards() {
     );
 }
 
-function Overview(choice: ModeChoice) {
-    const [example, setExample] = useState('aero');
-    const math = example === 'math';
-    const agent = math ? modes[choice.mode] : aeroAgent;
-    const capability = math ? '数学研究' : '空天方程求解';
-    return (
-        <section aria-label="科研应用品牌示例">
-            <SectionHeading id="research-overview-title" title="应用示例"
-                description="切换航天和数学首页，对照编号查看应用名称、助手身份和单位署名在界面中的位置。" />
-            <div className={`${layout.brandExtensionPanel} ${styles.panel}`}>
-                <div className={styles.toolbar}>
-                    <PillTabs aria-label="科研应用示例" value={example} onValueChange={setExample} items={examples} />
-                </div>
-                <div className={styles.guide}>
-                    <div className={styles.preview} data-theme="light" role="group" aria-label={`${capability}首页示例`}>
-                        <Identity label={capability} annotated />
-                        <div className={styles.hero}>
-                            {!math && <img className={styles.aircraft} src={`${base}research/ink-crm.svg`} alt="" />}
-                            <strong>{math ? '与 AI 一起探索数学' : '空天工程复杂方程智能求解'}</strong>
-                            {math && <ModePicker {...choice} />}
-                            <div className={styles.agent} aria-live="polite">
-                                <AgentName agent={agent} annotated />
-                                <span>{agent.task}</span>
-                            </div>
-                        </div>
-                        <Credits math={math} annotated />
-                    </div>
-                    <ol className={styles.rules}>
-                        <li><NumberMark value={1} /><div>
-                            <h3>在这里能做什么？</h3>
-                            <p>{math ? '「数学研究」涵盖研读、计算和证明。切换研究模式，左上角的名称不变。'
-                                : '端砚标识后写「空天方程求解」。即使没听过智算天璇，用户也能看懂用途。'}</p>
-                        </div></li>
-                        <li><NumberMark value={2} /><div>
-                            <h3>哪个助手来回答？</h3>
-                            <p>{math ? `选中「${modes[choice.mode].label}」，入口和回复都显示「${agent.name}」。试试切换模式。`
-                                : '任务入口显示「OmniArch 气动助手」，再用一句话举例说明它能做什么。'}</p>
-                        </div></li>
-                        <li><NumberMark value={3} /><div>
-                            <h3>哪些单位参与了应用？</h3>
-                            <p>{math ? '首页标明发布单位。只参与 VeryMath 的团队，在 VeryMath 的介绍里署名。'
-                                : '上海人工智能实验室和北京航空航天大学在首页底部并列署名。点击标识可访问各自官网。'}</p>
-                        </div></li>
-                    </ol>
-                </div>
-            </div>
-        </section>
-    );
-}
-
 function NamingExamples() {
     return (
         <section aria-labelledby="research-labels-title">
@@ -390,58 +328,74 @@ function ConversationExamples(choice: ModeChoice) {
     );
 }
 
-function CreditExamples() {
+function CreditExample() {
     return (
         <section aria-labelledby="research-byline-title">
-            <SectionHeading id="research-byline-title" title="署名示例"
-                description="航天首页并列展示两家单位。数学首页列出发布单位，VeryMath 的介绍单独说明团队贡献。" />
-            <div className={styles.pair}>
-                <figure className={styles.figure}>
-                    <figcaption>
-                        <h3>航天 · 两家单位在首页并列</h3>
-                        <p>首页底部依次放上海人工智能实验室和北京航空航天大学的标识，保留原色和比例，按视觉大小对齐。</p>
-                    </figcaption>
-                    <div className={styles.footerDemo} data-theme="light">
-                        <div className={styles.about}>
-                            <strong>关于项目</strong>
-                            <p>本应用面向空天工程中的复杂方程求解，支持比较不同工况下的气动表现。</p>
-                        </div>
-                        <Credits math={false} />
+            <SectionHeading id="research-byline-title" title="署名示例" />
+            <figure className={`${styles.figure} ${styles.byline}`}>
+                <figcaption>
+                    <h3>航天 · 两家单位在首页并列</h3>
+                    <p>首页底部依次放上海人工智能实验室和北京航空航天大学的标识，保留原色和比例，按视觉大小对齐。</p>
+                </figcaption>
+                <div className={styles.footerDemo} data-theme="light">
+                    <div className={styles.about}>
+                        <strong>关于项目</strong>
+                        <p>本应用面向空天工程中的复杂方程求解，支持比较不同工况下的气动表现。</p>
                     </div>
-                </figure>
-                <figure className={styles.figure}>
-                    <figcaption>
-                        <h3>数学 · 应用与助手分别署名</h3>
-                        <p>上海人工智能实验室是应用发布单位。参与 VeryMath 的团队在助手介绍中署名。</p>
-                    </figcaption>
-                    <div className={styles.footerDemo} data-theme="light">
-                        <div className={styles.about}>
-                            <AgentName agent={modes[0]} />
-                            <p>华东师范大学数学科学学院、数学与工程应用教育部重点实验室参与打造了 VeryMath。</p>
-                        </div>
-                        <Credits math />
-                    </div>
-                </figure>
-            </div>
+                    <Credits math={false} />
+                </div>
+            </figure>
         </section>
     );
 }
 
-function Review() {
-    const [done, setDone] = useState<boolean[]>(() => checks.map(() => false));
+function AnnotatedRow({ number, title, note, children }: {
+    number: number; title: string; note: string; children: ReactNode;
+}) {
     return (
-        <section aria-labelledby="research-check-title">
-            <SectionHeading id="research-check-title" title="上线前检查"
-                description="准备一张包含页尾的首页截图和一条实际回复，逐项核对。填写模板可直接粘贴到项目文档。"
-                action={<CopyTemplate />} />
-            <div className={styles.review}>
-                {checks.map((text, index) => (
-                    <Checkbox key={text} checked={done[index]} onChange={event => {
-                        const checked = event.target.checked;
-                        setDone(previous => previous.map((value, i) => i === index ? checked : value));
-                    }}>{text}</Checkbox>
-                ))}
-                <span role="status">本次已核对 {done.filter(Boolean).length} / {checks.length} 项</span>
+        <div className={styles.annotatedRow}>
+            <div className={styles.target}>{children}</div>
+            <div className={styles.annotation}>
+                <NumberMark value={number} />
+                <div><strong>{title}</strong><p>{note}</p></div>
+            </div>
+        </div>
+    );
+}
+
+function Overview(choice: ModeChoice) {
+    const [example, setExample] = useState('aero');
+    const math = example === 'math';
+    const agent = math ? modes[choice.mode] : aeroAgent;
+    const capability = math ? '数学研究' : '空天方程求解';
+    return (
+        <section aria-label="科研应用品牌示例">
+            <SectionHeading id="research-overview-title" title="应用示例"
+                description="切换航天和数学首页，查看平台标识、助手身份和单位署名在界面中的位置。" />
+            <div className={styles.toolbar}>
+                <PillTabs aria-label="科研应用示例" value={example} onValueChange={setExample} items={examples} />
+            </div>
+            <div className={styles.preview} data-theme="light" role="group" aria-label={`${capability}首页示例`}>
+                <AnnotatedRow number={1} title="平台与应用能力"
+                    note={math ? '切换研究模式时，「数学研究」保持不变。' : '端砚标识后写「空天方程求解」，点明应用用途。'}>
+                    <Identity label={capability} />
+                </AnnotatedRow>
+                <div className={styles.hero}>
+                    {!math && <img className={styles.aircraft} src={`${base}research/ink-crm.svg`} alt="飞机与气流示意" />}
+                    <strong>{math ? '与 AI 一起探索数学' : '空天工程复杂方程智能求解'}</strong>
+                    {math && <ModePicker {...choice} />}
+                    <AnnotatedRow number={2} title="Agent 身份"
+                        note={math ? `当前由 ${agent.name} 负责「${modes[choice.mode].label}」。` : '直接展示气动助手，用一句话说明它能做什么。'}>
+                        <div className={styles.agent} aria-live="polite">
+                            <AgentName agent={agent} />
+                            <span>{agent.task}</span>
+                        </div>
+                    </AnnotatedRow>
+                </div>
+                <AnnotatedRow number={3} title="单位署名"
+                    note={math ? '首页底部标明发布单位上海人工智能实验室。' : '两家单位的标识并列展示，分别链接到各自官网。'}>
+                    <Credits math={math} />
+                </AnnotatedRow>
             </div>
         </section>
     );
@@ -463,11 +417,10 @@ export default function ResearchBrand() {
             <article className={`${layout.viewStack} ${styles.document}`}>
                 <Principles />
                 <Standards />
-                <Review />
-                <Overview {...choice} />
                 <NamingExamples />
                 <ConversationExamples {...choice} />
-                <CreditExamples />
+                <CreditExample />
+                <Overview {...choice} />
             </article>
         </div>
     );

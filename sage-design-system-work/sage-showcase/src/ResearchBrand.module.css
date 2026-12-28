@@ -1,29 +1,11 @@
-.panel {
-    container-type: inline-size;
-    font-size: var(--font-size-md);
-    line-height: var(--line-height-body);
-}
-
 .toolbar {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: var(--spacing-12);
-    margin-bottom: var(--spacing-20);
-}
-
-.guide {
-    display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-    align-items: stretch;
-    gap: var(--spacing-32);
+    margin-bottom: var(--spacing-16);
 }
 
 /* Keep the approved full-color marks on a light canvas in both site themes. */
 .preview {
     display: grid;
-    grid-template-rows: auto 1fr auto;
     container-type: inline-size;
     min-width: 0;
     background: var(--card);
@@ -38,11 +20,8 @@
     align-items: center;
 }
 
-.identity, .credits {
-    padding-inline: var(--spacing-16);
-}
-
 .identity {
+    padding-inline: var(--spacing-16);
     border-bottom: var(--dimension-border-width) solid var(--separator);
 }
 
@@ -71,26 +50,87 @@
 }
 
 .hero {
-    padding: var(--spacing-24) var(--spacing-12);
-    min-height: calc(var(--spacing-48) * 5 + var(--spacing-8));
-    gap: var(--spacing-16);
+    padding-block: var(--spacing-32);
+    min-height: calc(var(--spacing-48) * 8);
+    gap: var(--spacing-20);
     background: var(--background);
+    border-block: var(--dimension-border-width) solid var(--separator);
 }
 
 .aircraft {
     display: block;
-    width: min(100%, calc(var(--spacing-48) * 6));
+    width: min(90%, calc(var(--spacing-48) * 10));
 }
 
 .hero > strong {
     font-family: var(--font-serif);
-    font-size: var(--font-size-title);
+    font-size: var(--font-size-display);
     line-height: var(--line-height-heading);
 }
 
 .agent {
-    gap: var(--spacing-4);
+    gap: var(--spacing-8);
+    font-size: var(--font-size-lg);
 }
+
+.agent .agentName { font-size: var(--font-size-xl); }
+
+.annotatedRow {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: var(--spacing-12);
+    padding: var(--spacing-16) var(--spacing-24);
+    box-sizing: border-box;
+}
+
+.annotation {
+    flex: 0 0 26%;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-8);
+    text-align: left;
+    color: var(--status-info-foreground);
+}
+
+.annotation p {
+    margin: var(--spacing-4) 0 0;
+    line-height: var(--line-height-body);
+    color: var(--markdown-muted-foreground);
+    text-wrap: pretty;
+}
+
+.target {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--spacing-12);
+}
+
+/* The leader grows from the actual label, so it follows mode and logo changes. */
+.target::after {
+    content: '';
+    flex: 1;
+    min-width: var(--spacing-24);
+    height: var(--dimension-border-width);
+    background: var(--status-info-border);
+}
+
+.annotatedRow:not(:first-child) > .target::before {
+    content: '';
+    flex: 1 1 26cqi;
+}
+
+.target > * { flex: none; }
+.target .identity, .target .credits {
+    border: none;
+    padding: 0;
+}
+
+.target .identity img { width: calc(var(--spacing-48) * 4); }
+.target .identity strong { font-size: var(--font-size-lg); padding: var(--spacing-4) var(--spacing-8); }
+.target .credits img { height: var(--spacing-32); }
+.target .credits a:first-of-type img { height: var(--spacing-20); }
 
 .agentName {
     gap: var(--spacing-8);
@@ -107,7 +147,7 @@
 }
 
 .credits {
-    gap: var(--spacing-12);
+    padding-inline: var(--spacing-16);
     border-top: var(--dimension-border-width) solid var(--separator);
     min-height: calc(var(--spacing-32) * 2);
     padding-block: var(--spacing-16);
@@ -167,24 +207,45 @@
     margin: var(--spacing-4) 0 0;
 }
 
-@container (max-width: 41rem) {
-    .guide {
-        grid-template-columns: minmax(0, 1fr);
-        gap: var(--spacing-24);
+@container (max-width: 42rem) {
+    .annotatedRow {
+        flex-direction: column;
+        padding: var(--spacing-16);
+        gap: var(--spacing-12);
     }
+    .target { width: 100%; justify-content: center; }
+    .target > * { flex-shrink: 1; }
+    .preview > .annotatedRow:first-child .target { justify-content: flex-start; }
+    .target::after, .annotatedRow:not(:first-child) > .target::before { display: none; }
+    .annotation {
+        flex: auto;
+        align-items: flex-start;
+        width: 100%;
+        box-sizing: border-box;
+        background: var(--status-info-surface);
+        border-radius: var(--radius-md);
+        padding: var(--spacing-12);
+    }
+    .hero { padding-block: var(--spacing-24) 0; min-height: 0; gap: var(--spacing-16); }
+    .hero > strong { font-size: var(--font-size-title); }
+    .target .identity img { width: calc(var(--spacing-40) * 4); }
+    .target .identity strong { font-size: var(--font-size-md); padding: 0 var(--spacing-4); }
+    .target .credits img { height: min(7.5cqi, var(--spacing-32)); }
+    .target .credits a:first-of-type img { height: min(4.7cqi, var(--spacing-20)); }
+}
 
-    .rules { gap: var(--spacing-16); }
+@container (max-width: 22rem) {
+    .annotatedRow { padding: var(--spacing-12); }
+    .hero > strong { font-size: var(--font-size-xl); }
+    .agent, .agent .agentName { font-size: var(--font-size-md); }
 }
 
 @media (max-width: 480px) {
-    .panel { padding: var(--spacing-12); }
     .identity, .credits { padding-inline: var(--spacing-12); }
-    .hero { padding-inline: 0; }
-    .hero > strong { font-size: var(--font-size-xl); }
 }
 
 @media (max-width: 386px) {
-    .identity img { width: calc(var(--spacing-32) * 2); }
+    .identity img, .target .identity img { width: calc(var(--spacing-32) * 2); }
 }
 
 .document {
@@ -209,14 +270,11 @@
     gap: var(--spacing-20);
 }
 
-.figure, .review {
+.figure {
     margin: 0;
     background: var(--card);
     border: var(--dimension-border-width) solid var(--border);
     border-radius: var(--radius-xl);
-}
-
-.figure {
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -315,6 +373,7 @@
 }
 
 .footerDemo {
+    container-type: inline-size;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -324,16 +383,19 @@
 .footerDemo .credits { min-height: calc(var(--spacing-40) * 2); }
 .footerDemo .credits > div { gap: var(--spacing-24); }
 
-.review {
-    display: grid;
-    gap: var(--spacing-16);
-    padding: var(--spacing-24);
+@container (max-width: 22rem) {
+    .footerDemo .credits > div { gap: var(--spacing-12); }
+    .footerDemo .credits img { height: min(7.5cqi, var(--spacing-24)); }
+    .footerDemo .credits a:first-of-type img { height: min(4.7cqi, var(--spacing-16)); }
 }
 
-.review > span {
-    border-top: var(--dimension-border-width) solid var(--border);
-    padding-top: var(--spacing-16);
-    color: var(--markdown-muted-foreground);
+@container (min-width: 42rem) {
+    .byline { display: grid; grid-template-columns: 2fr 3fr; }
+    .byline figcaption:first-child {
+        align-self: center;
+        border-bottom: none;
+    }
+    .byline .footerDemo { border-left: var(--dimension-border-width) solid var(--border); }
 }
 
 @container (max-width: 42rem) {
@@ -341,7 +403,7 @@
 }
 
 @media (max-width: 480px) {
-    .figure figcaption, .about, .chat, .review, .note {
+    .figure figcaption, .about, .chat, .note {
         padding: var(--spacing-16);
     }
     .lockups { padding-inline: var(--spacing-8); }

@@ -12,8 +12,8 @@ const brandGroups = [
 
 const researchGroups = [
     { label: '品牌原则', items: [['principles', '统一与自定义']] },
-    { label: '应用规范', items: [['name', '左上角命名'], ['agent', 'Agent 展示'], ['credits', '单位署名'], ['check', '上线前检查']] },
-    { label: '应用示例', items: [['overview', '首页总览'], ['labels', '命名对照'], ['chat', '对话示例'], ['byline', '署名示例']] },
+    { label: '应用规范', items: [['name', '左上角命名'], ['agent', 'Agent 展示'], ['credits', '单位署名']] },
+    { label: '应用示例', items: [['labels', '命名对照'], ['chat', '对话示例'], ['byline', '署名示例'], ['overview', '首页总览']] },
 ] as const;
 
 type Page = 'brand' | 'research';
