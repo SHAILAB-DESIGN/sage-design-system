@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useState } from 'react';
 import {
     ArrowRightIcon, ArrowUpIcon, ArrowUpRightIcon, BotIcon, BoxIcon, Building2Icon, CheckIcon, ChevronDownIcon,
-    CircleHelpIcon, CopyIcon, HistoryIcon, ImageIcon, InfoIcon, LandmarkIcon, MessageSquareIcon,
+    CircleHelpIcon, CopyIcon, HistoryIcon, InfoIcon, LandmarkIcon, MessageSquareIcon,
     MoonIcon, PanelLeftIcon, PaperclipIcon, PlusIcon, SlidersHorizontalIcon,
 } from '@inkstone/icons';
 import { PillTabs, Segmented, StatusButton, UIProviders } from '@inkstone/ui';
@@ -189,7 +189,6 @@ function Principles() {
                         <Identity label="能力名称" />
                     </AnnotatedRow>
                     <div className={styles.workspace}>
-                        <div className={styles.visualArea}><ImageIcon aria-hidden="true" />主视觉与工作区 · 可自定义</div>
                         <AnnotatedRow number={2} title="任务进行中 · Agent 身份"
                             note="在任务步骤旁标明当前 Agent，切换时同步更新名称和图标。">
                             <div className={styles.taskStep}>

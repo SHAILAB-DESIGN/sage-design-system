@@ -747,26 +747,14 @@
 }
 
 .workspace {
-    padding-top: var(--spacing-24);
     background: var(--background);
     border-block: var(--dimension-border-width) solid var(--separator);
 }
 
-.visualArea, .units, .units span, .taskStep, .narrow {
+.units, .units span, .taskStep, .narrow {
     display: flex;
     align-items: center;
     gap: var(--spacing-8);
-}
-
-.visualArea {
-    justify-content: center;
-    margin-inline: var(--spacing-24);
-    min-height: calc(var(--spacing-48) * 2);
-    background: var(--status-info-surface);
-    border: var(--dimension-border-width) dashed var(--status-info-border);
-    border-radius: var(--radius-md);
-    color: var(--status-info-foreground);
-    font-size: var(--font-size-lg);
 }
 
 .taskStep {
@@ -803,7 +791,6 @@
 
 @container (max-width: 42rem) {
     .taskStep { width: 100%; }
-    .visualArea { margin-inline: var(--spacing-16); }
 }
 
 .standards {
@@ -947,8 +934,6 @@
 }
 
 @container (max-width: 34rem) {
-    .workspace { padding-top: var(--spacing-16); }
-    .visualArea { font-size: var(--font-size-md); }
     .target .units { gap: var(--spacing-12); font-size: var(--font-size-md); }
     .taskStep { justify-content: space-between; flex-wrap: wrap; padding: var(--spacing-12); gap: var(--spacing-8); }
     .taskStep > span + span { padding: 0; border: none; }
