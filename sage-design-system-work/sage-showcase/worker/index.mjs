@@ -8,7 +8,7 @@ async function record(skill, path) {
     try {
         const response = await fetch('https://gateway.umami.is/api/send', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'User-Agent': 'SageSkillDocs/1.0' },
+            headers: { 'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0 SageSkillDocs/1.0' },
             body: JSON.stringify({
                 type: 'event',
                 payload: {
@@ -20,6 +20,8 @@ async function record(skill, path) {
         });
         if (!response.ok || !(await response.json()).sessionId) {
             console.warn('Umami did not confirm event', skill, response.status);
+        } else {
+            console.info('Umami confirmed', skill);
         }
     } catch {
         console.warn('Umami unavailable', skill);

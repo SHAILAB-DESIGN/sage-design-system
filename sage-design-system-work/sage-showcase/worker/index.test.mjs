@@ -10,6 +10,7 @@ async function run(t, pathname, init, status = 200, offline = false) {
     const events = [], pending = [];
     t.mock.method(globalThis, 'fetch', async (url, options) => {
         if (url === 'https://gateway.umami.is/api/send') {
+            assert.equal(options.headers['User-Agent'], 'Mozilla/5.0 SageSkillDocs/1.0');
             events.push(JSON.parse(options.body));
             if (offline) throw new Error('offline');
             return Response.json({ sessionId: 'test' });
