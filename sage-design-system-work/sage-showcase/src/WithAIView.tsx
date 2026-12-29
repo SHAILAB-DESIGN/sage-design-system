@@ -59,10 +59,10 @@ const SKILLS: SkillChoice[] = [
     {
         category: '产品',
         name: 'sage-research-app',
-        description: '使用 Sage 组件搭建端砚科研应用，统一品牌、会话导航、执行过程和右侧工作空间。可按研究任务定制材料、专业视图和交付物，完整包提供可运行的项目模板及化学、生物、航天示例。',
+        description: '使用 Sage 组件搭建端砚科研应用，统一会话导航、执行过程和工作空间。内置科研应用品牌规范、官方标识、可运行模板及化学、生物、航天示例。',
         icon: PanelsTopLeftIcon,
         hue: 'var(--chart-1)',
-        tags: ['科研应用', '对话交互', '工作空间'],
+        tags: ['科研应用', '品牌规范', '对话交互', '工作空间'],
     },
     {
         category: '品牌',

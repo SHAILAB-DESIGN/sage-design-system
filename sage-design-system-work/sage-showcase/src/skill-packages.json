@@ -17,8 +17,8 @@
         "label": "科研应用设计",
         "archive": "sage-research-app.zip",
         "entry": "sage-research-app/SKILL.md",
-        "summary": "统一端砚的导航、对话流和工作空间，按研究任务定制专业工具与产物。",
-        "promptInstruction": "下载并解压文中链接的完整 Skill 包，使用 Sage 组件和端砚统一布局，按我描述的研究任务设计并实现科研应用，适配输入材料、执行过程、工作空间和产物"
+        "summary": "内置科研应用品牌规范和官方标识，统一端砚导航、对话流和工作空间，按研究任务定制工具与产物。",
+        "promptInstruction": "下载并解压文中链接的完整 Skill 包，先阅读包内 references/brand/guide.md，按品牌规范处理应用命名、Agent 身份和合作单位署名，使用 Sage 组件和端砚统一布局，按我描述的研究任务设计并实现科研应用，适配输入材料、执行过程、工作空间和产物"
     },
     "sage-research-brand": {
         "label": "科研应用品牌规范",

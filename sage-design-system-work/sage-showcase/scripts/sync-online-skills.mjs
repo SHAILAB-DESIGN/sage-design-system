@@ -15,6 +15,33 @@ const index = [
     '',
 ];
 
+// Embed the standalone guide as a reference, without registering a second Skill.
+async function syncResearchBrand(brand) {
+    const app = 'sage-research-app';
+    const archive = new URL(`downloads/${skills[app].archive}`, publicDirectory);
+    const prefix = `${app}/references/brand/`;
+    const guide = brand[skills['sage-research-brand'].entry].toString('utf8')
+        .replace(/^---\n[\s\S]*?\n---\n\s*/, '');
+    const files = { 'guide.md': Buffer.from(guide) };
+    for (const asset of skills['sage-research-brand'].assets) {
+        files[`assets/${asset}`] = brand[`sage-research-brand/assets/${asset}`];
+    }
+
+    const bytes = await readFile(archive);
+    const previous = unzipSync(bytes, { filter: file => file.name.startsWith(prefix) });
+    const changed = Object.keys(previous).length !== Object.keys(files).length ||
+        Object.entries(files).some(([path, data]) => !data.equals(previous[prefix + path] ?? Buffer.alloc(0)));
+    if (changed) {
+        const contents = unzipSync(bytes, { filter: file => !file.name.startsWith(prefix) });
+        for (const [path, data] of Object.entries(files)) contents[prefix + path] = data;
+        await writeFile(archive, zipSync(contents, { mtime: new Date(2020, 0, 1) }));
+    }
+
+    const directory = new URL(`skills/${prefix}`, publicDirectory);
+    await mkdir(new URL('assets/', directory), { recursive: true });
+    for (const [path, data] of Object.entries(files)) await writeFile(new URL(path, directory), data);
+}
+
 for (const [name, { label, archive, entry, source: sourcePath, assets = [], summary }] of Object.entries(skills)) {
     const archiveUrl = new URL(`downloads/${archive}`, publicDirectory);
     if (sourcePath) {
@@ -23,6 +50,7 @@ for (const [name, { label, archive, entry, source: sourcePath, assets = [], summ
         for (const asset of assets) {
             files[`${name}/assets/${asset}`] = await readFile(new URL(`brand-assets/${asset}`, publicDirectory));
         }
+        if (name === 'sage-research-brand') await syncResearchBrand(files);
         await writeFile(archiveUrl, zipSync(files, { mtime: new Date(2020, 0, 1) }));
     }
     const bytes = await readFile(archiveUrl);
