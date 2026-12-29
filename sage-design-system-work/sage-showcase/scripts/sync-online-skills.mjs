@@ -5,6 +5,9 @@ const metadata = new URL('../src/skill-packages.json', import.meta.url);
 const publicDirectory = new URL('../public/', import.meta.url);
 const skills = JSON.parse(await readFile(metadata, 'utf8'));
 
+const docsBase = process.env.VITE_SKILL_DOCS_BASE_URL?.trim().replace(/\/+$/, "") || "";
+const docsPrefix = docsBase ? docsBase + "/" : "";
+
 const index = [
     '# Sage With AI',
     '',
@@ -66,7 +69,7 @@ for (const [name, { label, archive, entry, source: sourcePath, assets = [], summ
     await mkdir(directory, { recursive: true });
     await writeFile(new URL('SKILL.md', directory), `${source.slice(0, split)}${split ? '\n' : ''}${context}${source.slice(split).trimStart()}`);
 
-    index.push(`- [${label} · \`${name}\`](skills/${name}/SKILL.md) · [完整包](downloads/${archive})。 ${summary}`);
+    index.push(`- [${label} · \`${name}\`](${docsPrefix}skills/${name}/SKILL.md) · [完整包](downloads/${archive})。 ${summary}`);
 }
 
 await writeFile(new URL('skills.md', publicDirectory), `${index.join('\n')}\n`);
